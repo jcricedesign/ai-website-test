@@ -87,6 +87,68 @@ button{font:inherit}
 .workstreams-end{font-size:12px;color:var(--muted);margin:20px 0 0}
 @media(max-width:700px){.workstreams{margin-bottom:60px}.workstreams-head{display:block}.workstreams-date{display:block;margin-top:14px}.workstream{grid-template-columns:30px minmax(0,1fr);gap:12px}.workstream-side{grid-column:2;text-align:left;padding-top:0}.workstream-link{display:inline-block;margin:8px 0 0 0}.workstream-status{margin-right:12px}}
 
+
+/* Curated demo index */
+.featured-section{margin-bottom:78px}
+.featured-head{display:grid;grid-template-columns:1fr minmax(260px,430px);gap:42px;align-items:end;margin-bottom:22px}
+.featured-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.feature-card{display:grid;grid-template-columns:minmax(0,1fr) 154px;gap:16px 20px;align-items:start;min-width:0;padding:26px 24px 22px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none;transition:border-color .2s,background .2s}
+.feature-card:hover{border-color:var(--text)}
+.feature-card:focus-visible,.dated-item:focus-visible,.archive summary:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.feature-kicker{grid-column:1/-1;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.feature-card .demo-copy{min-width:0}
+.feature-card .demo-copy strong{display:block;font-size:clamp(23px,2.5vw,32px);letter-spacing:-.035em;line-height:1.05}
+.feature-card .demo-copy .summary{display:block;font-size:14px;line-height:1.5;margin-top:12px;color:var(--muted)}
+.feature-card .demo-preview{width:154px}
+.feature-card .demo-preview iframe{transform:scale(.1604)}
+.feature-card .tags{margin-top:16px}
+.feature-link{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.recent-section{margin-bottom:72px}
+.dated-item{grid-template-columns:68px minmax(0,1fr) 166px 18px}
+.demo-date{display:block;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.demo-date span{display:block;font-size:11px;font-weight:400;margin-top:4px}
+.archive{border-top:3px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 30px}
+.archive-trigger{cursor:pointer;display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;padding:28px 34px 30px 0;position:relative;list-style:none}
+.archive-trigger::-webkit-details-marker,.archive-resources summary::-webkit-details-marker{display:none}
+.archive-trigger::after{content:"+";position:absolute;right:0;top:26px;font-size:28px;line-height:1;font-weight:400;color:var(--muted)}
+.archive[open]>.archive-trigger::after{content:"−"}
+.archive-heading{font-size:clamp(34px,4.5vw,58px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.archive-description{color:var(--muted);font-size:14px;line-height:1.5;max-width:430px}
+.archive-content{padding:10px 0 38px}
+.archive-demos h3{font-size:25px;letter-spacing:-.03em;margin:0 0 6px}
+.archive-lede{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 18px}
+.archive-resources{margin-top:40px;border-top:1px solid var(--line)}
+.archive-resources summary{cursor:pointer;list-style:none;padding:22px 32px 22px 0;position:relative;font-weight:700;font-size:17px}
+.archive-resources summary::after{content:"+";position:absolute;right:0;font-size:22px;top:18px;font-weight:400;color:var(--muted)}
+.archive-resources[open] summary::after{content:"−"}
+.archive-resource-content{padding:0 0 10px}
+.archive-resource-content .booking-download{padding:18px 0!important}
+.archive-resource-content .workstreams{margin:42px 0 0}
+@media(max-width:900px){
+  .featured-head{grid-template-columns:1fr;gap:12px}
+  .feature-card{grid-template-columns:minmax(0,1fr) 110px;gap:14px;padding:22px}
+  .feature-card .demo-preview{width:110px}
+  .feature-card .demo-preview iframe{transform:scale(.1146)}
+  .dated-item{grid-template-columns:68px minmax(0,1fr) 124px 16px}
+}
+@media(max-width:700px){
+  .featured-section{margin-bottom:58px}
+  .feature-grid{grid-template-columns:1fr;gap:12px}
+  .feature-card{grid-template-columns:minmax(0,1fr) 124px}
+  .feature-card .demo-preview{width:124px;display:block}
+  .feature-card .demo-preview iframe{transform:scale(.1292)}
+  .recent-section{margin-bottom:54px}
+  .dated-item{grid-template-columns:60px minmax(0,1fr) 16px}
+  .dated-item .demo-date{font-size:12px}
+  .archive-trigger{gap:10px;padding:26px 30px 26px 0;display:block}
+  .archive-description{display:block;margin-top:10px;padding-right:12px}
+}
+@media(max-width:420px){
+  .feature-card{grid-template-columns:minmax(0,1fr)}
+  .feature-card .demo-preview{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -112,7 +174,188 @@ button{font:inherit}
 
 
 
-    <!-- Temporary partner video download; remove after handoff. -->
+
+    <!-- Prioritize the two frequently used, customer- and barber-facing demos. -->
+    <section class="featured-section" aria-labelledby="featuredDemosHeading" id="customerDemos">
+      <div class="featured-head">
+        <h2 id="featuredDemosHeading">Featured demos</h2>
+        <p>The two primary experiences. Start here for customer booking or barber management.</p>
+      </div>
+      <div class="feature-grid">
+        <a class="feature-card" href="/barber-game/customer-v2/">
+          <span class="feature-kicker">01 / Customer experience · Updated Dec 4</span>
+          <div class="demo-copy">
+            <strong>Customer Booking</strong>
+            <span class="summary">Mobile booking flow for discovering a shop or barber, choosing a service, selecting a time, and managing the client profile.</span>
+            <div class="tags"><span class="tag">Customer</span><span class="tag">Mobile</span><span class="tag">Core flow</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/customer-v2/" loading="lazy" tabindex="-1" title="Customer Booking preview"></iframe></div>
+          <span class="feature-link">Open customer demo <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="feature-card" id="barberDemos" href="/barber-game/barber-admin-dashboard/">
+          <span class="feature-kicker">02 / Barber experience · Updated Dec 4</span>
+          <div class="demo-copy">
+            <strong>Barber Admin Dashboard</strong>
+            <span class="summary">Mobile-first workspace for appointments, messages inbox, availability, services, client management, profile, and earnings. Touch-friendly controls and slide-up editors.</span>
+            <div class="tags"><span class="tag">Barber</span><span class="tag">Mobile first</span><span class="tag">Interactive demo</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" data-src="/barber-game/barber-admin-dashboard/" loading="lazy" tabindex="-1" title="Barber Admin Dashboard preview"></iframe></div>
+          <span class="feature-link">Open barber admin <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="demo-section recent-section" aria-labelledby="recentDemosHeading">
+      <div class="section-head">
+        <h2 id="recentDemosHeading">Recently updated</h2>
+        <p>Product explorations in reverse chronological order. Dates reflect the latest changes to each prototype.</p>
+      </div>
+      <div class="demo-list">
+        <a class="demo-item dated-item" data-updated="2026-12-04" href="/barber-game/haircut-selector/">
+          <time class="demo-date" datetime="2026-12-04">Dec 04<span>2026</span></time>
+          <div class="demo-copy"><strong>Visual Haircut Selector</strong><span class="summary">A focused new-customer booking exploration: browse 24 illustrated styles, choose a reference, add a note, and preview the barber's appointment details.</span><div class="tags"><span class="tag">Customer</span><span class="tag">Mobile</span><span class="tag">Design exploration</span></div></div>
+          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" data-src="/barber-game/haircut-selector/" loading="lazy" tabindex="-1" title="Visual Haircut Selector preview"></iframe></div>
+          <div class="demo-arrow">↗</div>
+        </a>
+<a class="demo-item dated-item" data-updated="2026-11-18" id="policyExploration" href="/barber-game/shop-policies-exploration/">
+          <time class="demo-date" datetime="2026-11-18">Nov 18<span>2026</span></time>
+          <div class="demo-copy"><strong>Shop Policies Exploration</strong>
+            <span class="summary">For Morgan: “Know Before You Go” expectations, selectable rules, customer presentation and recommended implementation roadmap.</span>
+            <div class="tags"><span class="tag">Research</span><span class="tag">Shop policies</span><span class="tag">One-page brief</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true" style="display:grid;place-items:center;background:var(--panel);font-size:18px;font-weight:800;text-align:center;padding:12px">KNOW BEFORE<br>YOU GO</div>
+          <div class="demo-arrow">↗</div>
+        </a>
+<a class="demo-item dated-item" data-updated="2026-11-01" href="/barber-game/map-exploration/">
+          <time class="demo-date" datetime="2026-11-01">Nov 01<span>2026</span></time>
+          <div class="demo-copy"><strong>Map Exploration</strong>
+            <span class="summary">Circular neighborhood map with selected barber, fixed-camera shop browsing, nearby opportunities, and post-haircut discoveries.</span>
+            <div class="tags"><span class="tag">Customer</span><span class="tag">Map</span><span class="tag">Interactive demo</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" data-src="/barber-game/map-exploration/" loading="lazy" tabindex="-1" title="Map Exploration preview"></iframe></div>
+          <div class="demo-arrow">↗</div>
+        </a>
+      </div>
+    </section>
+
+    <details class="archive" id="archive">
+      <summary class="archive-trigger">
+        <span class="archive-heading">Archive</span>
+        <span class="archive-description">10 additional demos, earlier explorations, handoffs and project notes</span>
+      </summary>
+      <div class="archive-content">
+        <section class="archive-demos" aria-labelledby="archiveDemosHeading">
+          <h3 id="archiveDemosHeading">Earlier demos</h3>
+          <p class="archive-lede">Past concepts, alternative views and supporting flows, newest update first.</p>
+          <div class="demo-list">
+            <a class="demo-item dated-item" data-updated="2026-12-04" href="/barber-game/customer-v2/#signin">
+          <time class="demo-date" datetime="2026-12-04">Dec 04<span>2026</span></time>
+          <div class="demo-copy">
+            <strong>Sign in &amp; Recovery</strong>
+            <span class="summary">Return flow for existing users, including remembered access and recovery by phone or email.</span>
+            <div class="tags"><span class="tag">Customer</span><span class="tag">Account</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/customer-v2/#signin" loading="lazy" tabindex="-1" title="Sign in and Recovery preview"></iframe></div>
+          <div class="demo-arrow">↗</div>
+        </a>
+<a class="demo-item dated-item" data-updated="2026-11-10" href="/barber-game/barber-admin-dashboard/handoff/">
+          <time class="demo-date" datetime="2026-11-10">Nov 10<span>2026</span></time>
+          <div class="demo-copy">
+            <strong>Barber Admin Dashboard — Developer Handoff</strong>
+            <span class="summary">For Judd / CTO: approved feature inventory, working vs. simulated behavior, missing API integrations, security considerations, and development priorities. Printable and downloadable.</span>
+            <div class="tags"><span class="tag">Engineering</span><span class="tag">Feature specification</span><span class="tag">Download</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true" style="display:grid;place-items:center;background:#eff3ed;color:#265e43;font-weight:800;font-size:22px">DOC / CTO</div>
+          <div class="demo-arrow">↗</div>
+        </a>
+<a class="demo-item dated-item" data-updated="2026-10-13" id="videoReviews" href="/barber-game/video-reviews/">
+          <time class="demo-date" datetime="2026-10-13">Oct 13<span>2026</span></time>
+          <div class="demo-copy">
+            <strong>Morgan's Footage — Review 01</strong>
+            <span class="summary">Black-and-white vertical footage for the first Instagram ads. Review the recording and note promising moments by timestamp.</span>
+            <div class="tags"><span class="tag">Video</span><span class="tag">Instagram</span><span class="tag">Review</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true" style="display:grid;place-items:center;background:#161616;color:#eee;font-size:35px">▶</div>
+          <div class="demo-arrow">↗</div>
+        </a>
+<a class="demo-item dated-item" data-updated="2026-10-02" id="ownerProjects" href="/barber-game/owner-mode/">
+          <time class="demo-date" datetime="2026-10-02">Oct 02<span>2026</span></time>
+          <div class="demo-copy">
+            <strong>Owner mode</strong>
+            <span class="summary">A mobile owner concept built around Home, My Day, Business, and Overview. Try boothrent payments and Re-Ups.</span>
+            <div class="tags"><span class="tag">Owner</span><span class="tag">Mobile first</span><span class="tag">Interactive concept</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/owner-mode/" loading="lazy" tabindex="-1" title="Owner mode preview"></iframe></div>
+          <div class="demo-arrow">↗</div>
+        </a>
+<a class="demo-item dated-item" data-updated="2026-09-29" href="/barber-game/dark-theme/?splash=1">
+          <time class="demo-date" datetime="2026-09-29">Sep 29<span>2026</span></time>
+          <div class="demo-copy">
+            <strong>Dark theme</strong>
+            <span class="summary">Alternate customer-home concept using dark surfaces, higher contrast, and green booking actions.</span>
+            <div class="tags"><span class="tag">Customer</span><span class="tag">Visual exploration</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/dark-theme/?splash=1" loading="lazy" tabindex="-1" title="Dark theme preview"></iframe></div>
+          <div class="demo-arrow">↗</div>
+        </a>
+<a class="demo-item dated-item" data-updated="2026-09-29" href="/barber-game/web-desktop/">
+          <time class="demo-date" datetime="2026-09-29">Sep 29<span>2026</span></time>
+          <div class="demo-copy">
+            <strong>Web/Desktop</strong>
+            <span class="summary">Wider-screen adaptation of customer booking with generous margins, shop discovery, and the full booking flow.</span>
+            <div class="tags"><span class="tag">Customer</span><span class="tag">Desktop</span><span class="tag">Responsive</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/web-desktop/" loading="lazy" tabindex="-1" title="Web Desktop preview"></iframe></div>
+          <div class="demo-arrow">↗</div>
+        </a>
+<a class="demo-item dated-item" data-updated="2026-09-28" href="/barber-game/video-splashscreen/">
+          <time class="demo-date" datetime="2026-09-28">Sep 28<span>2026</span></time>
+          <div class="demo-copy">
+            <strong>Barbergame Video Splashscreen</strong>
+            <span class="summary">Motion-led welcome-screen variations exploring brand tone and the entry experience.</span>
+            <div class="tags"><span class="tag">Brand</span><span class="tag">Motion</span><span class="tag">Experiment</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true"><img src="/barber-game/assets/barbergamed-stacked-logo-badge.png" alt="" style="width:100%;height:100%;object-fit:contain;padding:12px;background:#111"></div>
+          <div class="demo-arrow">↗</div>
+        </a>
+<a class="demo-item dated-item" data-updated="2026-09-26" href="/barber-game/barber-first-run/">
+          <time class="demo-date" datetime="2026-09-26">Sep 26<span>2026</span></time>
+          <div class="demo-copy">
+            <strong>Barber First Run Experience</strong>
+            <span class="summary">First landing after onboarding, combining the barber profile with schedule context and business-management needs.</span>
+            <div class="tags"><span class="tag">Barber</span><span class="tag">First run</span><span class="tag">Business tools</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/barber-first-run/" loading="lazy" tabindex="-1" title="Barber First Run preview"></iframe></div>
+          <div class="demo-arrow">↗</div>
+        </a>
+<a class="demo-item dated-item" data-updated="2026-09-22" href="/barber-game/onboarding/">
+          <time class="demo-date" datetime="2026-09-22">Sep 22<span>2026</span></time>
+          <div class="demo-copy">
+            <strong>Barber Onboarding</strong>
+            <span class="summary">Validated first-run onboarding covering services, hours, verification, and ready-to-book state.</span>
+            <div class="tags"><span class="tag">Barber</span><span class="tag">Onboarding</span><span class="tag">OOBE</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/onboarding/" loading="lazy" tabindex="-1" title="Barber Onboarding preview"></iframe></div>
+          <div class="demo-arrow">↗</div>
+        </a>
+<a class="demo-item dated-item" data-updated="2026-09-20" id="systemDemos" href="/barber-game/chop-it-up/demo/">
+          <time class="demo-date" datetime="2026-09-20">Sep 20<span>2026</span></time>
+          <div class="demo-copy">
+            <strong>3UP Connected Demo</strong>
+            <span class="summary">Synchronized customer, barber, and owner views showing how one booking affects the full system.</span>
+            <div class="tags"><span class="tag">Connected system</span><span class="tag">Customer</span><span class="tag">Barber + Owner</span></div>
+          </div>
+          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/chop-it-up/demo/" loading="lazy" tabindex="-1" title="3UP Connected Demo preview"></iframe></div>
+          <div class="demo-arrow">↗</div>
+        </a>
+          </div>
+        </section>
+
+        <details class="archive-resources">
+          <summary>Project resources, downloads &amp; workstreams</summary>
+          <div class="archive-resource-content">
+            <p class="archive-lede">Developer handoffs, partner media and the November project snapshot. Existing links remain available.</p>
+                <!-- Temporary partner video download; remove after handoff. -->
     <div id="morgan-video-download" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:20px 24px;margin:22px 0 20px">
       <div style="min-width:0">
         <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">Partner video / Temporary download</div>
@@ -125,9 +368,16 @@ button{font:inherit}
 <div style="min-width:0"><div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em">Directory Operations / v0.1</div><div style="font-size:21px;font-weight:800;letter-spacing:-.035em">BarberGame Control Center</div><p style="margin:4px 0 0;font-size:14px;color:var(--muted)">Corpus checkpoints, project status, source inventory and production approval roadmap.</p></div>
 <a href="/barber-game/control-center/" style="padding:12px 18px;border:1px solid var(--line);font-weight:750;text-decoration:none">Open Control Center ↗</a>
 </div>
-    <section class="workstreams" id="active-workstreams" aria-labelledby="workstreams-heading">
-      <div class="workstreams-head"><h2 id="workstreams-heading">6 active workstreams.</h2><span class="workstreams-date">Project index · November 10, 2026</span></div>
-      <p class="workstreams-lede">A working table of contents for The BarberGame and TBG Network. Customer booking leads the index as the current primary product-development focus. The remaining efforts support data coverage, discovery, design, growth and launch.</p>
+
+            <div class="booking-download" style="padding:16px 0 18px 72px;border-bottom:1px solid var(--line)">
+          <a href="/barber-game/downloads/Chop-It-Up-Booking-Demo.zip" download="Chop-It-Up-Booking-Demo.zip" style="color:var(--text);font-size:14px;font-weight:700;text-underline-offset:4px">↓ Download booking demo — ZIP (1.9 MB)</a>
+          <p style="margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.5">Developer handoff · Source code, all required assets, setup instructions, and working vs. simulated feature notes. Frontend prototype; backend not included.</p>
+          <a href="/barber-game/downloads/Chop-It-Up-Frontend-Assets.zip" download="Chop-It-Up-Frontend-Assets.zip" style="display:inline-block;margin-top:16px;color:var(--text);font-size:14px;font-weight:700;text-underline-offset:4px">↓ Download frontend assets — ZIP (1.9 MB)</a>
+          <p style="margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.5">Developer asset handoff · Logo, 28 barber photos, 3 haircut images, shared styles, complete frontend reference, asset inventory, and integration checklist.</p>
+        </div>
+            <section class="workstreams" id="active-workstreams" aria-labelledby="workstreams-heading">
+      <div class="workstreams-head"><h2 id="workstreams-heading">Project workstreams — November 2026</h2><span class="workstreams-date">Project index · November 10, 2026</span></div>
+      <p class="workstreams-lede">Archived November 10 project index for The BarberGame and TBG Network. Customer booking leads the index as the current primary product-development focus. The remaining efforts support data coverage, discovery, design, growth and launch.</p>
       <div class="workstream-list">
         <article class="workstream featured" id="workstream-1"><div class="workstream-number">01</div><div class="workstream-body"><h3>Chop It Up Customer Booking Experience</h3><p>Customer-facing discovery and appointment booking. Current work includes the 2:15 PM service chooser, multiple compatible 30-minute services, and next-available times for longer services.</p><p class="next"><b>Next:</b> Finalize service selection, check availability rules and validate the complete booking flow.</p></div><div class="workstream-side"><span class="workstream-status">Active development</span><a class="workstream-link" href="/barber-game/customer-v2/">Open customer demo ↗</a></div></article>
         <article class="workstream" id="workstream-2"><div class="workstream-number">02</div><div class="workstream-body"><h3>Barbershop Directory &amp; Data Acquisition</h3><p>One coordinated data-acquisition workstream, covering regional discovery, bronze records, corporate chain imports, source provenance, verification, and deduplication.</p><p><strong>Subtasks:</strong> Washington State directory and record review · California expansion and nationwide coverage · Corporate chain imports (Great Clips, Supercuts, Sport Clips, Rudy’s and others) · Source and location verification · Duplicate reconciliation and data quality.</p><p class="next"><b>Next:</b> Continue geographic coverage and Rudy’s ingestion while improving verification and deduplication.</p></div><div class="workstream-side"><span class="workstream-status">Data acquisition</span></div></article>
@@ -137,222 +387,10 @@ button{font:inherit}
         <article class="workstream" id="workstream-6"><div class="workstream-number">06</div><div class="workstream-body"><h3><a href="/barber-game/washington-shop-directory/" style="color:inherit;text-decoration:none">Washington Shop Directory</a></h3><p>Washington Bronze shop records, corporate-chain coverage and source-backed verification. Rudy’s batch WA-RUDYS-001: 14 candidates, 2 already present and 12 held for final validation before import.</p><p class="next"><b>Next:</b> Validate the 12 new Rudy’s candidates, reconcile duplicates, review source-use rights and checkpoint eligible records.</p></div><div class="workstream-side"><span class="workstream-status">Bronze staging</span><a class="workstream-link" href="/barber-game/washington-shop-directory/">View project details ↗</a></div></article>
       </div><p class="workstreams-end">Working project summary, not a live release-status feed. Existing prototypes and demo links continue below.</p>
     </section>
-
-    <section class="demo-section" aria-labelledby="policyExploration" style="margin-bottom:70px">
-      <div class="section-head">
-        <h2 id="policyExploration">Product discovery</h2>
-        <p>Research briefs and recommended next steps for The BarberGame product team.</p>
+          </div>
+        </details>
       </div>
-      <div class="demo-list">
-        <a class="demo-item" href="/barber-game/shop-policies-exploration/">
-          <div class="demo-num">01</div>
-          <div class="demo-copy"><strong>Shop Policies Exploration</strong>
-            <span class="summary">For Morgan: “Know Before You Go” expectations, selectable rules, customer presentation and recommended implementation roadmap.</span>
-            <div class="tags"><span class="tag">Research</span><span class="tag">Shop policies</span><span class="tag">One-page brief</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true" style="display:grid;place-items:center;background:var(--panel);font-size:18px;font-weight:800;text-align:center;padding:12px">KNOW BEFORE<br>YOU GO</div>
-          <div class="demo-arrow">↗</div>
-        </a>
-      </div>
-    </section>
-
-    <section class="demo-section" aria-labelledby="customerDemos">
-      <div class="section-head">
-        <h2 id="customerDemos">Customer demos</h2>
-        <p>Client-facing explorations covering discovery, booking, sign-in, responsive layouts, and visual direction.</p>
-      </div>
-
-      <div class="demo-list">
-        <a class="demo-item" href="/barber-game/map-exploration/">
-          <div class="demo-num">★</div>
-          <div class="demo-copy"><strong>Map Exploration</strong>
-            <span class="summary">Circular neighborhood map with selected barber, fixed-camera shop browsing, nearby opportunities, and post-haircut discoveries.</span>
-            <div class="tags"><span class="tag">Customer</span><span class="tag">Map</span><span class="tag">Interactive demo</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" data-src="/barber-game/map-exploration/" loading="lazy" tabindex="-1" title="Map Exploration preview"></iframe></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-        
-        <a class="demo-item" href="/barber-game/customer-v2/">
-          <div class="demo-num">1</div>
-          <div class="demo-copy">
-            <strong>Customer Booking</strong>
-            <span class="summary">Mobile booking flow for discovering a shop or barber, choosing a service, selecting a time, and managing the client profile.</span>
-            <div class="tags"><span class="tag">Customer</span><span class="tag">Mobile</span><span class="tag">Core flow</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/customer-v2/" loading="lazy" tabindex="-1" title="Customer Booking preview"></iframe></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-
-        <a class="demo-item" href="/barber-game/haircut-selector/">
-          <div class="demo-num">1a</div>
-          <div class="demo-copy"><strong>Visual Haircut Selector</strong><span class="summary">A focused new-customer booking exploration: browse 24 illustrated styles, choose a reference, add a note, and preview the barber's appointment details.</span><div class="tags"><span class="tag">Customer</span><span class="tag">Mobile</span><span class="tag">Design exploration</span></div></div>
-          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" data-src="/barber-game/haircut-selector/" loading="lazy" tabindex="-1" title="Visual Haircut Selector preview"></iframe></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-        <div class="booking-download" style="padding:16px 0 18px 72px;border-bottom:1px solid var(--line)">
-          <a href="/barber-game/downloads/Chop-It-Up-Booking-Demo.zip" download="Chop-It-Up-Booking-Demo.zip" style="color:var(--text);font-size:14px;font-weight:700;text-underline-offset:4px">↓ Download booking demo — ZIP (1.9 MB)</a>
-          <p style="margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.5">Developer handoff · Source code, all required assets, setup instructions, and working vs. simulated feature notes. Frontend prototype; backend not included.</p>
-          <a href="/barber-game/downloads/Chop-It-Up-Frontend-Assets.zip" download="Chop-It-Up-Frontend-Assets.zip" style="display:inline-block;margin-top:16px;color:var(--text);font-size:14px;font-weight:700;text-underline-offset:4px">↓ Download frontend assets — ZIP (1.9 MB)</a>
-          <p style="margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.5">Developer asset handoff · Logo, 28 barber photos, 3 haircut images, shared styles, complete frontend reference, asset inventory, and integration checklist.</p>
-        </div>
-
-        <a class="demo-item" href="/barber-game/customer-v2/#signin">
-          <div class="demo-num">2</div>
-          <div class="demo-copy">
-            <strong>Sign in &amp; Recovery</strong>
-            <span class="summary">Return flow for existing users, including remembered access and recovery by phone or email.</span>
-            <div class="tags"><span class="tag">Customer</span><span class="tag">Account</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/customer-v2/#signin" loading="lazy" tabindex="-1" title="Sign in and Recovery preview"></iframe></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-
-        <a class="demo-item" href="/barber-game/dark-theme/?splash=1">
-          <div class="demo-num">3</div>
-          <div class="demo-copy">
-            <strong>Dark theme</strong>
-            <span class="summary">Alternate customer-home concept using dark surfaces, higher contrast, and green booking actions.</span>
-            <div class="tags"><span class="tag">Customer</span><span class="tag">Visual exploration</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/dark-theme/?splash=1" loading="lazy" tabindex="-1" title="Dark theme preview"></iframe></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-
-        <a class="demo-item" href="/barber-game/web-desktop/">
-          <div class="demo-num">4</div>
-          <div class="demo-copy">
-            <strong>Web/Desktop</strong>
-            <span class="summary">Wider-screen adaptation of customer booking with generous margins, shop discovery, and the full booking flow.</span>
-            <div class="tags"><span class="tag">Customer</span><span class="tag">Desktop</span><span class="tag">Responsive</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/web-desktop/" loading="lazy" tabindex="-1" title="Web Desktop preview"></iframe></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-      </div>
-    </section>
-
-    
-    <section class="demo-section" aria-labelledby="systemDemos">
-      <div class="section-head">
-        <h2 id="systemDemos">System</h2>
-        <p>Connected product behavior showing how customer, barber, and owner experiences work together as one system.</p>
-      </div>
-
-      <div class="demo-list">
-        <a class="demo-item" href="/barber-game/chop-it-up/demo/">
-          <div class="demo-num">1</div>
-          <div class="demo-copy">
-            <strong>3UP Connected Demo</strong>
-            <span class="summary">Synchronized customer, barber, and owner views showing how one booking affects the full system.</span>
-            <div class="tags"><span class="tag">Connected system</span><span class="tag">Customer</span><span class="tag">Barber + Owner</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/chop-it-up/demo/" loading="lazy" tabindex="-1" title="3UP Connected Demo preview"></iframe></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-      </div>
-    </section>
-
-<section class="demo-section" aria-labelledby="barberDemos">
-      <div class="section-head">
-        <h2 id="barberDemos">Barber demos</h2>
-        <p>Barber-facing work focused on onboarding, first-run experience, profile setup, and business tools.</p>
-      </div>
-
-      <div class="demo-list">
-        <a class="demo-item" href="/barber-game/barber-admin-dashboard/">
-          <div class="demo-num">★</div>
-          <div class="demo-copy">
-            <strong>Barber Admin Dashboard</strong>
-            <span class="summary">Mobile-first workspace for appointments, messages inbox, availability, services, client management, profile, and earnings. Touch-friendly controls and slide-up editors.</span>
-            <div class="tags"><span class="tag">Barber</span><span class="tag">Mobile first</span><span class="tag">Interactive demo</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" data-src="/barber-game/barber-admin-dashboard/" loading="lazy" tabindex="-1" title="Barber Admin Dashboard preview"></iframe></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-        <a class="demo-item" href="/barber-game/barber-admin-dashboard/handoff/">
-          <div class="demo-num">↳</div>
-          <div class="demo-copy">
-            <strong>Barber Admin Dashboard — Developer Handoff</strong>
-            <span class="summary">For Judd / CTO: approved feature inventory, working vs. simulated behavior, missing API integrations, security considerations, and development priorities. Printable and downloadable.</span>
-            <div class="tags"><span class="tag">Engineering</span><span class="tag">Feature specification</span><span class="tag">Download</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true" style="display:grid;place-items:center;background:#eff3ed;color:#265e43;font-weight:800;font-size:22px">DOC / CTO</div>
-          <div class="demo-arrow">↗</div>
-        </a>
-        <a class="demo-item" href="/barber-game/onboarding/">
-          <div class="demo-num">1</div>
-          <div class="demo-copy">
-            <strong>Barber Onboarding</strong>
-            <span class="summary">Validated first-run onboarding covering services, hours, verification, and ready-to-book state.</span>
-            <div class="tags"><span class="tag">Barber</span><span class="tag">Onboarding</span><span class="tag">OOBE</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/onboarding/" loading="lazy" tabindex="-1" title="Barber Onboarding preview"></iframe></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-
-        <a class="demo-item" href="/barber-game/barber-first-run/">
-          <div class="demo-num">2</div>
-          <div class="demo-copy">
-            <strong>Barber First Run Experience</strong>
-            <span class="summary">First landing after onboarding, combining the barber profile with schedule context and business-management needs.</span>
-            <div class="tags"><span class="tag">Barber</span><span class="tag">First run</span><span class="tag">Business tools</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/barber-first-run/" loading="lazy" tabindex="-1" title="Barber First Run preview"></iframe></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-
-        <a class="demo-item" href="/barber-game/video-splashscreen/">
-          <div class="demo-num">3</div>
-          <div class="demo-copy">
-            <strong>Barbergame Video Splashscreen</strong>
-            <span class="summary">Motion-led welcome-screen variations exploring brand tone and the entry experience.</span>
-            <div class="tags"><span class="tag">Brand</span><span class="tag">Motion</span><span class="tag">Experiment</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true"><img src="/barber-game/assets/barbergamed-stacked-logo-badge.png" alt="" style="width:100%;height:100%;object-fit:contain;padding:12px;background:#111"></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-      </div>
-    </section>
-
-
-    <section class="demo-section" aria-labelledby="ownerProjects">
-      <div class="section-head">
-        <h2 id="ownerProjects">Owner experience</h2>
-        <p>Mobile-first explorations for running the shop, with clearer navigation and everyday management tools.</p>
-      </div>
-      <div class="demo-list">
-        <a class="demo-item" href="/barber-game/owner-mode/">
-          <div class="demo-num">1</div>
-          <div class="demo-copy">
-            <strong>Owner mode</strong>
-            <span class="summary">A mobile owner concept built around Home, My Day, Business, and Overview. Try boothrent payments and Re-Ups.</span>
-            <div class="tags"><span class="tag">Owner</span><span class="tag">Mobile first</span><span class="tag">Interactive concept</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true"><iframe sandbox="" allow="autoplay 'none'" data-src="/barber-game/owner-mode/" loading="lazy" tabindex="-1" title="Owner mode preview"></iframe></div>
-          <div class="demo-arrow">↗</div>
-        </a>
-      </div>
-    </section>
-
-    <section class="demo-section" aria-labelledby="videoReviews">
-      <div class="section-head">
-        <h2 id="videoReviews">Video reviews</h2>
-        <p>Source footage and working social media content for stakeholder review.</p>
-      </div>
-      <div class="demo-list">
-        <a class="demo-item" href="/barber-game/video-reviews/">
-          <div class="demo-num">1</div>
-          <div class="demo-copy">
-            <strong>Morgan's Footage — Review 01</strong>
-            <span class="summary">Black-and-white vertical footage for the first Instagram ads. Review the recording and note promising moments by timestamp.</span>
-            <div class="tags"><span class="tag">Video</span><span class="tag">Instagram</span><span class="tag">Review</span></div>
-          </div>
-          <div class="demo-preview" aria-hidden="true" style="display:grid;place-items:center;background:#161616;color:#eee;font-size:35px">▶</div>
-          <div class="demo-arrow">↗</div>
-        </a>
-      </div>
-    </section>
+    </details>
 
     <button class="logout" id="logout" type="button">Log out</button>
   </section>
@@ -376,14 +414,24 @@ function hasPendingBarberNotices(){
   return required.some(id=>!confirmed.includes(id));
 }
 
+// Keep previews inside collapsed archives unloaded until opened.
+function loadVisiblePreviews(){
+  if(window.self!==window.top)return;
+  document.querySelectorAll('.demo-preview iframe[data-src]').forEach(frame=>{
+    if(frame.closest('details:not([open])'))return;
+    frame.src=frame.dataset.src;
+    frame.removeAttribute('data-src');
+  });
+}
+document.querySelectorAll('details').forEach(details=>{
+  details.addEventListener('toggle',()=>{if(details.open)loadVisiblePreviews()});
+});
 function showDashboard(){
   loginWrap.style.display='none';
   dashboard.classList.add('active');
   document.body.classList.add('logged-in');
   // Never recursively load project previews inside another preview.
-  if(window.self===window.top)document.querySelectorAll('.demo-preview iframe[data-src]').forEach(frame=>{
-    frame.src=frame.dataset.src;frame.removeAttribute('data-src');
-  });
+  loadVisiblePreviews();
 }
 if(sessionStorage.getItem('tbg-auth')==='1') showDashboard();
 
