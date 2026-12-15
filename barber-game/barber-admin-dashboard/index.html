@@ -104,7 +104,7 @@
 .reup-card .reup-availability{display:flex;justify-content:flex-end;margin-top:4px}
 .reup-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0 0 6px}
 .reup-day{display:grid;text-align:center;gap:3px;padding:7px 1px;border-radius:7px;border:1px solid #d4e3d8;background:#fff;font-size:10px;color:#3c5546}
-.reup-day b{font-size:11px}.reup-day .reup-day-amount{font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.reup-day .reup-day-check{color:#007c4a;font-size:14px;font-weight:900;line-height:1;min-height:14px}.reup-day .reup-day-check:empty{visibility:hidden}.reup-day.off{background:#e9eeea;color:#617168;border-color:transparent}.reup-day.today{outline:2px solid #007c4a;outline-offset:1px}.reup-day.work{background:#dceee1;color:#205c3c}
+.reup-day b{font-size:11px}.reup-day .reup-day-amount{font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.reup-day.off{background:#e9eeea;color:#617168;border-color:transparent}.reup-day.today{outline:2px solid #007c4a;outline-offset:1px}.reup-day.work{background:#dceee1;color:#205c3c}
 .reup-card .reup-schedule-link{background:transparent;border:0;color:#215b3e;padding:8px 0;text-decoration:underline;text-underline-offset:3px;font-size:12px;font-weight:750;min-height:36px}
 .reup-card form{display:grid;gap:10px;margin-top:12px}.reup-card label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}.reup-card input{width:100%;min-width:0;min-height:44px;border:1px solid #cbd6ce;border-radius:9px;padding:10px;background:#fff;color:#17251d}.reup-card .goal-error{color:#9c2424;font-size:12px;margin:0}.reup-card .reup-actions{display:flex;gap:8px;flex-wrap:wrap}
 </style></head><body>
@@ -741,7 +741,7 @@ const reupValid=n=>Number.isSafeInteger(n)&&n>=0&&n<=100000000;
 let reupState=(()=>{try{const r=JSON.parse(localStorage.getItem(reupKey)||'null');if(r&&reupValid(r.rent)&&r.rent>0&&reupValid(r.prior)&&reupValid(r.revenue)&&reupValid(r.credit)&&/^\d{4}-\d{2}-\d{2}$/.test(r.week)&&/^\d{4}-\d{2}-\d{2}$/.test(r.date))return r}catch{}return null})();
 // Existing demo accounts only have an aggregate prior amount. Distribute that
 // amount across past scheduled days once, then preserve dated credit/targets.
-function reupPriorDays(r,week,today){
+function reupLegacyPriorDays(r,week,today){
  const past=week.filter(d=>d<today&&reupWorkDay(d));
  const targets=week.filter(reupWorkDay).length;
  const entries={};
@@ -754,6 +754,26 @@ function reupPriorDays(r,week,today){
  });
  return entries;
 }
+// Sample allocations vary from one working day to another while preserving
+// the exact credited amount. Historical dates with actual recorded demo credit
+// are not redistributed unless the user edits the aggregate.
+function reupPriorDays(r,week,today){
+ const past=week.filter(d=>d<today&&reupWorkDay(d));
+ const workdays=week.filter(reupWorkDay).length;
+ const weights=[86,112,94,120,88,109,91];
+ const totalWeight=past.reduce((sum,_,i)=>sum+weights[i],0);
+ const creditTotal=Math.min(r.prior,r.rent);
+ const unit=creditTotal%100===0?100:1;
+ let remaining=creditTotal,planned=r.rent,cumulativeWeight=0;
+ const entries={};
+ past.forEach((d,i)=>{
+  cumulativeWeight+=weights[i];
+  const target=Math.ceil(planned/Math.max(1,workdays-i));
+  const credit=i===past.length-1?remaining:Math.max(0,Math.min(remaining,Math.round(creditTotal*cumulativeWeight/totalWeight/unit)*unit-(creditTotal-remaining)));
+  entries[d]={target,credit};remaining-=credit;planned=Math.max(0,planned-credit);
+ });
+ return entries;
+}
 function reupCurrent(){
  const today=localDateISO(),week=reupWeek(today),rent=REUP_RENT;
  if(!reupState){const work=week.filter(reupWorkDay);const prior=work.length?Math.floor(rent/work.length)*work.filter(d=>d<today).length:0;reupState={week:week[0],date:today,rent,prior,revenue:28500,credit:0}}
@@ -762,6 +782,12 @@ function reupCurrent(){
  if(reupState.rent!==rent){reupState={...reupState,rent,prior:Math.min(rent,reupState.prior),history:null};const fixed=reupMetrics(reupState,reupState.date,week);reupState.target=fixed.daily;reupState.credit=fixed.credit;}
  // Reconstruct legacy history only once, using the previous saved date.
  if(!reupState.history||typeof reupState.history!=='object'||Array.isArray(reupState.history))reupState.history=reupPriorDays(reupState,week,reupState.date);
+ else if(reupState.historyVersion!==2){
+  // Migrate only histories matching the previous aggregate-generated sample.
+  const legacy=reupLegacyPriorDays(reupState,week,reupState.date),keys=Object.keys(legacy);
+  if(keys.length===Object.keys(reupState.history).length&&keys.every(d=>reupState.history[d]?.credit===legacy[d].credit&&reupState.history[d]?.target===legacy[d].target))reupState.history=reupPriorDays(reupState,week,reupState.date);
+ }
+ reupState.historyVersion=2;
  if(reupState.date<today){
   const history={...reupState.history};
   if(reupState.target>0||reupState.credit>0||reupWorkDay(reupState.date)){
@@ -789,7 +815,7 @@ function renderReup(edit=false){
  const amount=record&&reupValid(record.credit)?record.credit:0;
  const complete=work&&record&&reupValid(record.target)&&record.target>0&&amount>=record.target;
  const label=work?reupMoney(amount)+' earned toward Re-Up'+(record&&record.target>0?', target '+reupMoney(record.target):'')+(complete?', daily target met':''):'off';
- return '<div class="reup-day '+(work?'work':'off')+(d===today?' today':'')+'" aria-label="'+day+' '+dateLabel(d)+', '+label+(d===today?', today':'')+'" title="'+label+'"><b>'+day+'</b><span>'+Number(d.slice(-2))+'</span><span class="reup-day-amount">'+(work?reupMoney(amount):'Off')+'</span><span class="reup-day-check" aria-hidden="true">'+(complete?'✓':'')+'</span></div>'}).join('')+'</div><div class="reup-availability"><button type="button" class="reup-schedule-link" onclick="go(\'schedule\',null)">Availability</button></div>';
+ return '<div class="reup-day '+(work?'work':'off')+(d===today?' today':'')+'" aria-label="'+day+' '+dateLabel(d)+', '+label+(d===today?', today':'')+'" title="'+label+'"><b>'+day+'</b><span>'+Number(d.slice(-2))+'</span><span class="reup-day-amount">'+(work?reupMoney(amount):'Off')+'</span></div>'}).join('')+'</div><div class="reup-availability"><button type="button" class="reup-schedule-link" onclick="go(\'schedule\',null)">Availability</button></div>';
 }
 function saveReup(e){e.preventDefault();const rent=REUP_RENT,prior=Math.round($('reupPrior').valueAsNumber*100),revenue=Math.round($('reupRevenue').valueAsNumber*100);if(!reupValid(prior)||!reupValid(revenue)){ $('reupError').textContent='Enter valid amounts.';return}const old=reupState;reupState={...old,rent,prior,revenue};if(prior!==old.prior)reupState.history=reupPriorDays(reupState,reupWeek(),localDateISO());if(!reupPersist()){reupState=old;$('reupError').textContent='Unable to save in this browser.';return}renderReup();$('reupTitle').setAttribute('tabindex','-1');$('reupTitle').focus({preventScroll:true})}
 const financialGoalKey='tbg-demo-financial-goal-v1';
