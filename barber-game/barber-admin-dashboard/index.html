@@ -104,7 +104,7 @@
 .reup-card .reup-availability{display:flex;justify-content:flex-end;margin-top:4px}
 .reup-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0 0 6px}
 .reup-day{display:grid;text-align:center;gap:3px;padding:7px 1px;border-radius:7px;border:1px solid #d4e3d8;background:#fff;font-size:10px;color:#3c5546}
-.reup-day b{font-size:11px}.reup-day .reup-day-amount{font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.reup-day.off{background:#e9eeea;color:#617168;border-color:transparent}.reup-day.today{outline:2px solid #007c4a;outline-offset:1px}.reup-day.work{background:#dceee1;color:#205c3c}
+.reup-day b{font-size:11px}.reup-day .reup-day-amount{font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.reup-day .reup-done-check{color:#007c4a;font-size:12px;font-weight:900;line-height:1;margin-left:2px}.reup-day.reup-done{border-color:#78ae8d}.reup-day.off{background:#e9eeea;color:#617168;border-color:transparent}.reup-day.today{outline:2px solid #007c4a;outline-offset:1px}.reup-day.work{background:#dceee1;color:#205c3c}
 .reup-card .reup-schedule-link{background:transparent;border:0;color:#215b3e;padding:8px 0;text-decoration:underline;text-underline-offset:3px;font-size:12px;font-weight:750;min-height:36px}
 .reup-card form{display:grid;gap:10px;margin-top:12px}.reup-card label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}.reup-card input{width:100%;min-width:0;min-height:44px;border:1px solid #cbd6ce;border-radius:9px;padding:10px;background:#fff;color:#17251d}.reup-card .goal-error{color:#9c2424;font-size:12px;margin:0}.reup-card .reup-actions{display:flex;gap:8px;flex-wrap:wrap}
 </style></head><body>
@@ -854,23 +854,36 @@ function reupCurrent(){
  return {today,week,r:reupState};
 }
 function reupPersist(){try{localStorage.setItem(reupKey,JSON.stringify(reupState));return true}catch{return false}}
+// The completion marker belongs to the first day that cumulative credited
+// earnings reach the weekly rent, never to each individual daily target.
+function reupCompletionDate(r,m,week,today){
+ if(m.remaining!==0)return null;
+ let cumulative=0;
+ for(const d of week){
+  if(d>today)break;
+  const amount=d===today?m.credit:r.history?.[d]?.credit;
+  if(reupValid(amount))cumulative+=amount;
+  if(cumulative>=r.rent)return d;
+ }
+ return null;
+}
 function renderReup(edit=false){
  const el=$('reupModule');if(!el)return;
  const {today,week,r}=reupCurrent(),m=reupMetrics(r,today,week);
  r.credit=m.credit;r.target=m.daily;reupPersist();
- const covered=m.remaining===0;
+ const covered=m.remaining===0,doneDate=reupCompletionDate(r,m,week,today);
  const dateLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
  const ordinal=d=>{const n=Number(d.slice(-2));return n+(n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'))};
  const weekLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short'})+' '+ordinal(d);
  const header='<div class="between"><h3 id="reupTitle">Re-Up Status</h3>'+(edit?'':'<button type="button" class="minibutton" onclick="renderReup(true);$(\'reupPrior\').focus()">Edit</button>')+'</div><div class="reup-week">Work Week: Wed '+weekLabel(week[0])+' — Tue, '+weekLabel(week[6])+'</div>';
  if(edit){el.innerHTML=header+'<p class="sub">Today’s share: '+reupMoney(m.daily)+'</p><form onsubmit="saveReup(event)"><div><label for="reupPrior">Earned toward Re-Up before today ($)</label><input id="reupPrior" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" required value="'+r.prior/100+'"></div><div><label for="reupRevenue">Today’s sample revenue ($)</label><input id="reupRevenue" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" required value="'+r.revenue/100+'"></div><p class="goal-error" id="reupError" role="alert"></p><div class="reup-actions"><button class="action" type="submit">Save</button><button class="action secondary" type="button" onclick="renderReup()">Cancel</button></div></form>';return}
- el.innerHTML=header+'<div class="reup-total" aria-label="'+reupMoney(m.earned)+' earned of '+reupMoney(r.rent)+' owed"><div class="reup-total-part"><strong>'+reupMoney(m.earned)+'</strong><small>Earned</small></div><span class="reup-total-slash" aria-hidden="true">/</span><div class="reup-total-part reup-total-owed"><strong>'+reupMoney(r.rent).slice(1)+'</strong><small>Owed</small></div></div><div class="between reup-progress-head"><b>Week progress</b><strong class="reup-percent">'+m.percent+'%</strong></div><progress max="100" value="'+m.percent+'" aria-label="Weekly Re-Up earned"></progress><p class="reup-status" role="status">'+(covered?'✓ Weekly Re-Up covered':'')+'</p><div class="reup-days" aria-label="Wednesday to Tuesday work schedule">'+week.map(d=>{const day=new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'});
+ el.innerHTML=header+'<div class="reup-total" aria-label="'+reupMoney(m.earned)+' earned of '+reupMoney(r.rent)+' owed"><div class="reup-total-part"><strong>'+reupMoney(m.earned)+'</strong><small>Earned</small></div><span class="reup-total-slash" aria-hidden="true">/</span><div class="reup-total-part reup-total-owed"><strong>'+reupMoney(r.rent).slice(1)+'</strong><small>Owed</small></div></div><div class="between reup-progress-head"><b>Week progress</b><strong class="reup-percent">'+m.percent+'%</strong></div><progress max="100" value="'+m.percent+'" aria-label="Weekly Re-Up earned"></progress><p class="reup-status" role="status">'+(covered?'Re-Up Done':'')+'</p><div class="reup-days" aria-label="Wednesday to Tuesday work schedule">'+week.map(d=>{const day=new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'});
  const record=d===today?{target:m.daily,credit:m.credit}:d<today?r.history[d]:null;
  const work=m.scheduled.includes(d)||!!(d<today&&record);
  const amount=record&&reupValid(record.credit)?record.credit:0;
- const complete=work&&record&&reupValid(record.target)&&record.target>0&&amount>=record.target;
- const label=work?reupMoney(amount)+' earned toward Re-Up'+(record&&record.target>0?', target '+reupMoney(record.target):'')+(complete?', daily target met':''):'off';
- return '<div class="reup-day '+(work?'work':'off')+(d===today?' today':'')+'" aria-label="'+day+' '+dateLabel(d)+', '+label+(d===today?', today':'')+'" title="'+label+'"><b>'+day+'</b><span>'+Number(d.slice(-2))+'</span><span class="reup-day-amount">'+(work?reupMoney(amount):'Off')+'</span></div>'}).join('')+'</div><div class="reup-availability"><button type="button" class="reup-schedule-link" onclick="go(\'schedule\',null)">Availability</button></div>';
+ const complete=d===doneDate;
+ const label=work?reupMoney(amount)+' earned toward Re-Up'+(record&&record.target>0?', target '+reupMoney(record.target):'')+(complete?', weekly Re-Up done':''):'off';
+ return '<div class="reup-day '+(work?'work':'off')+(d===today?' today':'')+(complete?' reup-done':'')+'" aria-label="'+day+' '+dateLabel(d)+', '+label+(d===today?', today':'')+'" title="'+label+'"><b>'+day+'</b><span>'+Number(d.slice(-2))+'</span><span class="reup-day-amount">'+(work?reupMoney(amount):'Off')+(complete?'<span class="reup-done-check" aria-hidden="true">✓</span>':'')+'</span></div>'}).join('')+'</div><div class="reup-availability"><button type="button" class="reup-schedule-link" onclick="go(\'schedule\',null)">Availability</button></div>';
 }
 function saveReup(e){e.preventDefault();const rent=REUP_RENT,prior=Math.round($('reupPrior').valueAsNumber*100),revenue=Math.round($('reupRevenue').valueAsNumber*100);if(!reupValid(prior)||!reupValid(revenue)){ $('reupError').textContent='Enter valid amounts.';return}const old=reupState;reupState={...old,rent,prior,revenue};if(prior!==old.prior)reupState.history=reupPriorDays(reupState,reupWeek(),localDateISO());if(!reupPersist()){reupState=old;$('reupError').textContent='Unable to save in this browser.';return}renderReup();$('reupTitle').setAttribute('tabindex','-1');$('reupTitle').focus({preventScroll:true})}
 const financialGoalKey='tbg-demo-financial-goal-v1';
