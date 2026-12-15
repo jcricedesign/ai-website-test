@@ -32,11 +32,9 @@
 @media(max-width:440px){.compact-section>.heading{--section-edge:13px;padding:11px calc(var(--section-edge) + 34px) 11px var(--section-edge);min-height:75px}.section-toggle-title{font-size:18px}.compact-section.expanded>.heading>.action{padding:8px;font-size:12px}}
 
 /* Customer directory */
-#customers .section-heading-toggle{grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
-#customers .section-heading-toggle .section-toggle-summary{grid-column:1 / -1;grid-row:2}
-#customers .customer-total-badge{grid-column:2;grid-row:1;justify-self:end;white-space:nowrap}
-
-.customer-directory-label{display:block;font-size:16px;font-weight:750;margin-bottom:10px}
+.customer-directory-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.customer-directory-label{display:block;font-size:16px;font-weight:750;margin:0}
+.customer-directory-heading .customer-total-badge{flex:none;white-space:nowrap}
 .customer-directory-search{display:block;width:100%;min-height:52px;border:1px solid #b9c8bd;border-radius:12px;padding:12px 14px;background:#fff;color:#18271f;font-size:16px}
 .customer-directory-help{font-size:12px;line-height:1.5;margin:9px 0 13px;color:#65746c}
 .customer-directory-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:68px;padding:14px 2px;border:0;border-bottom:1px solid #e3e8e3;text-align:left;background:transparent;color:#18271f;cursor:pointer}
@@ -121,9 +119,9 @@
   </div>
 </div></section>
 <section class="section compact-section" id="customers">
-<div class="heading"><button type="button" class="section-heading-toggle" aria-expanded="false" aria-controls="customersBody" onclick="toggleAdminSection('customers')"><span class="section-toggle-title">Customers</span><span class="pill customer-total-badge" id="customerTotalBadge">0 customers</span><span class="section-toggle-summary" id="customersSummary">Everyone who has booked with you</span><svg class="section-chevron bi bi-arrow-right-circle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/></svg></button></div>
+<div class="heading"><button type="button" class="section-heading-toggle" aria-expanded="false" aria-controls="customersBody" onclick="toggleAdminSection('customers')"><span class="section-toggle-title">Customers</span><span class="section-toggle-summary" id="customersSummary">Everyone who has booked with you</span><svg class="section-chevron bi bi-arrow-right-circle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/></svg></button></div>
 <div class="card customer-directory">
-<label for="customersSearch" class="customer-directory-label">Find a customer</label>
+<div class="customer-directory-heading"><label for="customersSearch" class="customer-directory-label">Find a customer</label><span class="pill customer-total-badge" id="customerTotalBadge">0 customers</span></div>
 <input class="customer-directory-search" id="customersSearch" type="search" placeholder="Name, email or phone" autocomplete="off" oninput="renderCustomers()" aria-describedby="customerSearchHelp">
 <p class="customer-directory-help" id="customerSearchHelp">Only the people who have booked with you. Nothing typed here is saved.</p>
 <div id="customersList" aria-live="polite"></div>
