@@ -267,6 +267,48 @@ for(const b of [...bookings,...futureBookings]){
  const reason=manualCancellationReasons[scheduleBookingKey(b)];
  if(typeof reason==='string'&&reason.trim()){b.status='Cancelled';b.cancelledBy='barber';b.cancelReason=reason}
 }
+// Fictional forward bookings: fill upcoming workdays more heavily near today
+// and taper farther out. Persist the seed so cancellations remain meaningful.
+function seedDemoUpcoming(today=localDateISO()){
+ const key='tbg-demo-upcoming-seed-v1';
+ let saved={through:today,records:[]};
+ try{const value=JSON.parse(localStorage.getItem(key)||'null');if(value&&/^\d{4}-\d{2}-\d{2}$/.test(value.through)&&Array.isArray(value.records))saved=value}catch{}
+ const cancellations=new Set((()=>{try{const list=JSON.parse(localStorage.getItem('tbg-demo-schedule-cancellations-v1')||'[]');return Array.isArray(list)?list:[]}catch{return []}})());
+ const records=saved.records.filter(b=>b&&typeof b.name==='string'&&typeof b.service==='string'&&typeof b.time==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.date)&&b.date>today&&Number.isFinite(b.price)&&b.price>=0&&Number.isFinite(b.duration)&&b.duration>0);
+ for(const b of records){
+  const entry={...b,status:'Confirmed'},id=scheduleBookingKey(entry),reason=manualCancellationReasons[id];
+  if(cancellations.has(id)||typeof reason==='string'&&reason.trim()){entry.status='Cancelled';entry.cancelledBy='barber';entry.cancelReason=reason||'Working hours changed (demo)'}
+  futureBookings.push(entry);
+ }
+ const horizon=new Date(today+'T12:00:00');horizon.setDate(horizon.getDate()+35);
+ const from=new Date((saved.through>today?saved.through:today)+'T12:00:00');from.setDate(from.getDate()+1);
+ const menu=services.filter(s=>!s.inquiryOnly&&Number.isFinite(s.price)&&s.price>=0&&Number.isFinite(s.duration)&&s.duration>0);
+ const clients=getClients();
+ if(menu.length&&clients.length)for(let d=new Date(from);d<=horizon;d.setDate(d.getDate()+1)){
+  const date=reupISO(d),periods=dayHoursOn(date);
+  if(!periods.length||['12-25','01-01'].includes(date.slice(5)))continue;
+  const offset=Math.round((d-new Date(today+'T12:00:00'))/86400000);
+  let seed=Number(date.replace(/-/g,''))>>>0;
+  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  const ranges=offset<=7?[6,9]:offset<=14?[4,6]:offset<=21?[2,4]:offset<=28?[1,3]:[1,2];
+  const count=ranges[0]+Math.floor(random()*(ranges[1]-ranges[0]+1));
+  const usedClients=new Set(appointmentRecordsOn(date).map(b=>b.name));
+  for(let i=0;i<count;i++){
+   const service=menu[Math.floor(random()*menu.length)];
+   const slots=[];
+   for(const p of periods)for(let start=Math.ceil(p.start/30)*30;start+service.duration<=p.end;start+=30){
+    if(!slotBooked(date,start,start+service.duration)&&!slotBlocked(date,start,start+service.duration))slots.push(start);
+   }
+   const available=clients.filter(name=>!usedClients.has(name)&&!blockedClients.has(name));
+   if(!slots.length||!available.length)continue;
+   const start=slots[Math.floor(random()*slots.length)],name=available[Math.floor(random()*available.length)];
+   const b={id:'sample-future-'+date+'-'+start,name,service:service.name,price:service.price,duration:service.duration,time:formatClock(start),date,status:'Confirmed',sample:true};
+   usedClients.add(name);records.push(b);futureBookings.push(b);
+  }
+ }
+ const through=saved.through>reupISO(horizon)?saved.through:reupISO(horizon);
+ try{localStorage.setItem(key,JSON.stringify({through,records}))}catch{}
+}
 function allUpcomingAppointments(){const now=localDateISO();return futureBookings.map((b,i)=>({...b,index:i})).filter(b=>b.date>now).sort((a,b)=>a.date.localeCompare(b.date)||(parseClock(a.time)??0)-(parseClock(b.time)??0))}
 function futureAppointmentMarkup(b){return '<div class="historyrow"><div>'+clientNameLink(b.name)+'<div class="sub">'+safe(b.time)+' · '+safe(b.service)+'</div>'+(b.status==='Cancelled'?'<div class="history-status cancelled">Cancelled</div>':'')+'</div><button type="button" class="minibutton" onclick="openSheet(&quot;futurebooking&quot;,'+b.index+')">View</button></div>'}
 function futureGroupedMarkup(entries){let last='';return entries.map(b=>{const heading=b.date!==last?'<div class="history-date">'+safe(blockDateLabel(b.date))+'</div>':'';last=b.date;return heading+futureAppointmentMarkup(b)}).join('')}
@@ -1008,6 +1050,6 @@ window.addEventListener('keydown',e=>{
  if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('sheetTitle'))){e.preventDefault();last.focus()}
  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
  else if(!nodes.includes(document.activeElement)&&document.activeElement!==$('sheetTitle')){e.preventDefault();first.focus()}
-});render();renderFinancialGoal();renderBarberProfile();renderStoredPhotos();showRequiredAcknowledgment();
+});seedDemoUpcoming();render();renderFinancialGoal();renderBarberProfile();renderStoredPhotos();showRequiredAcknowledgment();
 setupCompactSections();
 </script></body></html>
