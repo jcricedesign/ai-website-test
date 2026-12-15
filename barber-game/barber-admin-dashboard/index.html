@@ -31,55 +31,21 @@
 .section-heading-toggle:focus-visible{outline:3px solid #78a78a;outline-offset:4px;border-radius:5px}.section-heading-toggle:focus-visible::after{outline:2px solid #78a78a;outline-offset:0}
 @media(max-width:440px){.compact-section>.heading{--section-edge:13px;padding:11px calc(var(--section-edge) + 34px) 11px var(--section-edge);min-height:75px}.section-toggle-title{font-size:18px}.compact-section.expanded>.heading>.action{padding:8px;font-size:12px}}
 
-/* Customer follow-up cohorts: last completed visit, never upcoming bookings. */
-.customer-followup-groups{display:grid;gap:12px;margin-top:16px}
-.customer-cohort{border:1px solid #d9e4d9;border-radius:13px;padding:12px;background:#fff}
-.customer-cohort-header{display:flex;align-items:start;justify-content:space-between;gap:10px}
-.customer-cohort-title{font-size:15px;font-weight:800;color:#18271f}
-.customer-cohort-description{display:block;font-size:12px;color:#536358;margin-top:4px;line-height:1.4}
-.customer-cohort-count{border-radius:999px;background:#eaf2e9;color:#214e35;font-size:11px;font-weight:800;padding:6px 9px;white-space:nowrap}
-.customer-cohort-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.customer-cohort-actions button{min-height:40px;border-radius:10px;border:1px solid #b9d1be;background:#f5faf5;color:#205839;font-size:12px;font-weight:750;padding:9px 12px}
-.customer-cohort-actions button:disabled{opacity:.45;cursor:not-allowed}
-.customer-cohort-actions button.customer-message-action{background:#245a3d;color:white;border-color:#245a3d}
-.customer-cohort-list{margin-top:10px;border-top:1px solid #e5ece3}
-.customer-cohort-row{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #e8ede8}
-.customer-cohort-row:last-child{border-bottom:0}
-.customer-cohort-row input{width:20px;height:20px;min-width:20px;accent-color:#235f41;margin:0}
-.customer-cohort-row input:disabled{opacity:.4}
-.customer-cohort-person{flex:1;min-width:0}
-.customer-cohort-person .client-name{min-height:25px;padding:0}
-.customer-visit-meta{display:block;font-size:11px;color:#526056;line-height:1.4;margin-top:3px}
-.customer-six-week{display:inline-block;margin-top:4px;border-radius:6px;padding:3px 6px;font-size:10px;font-weight:750;background:#fff2d7;color:#78531d}
-.customer-cohort-empty{font-size:12px;color:#69756b;padding-top:11px;line-height:1.5}
-.customer-followup-notice{padding-top:12px;margin:0;border-top:1px solid #e5ece3;font-size:12px}
-.customer-cohort--unknown{background:#f9faf8}
-.customer-draft-review{padding:12px;background:#f0f5ee;border:1px solid #cbdcc9;border-radius:10px;margin:12px 0;line-height:1.5;font-size:13px;color:#213b2b}
-.customer-draft-review strong{display:block;margin-bottom:4px}
-@media(max-width:400px){.customer-cohort{padding:11px}.customer-cohort-actions button{font-size:11px}}
-
-/* Single-group customer workflow: pills → results → action or back. */
-.customer-bucket-picker{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 10px}
-.customer-bucket-pill{display:inline-flex;align-items:center;gap:9px;justify-content:center;min-height:46px;border-radius:999px;border:1px solid #aac3b0;padding:8px 13px;background:#fff;color:#183b28;font-size:14px;font-weight:750;cursor:pointer}
-.customer-bucket-pill:hover,.customer-bucket-pill:focus-visible{background:#f0f7ef;border-color:#497958}
-.customer-bucket-pill-count{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#e0ede1;color:#215136;min-width:24px;height:24px;font-size:11px;font-weight:800}
-.customer-bucket-hint{font-size:12px;color:#637065;line-height:1.5;margin:9px 0 10px}
-.customer-other-link{border:0;background:transparent;padding:10px 0;color:#315d43;font-size:12px;font-weight:750;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-.customer-selected-header{border-bottom:1px solid #dce6da;padding-bottom:14px}
-.customer-back{display:inline-flex;align-items:center;min-height:40px;border:0;background:none;color:#315d43;font-weight:750;font-size:13px;padding:5px 0 10px;cursor:pointer}
-.customer-selected-group{display:flex;align-items:center;gap:9px;color:#18271f;font-size:21px;margin-top:2px}
-.customer-selected-header .customer-cohort-description{margin-top:6px}
-.customer-followup-groups .customer-cohort-list{margin-top:12px}
-@media(max-width:390px){.customer-bucket-picker{gap:6px}.customer-bucket-pill{padding:8px 10px;font-size:13px;gap:6px}}
-
-/* Single customer contact; short preview on page, full results in bottom sheet. */
-.customer-single-row{display:flex;width:100%;min-height:62px;padding:12px 2px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:0;border-bottom:1px solid #e6ece5;background:transparent;color:#18271f;cursor:pointer}
-.customer-single-row:hover,.customer-single-row:focus-visible{background:#f3f8f2}
-.customer-single-row .customer-cohort-person strong{font-weight:600;font-size:14px}
-.customer-row-arrow{flex:none;color:#2e704a;font-size:20px;padding:0 8px}
-.customer-see-all{width:100%;min-height:45px;margin:13px 0 2px;border-radius:10px;display:flex;justify-content:center;align-items:center;gap:12px}
-.customer-sheet-list{max-width:100%;padding:4px 0 16px}
-.customer-sheet-list .customer-single-row{min-height:68px}
+/* Customer directory */
+.customer-directory-label{display:block;font-size:16px;font-weight:750;margin-bottom:10px}
+.customer-directory-search{display:block;width:100%;min-height:52px;border:1px solid #b9c8bd;border-radius:12px;padding:12px 14px;background:#fff;color:#18271f;font-size:16px}
+.customer-directory-help{font-size:12px;line-height:1.5;margin:9px 0 13px;color:#65746c}
+.customer-directory-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:68px;padding:14px 2px;border:0;border-bottom:1px solid #e3e8e3;text-align:left;background:transparent;color:#18271f;cursor:pointer}
+.customer-directory-row:last-child{border-bottom:0}
+.customer-directory-row:hover,.customer-directory-row:focus-visible{background:#f4f8f4}
+.customer-directory-person{min-width:0;flex:1}
+.customer-directory-person strong{display:block;font-weight:750;font-size:15px;overflow-wrap:anywhere}
+.customer-directory-meta{display:block;font-size:12px;line-height:1.45;margin-top:5px;color:#65746c}
+.customer-directory-arrow{flex:none;font-size:23px;line-height:1;color:#2a6548;padding:0 8px}
+.customer-directory-actions{display:grid;gap:12px;margin-top:14px}
+.customer-directory-actions .action{width:100%;min-height:46px}
+.customer-directory-empty{font-size:13px;color:#65746c;padding:15px 0}
+.customer-sheet-list{max-width:100%;padding-bottom:12px}
 
 /* Barber's minimum booking notice preference */
 .card.booking-notice-card{padding:12px 14px}
@@ -109,7 +75,7 @@
 .reup-day{display:grid;text-align:center;gap:3px;padding:7px 1px;border-radius:7px;border:1px solid #d4e3d8;background:#fff;font-size:10px;color:#3c5546}
 .reup-day b{font-size:11px}.reup-day .reup-day-amount{font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.reup-day .reup-done-check{color:#007c4a;font-size:12px;font-weight:900;line-height:1;margin-left:2px}.reup-day.reup-done{border-color:#78ae8d}.reup-day.off{background:#e9eeea;color:#617168;border-color:transparent}.reup-day.today{outline:2px solid #007c4a;outline-offset:1px}.reup-day.work{background:#dceee1;color:#205c3c}
 .reup-card .reup-schedule-link{background:transparent;border:0;color:#215b3e;padding:8px 0;text-decoration:underline;text-underline-offset:3px;font-size:12px;font-weight:750;min-height:36px}
-.reup-card form{display:grid;gap:10px;margin-top:12px}.reup-card label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}.reup-card input{width:100%;min-width:0;min-height:44px;border:1px solid #cbd6ce;border-radius:9px;padding:10px;background:#fff;color:#17251d}.reup-card .goal-error{color:#9c2424;font-size:12px;margin:0}.reup-card .reup-actions{display:flex;gap:8px;flex-wrap:wrap}
+
 </style></head><body>
 <div class="shell"><header class="top"><button class="brand-home" type="button" onclick="go('today',document.querySelector('.navinside button'))" aria-label="Chop It Up — Home"><img class="brand-logo" src="/barber-game/chop-it-up/ChopItUp-Logo.png" alt="Chop It Up Barbershops" width="120" height="48" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="brand" hidden>CHOP IT UP</span></button><button type="button" class="home-link" onclick="go('today',document.querySelector('.navinside button'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg>Home</button></header>
 <div class="hero" id="today"><span class="eyebrow">Barber workspace · Mobile concept</span><h1>Good morning, Kyle.</h1><p class="muted">Your day at Chop It Up · Kirkland</p><div class="identity"><div class="avatar" id="headerPhoto">KB</div><div><b id="headerBarberName">Kyle Brown</b><span>Barber profile · Active</span></div></div><div class="demo">Interactive prototype — sample bookings and amounts only. Nothing updates a live account.</div></div>
@@ -142,12 +108,16 @@
   </div>
 </div></section>
 <section class="section compact-section" id="customers">
-<div class="heading"><button type="button" class="section-heading-toggle" aria-expanded="false" aria-controls="customersBody" onclick="toggleAdminSection('customers')"><span class="section-toggle-title">Customers</span><span class="section-toggle-summary" id="customersSummary">Customer directory</span><svg class="section-chevron bi bi-arrow-right-circle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/></svg></button></div>
-<div class="card customer-followups"><div class="between"><b>Customer follow-ups</b><span class="pill" id="customersCount">0 customers</span></div>
-<p class="sub" style="margin:8px 0 14px">Grouped by time since the last completed appointment. Six-week follow-ups are highlighted for attention.</p>
-<label for="customersSearch" class="sub" style="display:block;margin-bottom:7px">Find a customer</label><input id="customersSearch" type="search" placeholder="Search customers" autocomplete="off" oninput="renderCustomers()" aria-label="Search customers" style="width:100%;min-height:44px">
-<div class="customer-followup-groups" id="customersList" aria-live="polite"></div>
-<p class="sub customer-followup-notice">Illustrative customer history and fictional contacts. Reminders are saved as drafts only—no messages are delivered. A live integration would require consent and opt-out checks before sending individually.</p>
+<div class="heading"><button type="button" class="section-heading-toggle" aria-expanded="false" aria-controls="customersBody" onclick="toggleAdminSection('customers')"><span class="section-toggle-title">Customers</span><span class="section-toggle-summary" id="customersSummary">Everyone who has booked with you</span><svg class="section-chevron bi bi-arrow-right-circle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/></svg></button></div>
+<div class="card customer-directory">
+<label for="customersSearch" class="customer-directory-label">Find a customer</label>
+<input class="customer-directory-search" id="customersSearch" type="search" placeholder="Name, email or phone" autocomplete="off" oninput="renderCustomers()" aria-describedby="customerSearchHelp">
+<p class="customer-directory-help" id="customerSearchHelp">Only the people who have booked with you. Nothing typed here is saved.</p>
+<div id="customersList" aria-live="polite"></div>
+<div class="customer-directory-actions">
+<button type="button" class="action ghost" onclick="openSheet('customerlist')">Show all customers</button>
+<button type="button" class="action ghost" onclick="openSheet('manageblocked')">Manage blocked clients</button>
+</div>
 </div></section>
 <section class="section compact-section" id="schedule"><div class="heading"><button type="button" class="section-heading-toggle" aria-expanded="false" aria-controls="scheduleBody" onclick="toggleAdminSection('schedule')"><span class="section-toggle-title">Availability</span><span class="section-toggle-summary" id="scheduleSummary">Hours and time blocks</span><svg class="section-chevron bi bi-arrow-right-circle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/></svg></button><button class="action secondary" onclick="openSheet('block')">Block time</button></div><div class="card"><div class="between"><b>Weekly hours</b><span class="sub">Tap a day to edit</span></div><div id="days"></div></div><div class="card booking-notice-card"><div class="booking-notice-row"><div class="booking-notice-copy"><label for="bookingNoticeSelect">Minimum Booking Notice</label><p class="sub" id="bookingNoticeHelp">How far ahead clients must book.</p></div><select class="booking-notice-select" id="bookingNoticeSelect" name="minimumBookingNotice" aria-describedby="bookingNoticeHelp" onchange="setMinimumBookingNotice(Number(this.value))"><option value="5">5 min</option><option value="15">15 min</option><option value="30" selected>30 min</option><option value="60">1 hour</option></select></div></div><div class="card"><div class="between"><b>Blocked time slots</b><span class="pill" id="blockedSlotCount">0 blocks</span></div><p class="sub" style="margin-top:7px">Temporarily remove availability for a specific date.</p><div id="blockedSlotList"></div><button type="button" class="action secondary" style="width:100%;margin-top:12px" onclick="openSheet('block')">+ Block a time slot</button><button type="button" class="action ghost" style="width:100%;margin-top:9px" onclick="openSheet('blockday')">Block entire day off</button></div><div class="card" aria-labelledby="blockedClientsTitle"><div class="between"><b id="blockedClientsTitle">Blocked clients</b><span class="pill" id="blockedClientCount">0 blocked</span></div><p class="sub" style="margin-top:7px">Manage customers who are blocked from requesting appointments.</p><div id="blockedClientList" aria-live="polite"></div><button type="button" class="action secondary" style="width:100%;margin-top:12px" onclick="openSheet('blockclient')">+ Block a client</button></div><div class="notice">Schedule and blocked-client changes are demonstration-only and saved in this browser. They do not affect real customer bookings.</div></section>
 <section class="section compact-section" id="services"><div class="heading"><button type="button" class="section-heading-toggle" aria-expanded="false" aria-controls="servicesBody" onclick="toggleAdminSection('services')"><span class="section-toggle-title">Services & pricing</span><span class="section-toggle-summary" id="servicesSummary">Services and pricing</span><svg class="section-chevron bi bi-arrow-right-circle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/></svg></button><button class="action secondary" onclick="openSheet('service')">+ Add</button></div><div id="serviceList"></div></section>
@@ -600,7 +570,7 @@ function changePaymentMethod(input){if(!input.checked)return;document.querySelec
 let mode='',selected=-1,previousFocus=null,photoDraft=null,photoBusy=false;
 const blockedClients=new Set((()=>{try{const saved=JSON.parse(localStorage.getItem('tbg-demo-blocked-clients')||'[]');return Array.isArray(saved)?saved.filter(x=>typeof x==='string'):[]}catch{return []}})());const $=id=>document.getElementById(id);
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function demoClientContact(name){const list=getClients();const index=Math.max(0,list.indexOf(name));return {email:name.trim().toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'')+'@example.com',phone:'(206) 555-'+String(100+index).padStart(4,'0')}}
+function demoClientContact(name,list=getClients()){const index=Math.max(0,list.indexOf(name));return {email:name.trim().toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'')+'@example.com',phone:'(206) 555-'+String(100+index).padStart(4,'0')}}
 function getClients(){return [...new Set([...bookings,...pastBookings,...futureBookings].map(x=>x.name).concat([...blockedClients]))].sort((a,b)=>a.localeCompare(b))}
 function renderBlockedClients(){const count=$('blockedClientCount'),list=$('blockedClientList');if(!count||!list)return;const names=[...blockedClients].sort((a,b)=>a.localeCompare(b));count.textContent=names.length+' blocked';list.innerHTML=names.length?names.slice(0,3).map(name=>'<div class="listrow" style="gap:10px"><div style="min-width:0;flex:1">'+clientNameLink(name)+'</div><button type="button" class="minibutton" onclick="openSheet(&quot;unblockclient&quot;,'+getClients().indexOf(name)+')" aria-label="Unblock '+safe(name)+'">Unblock</button></div>').join(''):'<p class="sub" style="padding:14px 0 4px">No blocked clients yet.</p>';if(names.length>3)list.innerHTML+='<button type="button" class="action ghost" style="width:100%;margin-top:10px" onclick="openSheet(&quot;manageblocked&quot;)">See all blocked clients ('+names.length+')</button>'}
 function blockedClientMarkup(){const names=[...blockedClients].sort((a,b)=>a.localeCompare(b));const rows=names.length?names.map(name=>'<div class="blocked-row"><div style="min-width:0;flex:1">'+clientNameLink(name)+'<div class="sub" style="margin-top:4px;overflow-wrap:anywhere">'+safe(demoClientContact(name).email)+'</div><div class="sub">'+safe(demoClientContact(name).phone)+'</div><div class="blocked-tag">Blocked in this demo</div></div><div class="block-tools"><button type="button" class="minibutton" onclick="openClientDetails('+JSON.stringify(name).replace(/"/g,'&quot;')+')">View details</button><button type="button" class="minibutton" onclick="openSheet(&quot;unblockclient&quot;,'+getClients().indexOf(name)+')">Unblock</button></div></div>').join(''):'<p class="sub" style="margin:16px 0">No clients are blocked.</p>';return '<p class="photo-hint">Review blocked customers only when needed. Contact information is fictional and for this demo.</p><div class="card" style="margin:12px 0"><div class="between"><strong>Blocked clients</strong><span class="pill">'+names.length+' blocked</span></div>'+rows+'</div><button type="button" class="action secondary" style="width:100%" onclick="openSheet(&quot;blockclient&quot;)">+ Block another client</button>'}
@@ -648,75 +618,43 @@ function renderYearlyReports(){
  list.innerHTML+='<button type="button" id="yearlyReportsToggle" class="action ghost" style="width:100%;margin-top:13px" aria-expanded="'+showAllYearlyReports+'" onclick="toggleYearlyReports()">'+(showAllYearlyReports?'Show less':'See all')+'</button>';
 }
 
-// Explicitly simulated historical visits make each follow-up cohort testable.
-// Real integrations must replace this fallback and respect permission to message.
-const sampleVisitAges={ 'Alex Rivera':12,'Jordan Lee':34,'Sam Taylor':47,'Casey Morgan':74,'Devin Brooks':9,'Robin Carter':63,'Jesse Wilson':5,'Avery Thomas':39 };
-const customerFollowupBuckets=[
- {id:'seven',title:'7 days',description:'Last cut 7–29 days ago',min:7,max:29},
- {id:'thirty',title:'30 days',description:'Last cut 30–59 days ago · six-week check-in',min:30,max:59},
- {id:'sixty',title:'60 days',description:'Last cut 60+ days ago',min:60,max:Infinity}
-];
-let activeCustomerBucket=null,customerDraftRecipients=[];
-const customerFollowupDraftKey='tbg-demo-customer-reminder-drafts-v1';
-let customerFollowupDrafts=(()=>{try{const stored=JSON.parse(localStorage.getItem(customerFollowupDraftKey)||'[]');return Array.isArray(stored)?stored:[]}catch{return []}})();
 function customerLocalDate(date){const parts=date.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(parts)return new Date(+parts[1],+parts[2]-1,+parts[3],12);const parsed=new Date(date);return Number.isNaN(parsed.getTime())?null:new Date(parsed.getFullYear(),parsed.getMonth(),parsed.getDate(),12)}
-function customerDaysSince(date){const day=customerLocalDate(date),now=customerLocalDate(localDateISO());return day?Math.max(0,Math.round((now-day)/86400000)):null}
-function demoVisitDate(daysAgo){const day=customerLocalDate(localDateISO());day.setDate(day.getDate()-daysAgo);return day.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
-function customerLastVisit(name){
- const completed=[...pastBookings,...bookings,...futureBookings].filter(b=>b.name===name&&b.status==='Completed'&&b.date).map(b=>({date:customerLocalDate(b.date),label:b.date,source:'completed'})).filter(b=>b.date&&b.date.getTime()<=Date.now()).sort((a,b)=>b.date-a.date);
- if(completed.length){const visit=completed[0];return {date:visit.label,days:customerDaysSince(visit.label),source:'completed'}}
- if(Object.hasOwn(sampleVisitAges,name))return {date:demoVisitDate(sampleVisitAges[name]),days:sampleVisitAges[name],source:'sample'};
- return {date:null,days:null,source:'unknown'};
+// Only customers with a booking are shown; blocked-only entries remain in blocked-client management.
+function customerDirectoryData(query=''){
+ const today=localDateISO(),people=new Map(),contactNames=getClients();
+ for(const booking of [...pastBookings,...bookings,...futureBookings]){
+  if(!booking.name)continue;
+  let person=people.get(booking.name);
+  if(!person){person={name:booking.name,count:0,next:null,last:null};people.set(booking.name,person)}
+  person.count++;
+  const date=customerLocalDate(booking.date||today),iso=date?reupISO(date):'';
+  if(iso>=today&&activeScheduledAppointment(booking)&&(!person.next||iso<person.next))person.next=iso;
+  if(iso&&iso<=today&&booking.status==='Completed'&&(!person.last||iso>person.last))person.last=iso;
+ }
+ const q=query.trim().toLowerCase(),digits=q.replace(/\D/g,'');
+ const matches=Array.from(people.values()).filter(person=>{
+  if(!q)return true;
+  const contact=demoClientContact(person.name,contactNames);
+  return [person.name,contact.email,contact.phone].some(value=>value.toLowerCase().includes(q))||
+   (/^[+\d\s().-]+$/.test(q)&&digits&&contact.phone.replace(/\D/g,'').includes(digits));
+ });
+ return matches.sort((a,b)=>(a.next||'9999-99-99').localeCompare(b.next||'9999-99-99')||(b.last||'').localeCompare(a.last||'')||a.name.localeCompare(b.name));
 }
-function customerFollowupData(){
- const all=getClients().map(name=>({name,...customerLastVisit(name),blocked:blockedClients.has(name)}));
- return {all,cohorts:customerFollowupBuckets.map(bucket=>({...bucket,people:all.filter(p=>p.days!==null&&p.days>=bucket.min&&p.days<=bucket.max).sort((a,b)=>b.days-a.days)})),recent:all.filter(p=>p.days!==null&&p.days<7),unknown:all.filter(p=>p.days===null)};
-}
-function eligibleCustomerNames(bucketId){const bucket=customerFollowupData().cohorts.find(b=>b.id===bucketId);return bucket?bucket.people.filter(p=>!p.blocked).map(p=>p.name):[]}
-function showCustomerBucket(id){if(id!=='other'&&!customerFollowupBuckets.some(bucket=>bucket.id===id))return;activeCustomerBucket=id;renderCustomers()}
-function backToCustomerBuckets(){activeCustomerBucket=null;const search=$('customersSearch');if(search)search.value='';renderCustomers()}
-function customerBucketPeople(id,search=''){const data=customerFollowupData();const bucket=data.cohorts.find(item=>item.id===id);return (bucket?bucket.people:[...data.recent,...data.unknown]).filter(person=>person.name.toLowerCase().includes(search.toLowerCase()))}
-function customerActionRow(person,id){const quoted=JSON.stringify(person.name).replace(/"/g,'&quot;'),bucketQuoted=JSON.stringify(id).replace(/"/g,'&quot;');
- const visit=person.days===null?'No completed visit recorded':person.days+' days since last cut · '+safe(person.date);
- const extra=(person.source==='sample'?' · Demo history':'')+(person.blocked?' · Blocked':'');
- const action=person.blocked||id==='other'?'openClientDetails('+quoted+')':'openCustomerFollowup('+bucketQuoted+','+quoted+')';
- return '<button type="button" class="customer-single-row" onclick="'+action+'" aria-label="'+(person.blocked||id==='other'?'View details for ':'Prepare reminder for ')+safe(person.name)+'"><span class="customer-cohort-person"><strong>'+safe(person.name)+'</strong><span class="customer-visit-meta">'+visit+extra+'</span>'+(person.days>=42&&person.days<60?'<span class="customer-six-week">6+ weeks · Follow-up suggested</span>':'')+'</span><span class="customer-row-arrow" aria-hidden="true">→</span></button>';
+function customerDirectoryRow(person){
+ const count=person.count+' '+(person.count===1?'appointment':'appointments');
+ const next=person.next?' · next on '+customerLocalDate(person.next).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+ return '<button type="button" class="customer-directory-row" onclick="openClientDetails('+safe(JSON.stringify(person.name))+')"><span class="customer-directory-person"><strong>'+safe(person.name)+'</strong><span class="customer-directory-meta">'+safe(count+next)+'</span></span><span class="customer-directory-arrow" aria-hidden="true">→</span></button>';
 }
 function renderCustomers(){
- const root=$('customersList'),count=$('customersCount');if(!root||!count)return;
- const q=($('customersSearch')?.value||'').trim().toLowerCase(),data=customerFollowupData();
- count.textContent=data.all.length+' customers';
- const bucketButtons=data.cohorts.map(bucket=>
-  '<button type="button" class="customer-bucket-pill" data-bucket="'+bucket.id+'" onclick="showCustomerBucket(&quot;'+bucket.id+'&quot;)"><span>'+bucket.title+'</span><span class="customer-bucket-pill-count">'+bucket.people.length+'</span></button>'
- ).join('');
- if(!activeCustomerBucket){
-  root.innerHTML='<div class="customer-bucket-picker" role="group" aria-label="Choose a last-visit group">'+bucketButtons+'</div>'+
-   '<p class="customer-bucket-hint">Choose a group to review individual customers.</p>'+
-   '<button type="button" class="customer-other-link" onclick="showCustomerBucket(&quot;other&quot;)">Other customers · '+(data.recent.length+data.unknown.length)+' <span aria-hidden="true">→</span></button>';
-  return;
- }
- const bucket=data.cohorts.find(item=>item.id===activeCustomerBucket);
- const people=customerBucketPeople(activeCustomerBucket,q),total=customerBucketPeople(activeCustomerBucket).length;
- const heading=bucket?bucket.title:'Other customers',description=bucket?bucket.description:'Seen within 7 days or no completed visit recorded';
- const header='<div class="customer-selected-header"><button type="button" class="customer-back" onclick="backToCustomerBuckets()" aria-label="Back to customer groups">← Back</button><div class="customer-selected-group"><b>'+heading+'</b><span class="customer-cohort-count">'+total+'</span></div><p class="customer-cohort-description">'+description+'</p></div>';
- const first=people.slice(0,3),more=people.length>0;
- root.innerHTML=header+'<div class="customer-cohort-list">'+(first.length?first.map(person=>customerActionRow(person,activeCustomerBucket)).join(''):'<p class="customer-cohort-empty">No matching customers.</p>')+'</div>'+
- (more?'<button type="button" class="action secondary customer-see-all" onclick="openSheet(&quot;customerlist&quot;,&quot;'+activeCustomerBucket+'&quot;)">See all '+people.length+' customers <span aria-hidden="true">↗</span></button>':'')+
- '<p class="customer-bucket-hint">'+(bucket?'Tap a customer to prepare an individual reminder. No message is sent.':'Tap a customer to view their details.')+'</p>';
+ const root=$('customersList');if(!root)return;
+ const people=customerDirectoryData($('customersSearch')?.value||'');
+ root.innerHTML=people.length?people.slice(0,3).map(customerDirectoryRow).join(''):'<p class="customer-directory-empty">No matching customers.</p>';
 }
-function openCustomerFollowup(bucketId,name){
- const person=customerBucketPeople(bucketId).find(person=>person.name===name);
- if(!person){toast('Customer is not in this group');return}
- if(person.blocked){toast('This demo customer is blocked');return}
- customerDraftRecipients=[name];openSheet('customerfollowup',bucketId);
-}
-function renderCustomerFollowupDraft(){const box=$('customerDraftRecipients');if(box)box.textContent=customerDraftRecipients[0]||'No customer selected'}
 function renderCustomerSheetList(){
  const target=$('customerSheetList');if(!target)return;
- const query=($('customerSheetSearch')?.value||'').trim().toLowerCase();
- const people=customerBucketPeople(String(selected),query);
- const count=$('customerSheetCount');if(count)count.textContent=people.length+' shown';
- target.innerHTML=people.length?people.map(person=>customerActionRow(person,String(selected))).join(''):'<p class="customer-cohort-empty">No matching customers.</p>';
+ const people=customerDirectoryData($('customerSheetSearch')?.value||'');
+ const count=$('customerSheetCount');if(count)count.textContent=people.length+' '+(people.length===1?'customer':'customers');
+ target.innerHTML=people.length?people.map(customerDirectoryRow).join(''):'<p class="customer-directory-empty">No matching customers.</p>';
 }
 function renderClientDirectory(){const q=($('clientDirectorySearch')?.value||'').trim().toLowerCase(),names=getClients().filter(n=>n.toLowerCase().includes(q));$('clientDirectoryResults').innerHTML=names.length?names.map(name=>'<div class="listrow">'+clientNameLink(name)+'</div>').join(''):'<p class="photo-hint">No clients match this search.</p>'}
 function clientNameLink(name){return '<button type="button" class="client-name" onclick="openClientDetails('+safe(JSON.stringify(name))+')">'+safe(name)+'</button>'}
@@ -798,7 +736,7 @@ function toggleAdminSection(id,forceOpen,reorient=true){
 }
 function updateCompactSectionSummaries(){const put=(id,value)=>{const el=$(id+'Summary');if(el)el.textContent=value};
  const todayRows=todayAppointmentRows();put('bookings',todayRows.length+' appointments today');
- put('customers',getClients().length+' customers · 7 / 30 / 60-day follow-ups');
+ put('customers','Everyone who has booked with you');
  const openDays=days.filter(day=>day.periods.length).length;
  const periods=days.reduce((sum,day)=>sum+day.periods.length,0);
  put('schedule',openDays+' days scheduled · '+periods+' work periods · '+bookingNoticeLabel(minimumBookingNotice,true)+' booking notice · '+timeBlocks.length+' time blocks');
@@ -902,7 +840,7 @@ function reupCompletionDate(r,m,week,today){
  }
  return null;
 }
-function renderReup(edit=false){
+function renderReup(){
  const el=$('reupModule');if(!el)return;
  const {today,week,r}=reupCurrent(),m=reupMetrics(r,today,week);
  r.credit=m.credit;r.target=m.daily;reupPersist();
@@ -910,8 +848,7 @@ function renderReup(edit=false){
  const dateLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
  const ordinal=d=>{const n=Number(d.slice(-2));return n+(n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'))};
  const weekLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short'})+' '+ordinal(d);
- const header='<div class="between"><h3 id="reupTitle">Re-Up Status</h3>'+(edit?'':'<button type="button" class="minibutton" onclick="renderReup(true);$(\'reupPrior\').focus()">Edit</button>')+'</div><div class="reup-week">Work Week: Wed '+weekLabel(week[0])+' — Tue, '+weekLabel(week[6])+'</div>';
- if(edit){el.innerHTML=header+'<p class="sub">Today’s share: '+reupMoney(m.daily)+'</p><form onsubmit="saveReup(event)"><div><label for="reupPrior">Earned toward Re-Up before today ($)</label><input id="reupPrior" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" required value="'+r.prior/100+'"></div><div><label for="reupRevenue">Today’s sample revenue ($)</label><input id="reupRevenue" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" required value="'+r.revenue/100+'"></div><p class="goal-error" id="reupError" role="alert"></p><div class="reup-actions"><button class="action" type="submit">Save</button><button class="action secondary" type="button" onclick="renderReup()">Cancel</button></div></form>';return}
+ const header='<h3 id="reupTitle">Re-Up Status</h3><div class="reup-week">Work Week: Wed '+weekLabel(week[0])+' — Tue, '+weekLabel(week[6])+'</div>';
  el.innerHTML=header+'<div class="reup-total" aria-label="'+reupMoney(m.earned)+' earned of '+reupMoney(r.rent)+' owed"><div class="reup-total-part"><strong>'+reupMoney(m.earned)+'</strong><small>Earned</small></div><span class="reup-total-slash" aria-hidden="true">/</span><div class="reup-total-part reup-total-owed"><strong>'+reupMoney(r.rent).slice(1)+'</strong><small>Owed</small></div></div><div class="between reup-progress-head"><b>Week progress</b><strong class="reup-percent">'+m.percent+'%</strong></div><progress max="100" value="'+m.percent+'" aria-label="Weekly Re-Up earned"></progress><p class="reup-status" role="status">'+(covered?'Re-Up Done':'')+'</p><div class="reup-days" aria-label="Wednesday to Tuesday work schedule">'+week.map(d=>{const day=new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'});
  const record=d===today?{target:m.daily,credit:m.credit}:d<today?r.history[d]:null;
  const work=m.scheduled.includes(d)||!!(d<today&&record);
@@ -920,7 +857,6 @@ function renderReup(edit=false){
  const label=work?reupMoney(amount)+' earned toward Re-Up'+(record&&record.target>0?', target '+reupMoney(record.target):'')+(complete?', weekly Re-Up done':''):'off';
  return '<div class="reup-day '+(work?'work':'off')+(d===today?' today':'')+(complete?' reup-done':'')+'" aria-label="'+day+' '+dateLabel(d)+', '+label+(d===today?', today':'')+'" title="'+label+'"><b>'+day+'</b><span>'+Number(d.slice(-2))+'</span><span class="reup-day-amount">'+(work?reupMoney(amount):'Off')+(complete?'<span class="reup-done-check" aria-hidden="true">✓</span>':'')+'</span></div>'}).join('')+'</div><div class="reup-availability"><button type="button" class="reup-schedule-link" onclick="go(\'schedule\',null)">Availability</button></div>';
 }
-function saveReup(e){e.preventDefault();const rent=REUP_RENT,prior=Math.round($('reupPrior').valueAsNumber*100),revenue=Math.round($('reupRevenue').valueAsNumber*100);if(!reupValid(prior)||!reupValid(revenue)){ $('reupError').textContent='Enter valid amounts.';return}const old=reupState;reupState={...old,rent,prior,revenue};if(prior!==old.prior)reupState.history=reupPriorDays(reupState,reupWeek(),localDateISO());if(!reupPersist()){reupState=old;$('reupError').textContent='Unable to save in this browser.';return}renderReup();$('reupTitle').setAttribute('tabindex','-1');$('reupTitle').focus({preventScroll:true})}
 const financialGoalKey='tbg-demo-financial-goal-v1';
 let financialGoal=(()=>{try{const g=JSON.parse(localStorage.getItem(financialGoalKey)||'null');if(g&&(!Number.isFinite(g.tips)||g.tips<0))g.tips=0;return g&&Number.isFinite(g.target)&&g.target>0&&Number.isFinite(g.progress)&&g.progress>=0&&/^\d{4}-\d{2}-\d{2}$/.test(g.deadline)&&Number.isFinite(Date.parse(g.deadline))?g:null}catch{return null}})();
 const goalMoney=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
@@ -1030,20 +966,9 @@ else if(type==='profile'){title='Edit barber profile';fields='<p class="photo-hi
 else if(type==='profile-photo'){title='Barber profile photo';photoDraft=localStorage.getItem('tbg-demo-barber-photo')||'';fields='<div class="photo-preview" id="photoPreview" aria-live="polite"></div><label for="photoUpload">Choose a photo</label><input type="file" id="photoUpload" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" onchange="readPhoto(this)"><p class="photo-hint">Choose an image from your phone or computer. The demo stores a resized copy only in this browser, not on a server.</p><div class="photo-controls"><button type="button" class="action danger" onclick="removePhotoDraft()">Remove photo</button></div>';save='Save photo'}
 else if(type==='readmessage'){const m=messages.find(x=>x.id===index);if(!m){closeSheet();return}title='Message';fields='<div class="eyebrow" style="margin-bottom:8px">Message details</div><h3 style="font-size:21px;margin:0 0 12px">'+safe(m.subject)+'</h3>'+detailPair('From',m.from)+detailPair('Date',m.date)+'<div class="message-body" style="margin-top:18px">'+safe(m.body)+'</div><p class="photo-hint" style="margin-top:20px">Sample message — no live messaging service connected.</p>';save='Close'}
 else if(type==='customerlist'){
- const cohort=customerFollowupBuckets.find(b=>b.id===index);
- title=(cohort?cohort.title:'Other customers')+' · All customers';
- fields='<p class="photo-hint">Choose one customer to prepare an individual reminder. This is sample data; nothing is sent.</p><label for="customerSheetSearch">Find a customer</label><input id="customerSheetSearch" type="search" placeholder="Search this group" oninput="renderCustomerSheetList()" autocomplete="off"><p class="photo-hint" id="customerSheetCount"></p><div id="customerSheetList" class="customer-sheet-list"></div>';
+ title='All customers';
+ fields='<label for="customerSheetSearch">Find a customer</label><input id="customerSheetSearch" type="search" placeholder="Name, email or phone" value="'+safe($('customersSearch')?.value||'')+'" oninput="renderCustomerSheetList()" autocomplete="off"><p class="photo-hint" id="customerSheetCount"></p><div id="customerSheetList" class="customer-sheet-list"></div>';
  save='Close';
-}
-else if(type==='customerfollowup'){
- const cohort=customerFollowupBuckets.find(b=>b.id===index);
- if(!cohort||customerDraftRecipients.length!==1){toast('Choose one customer first');return}
- title='Remind '+customerDraftRecipients[0];
-
- const defaultSubject='Time for a fresh cut?';
- const defaultBody="Hi! When you’re ready for your next haircut, we’d love to see you again at Chop It Up. Reach out to book a time that works for you.";
- fields='<p class="photo-hint">Prepare a '+safe(cohort.title)+' follow-up for one sample customer. Nothing is sent.</p><div class="customer-draft-review"><strong>Customer</strong><span id="customerDraftRecipients"></span></div><p class="photo-hint">Before any real sending, the system must verify customer messaging consent, opt-outs, and available contact details. This prototype has none of those integrations.</p><label for="customerFollowupSubject">Message subject</label><input id="customerFollowupSubject" name="subject" maxlength="120" value="'+safe(defaultSubject)+'" required><label for="customerFollowupBody">Reminder message</label><textarea id="customerFollowupBody" name="body" rows="5" maxlength="2000" required>'+safe(defaultBody)+'</textarea>';
- save='Save draft (not send)';
 }
 else if(type==='composemessage'){title='Create message';recipientMode='all';selectedShops=new Set();selectedBarbers=new Set();fields='<p class="photo-hint">All barbers can compose a message in this concept. Select recipients before writing. This demo never delivers messages.</p><label>Send to</label><div class="recipient-modes" role="group" aria-label="Choose recipients"><button type="button" class="recipient-mode" data-recipient-mode="all" aria-pressed="true" onclick="selectRecipientMode(&quot;all&quot;)">All barbers</button><button type="button" class="recipient-mode" data-recipient-mode="shops" aria-pressed="false" onclick="selectRecipientMode(&quot;shops&quot;)">Shops</button><button type="button" class="recipient-mode" data-recipient-mode="barbers" aria-pressed="false" onclick="selectRecipientMode(&quot;barbers&quot;)">Specific barbers</button></div><input id="recipientSearch" class="recipient-search" type="search" placeholder="Search shops or barbers" aria-label="Search recipients" oninput="renderRecipientPicker()" hidden><p class="photo-hint" id="recipientMatchCount" role="status"></p><div id="recipientOptions"></div><div class="recipient-summary" id="recipientSummary" aria-live="polite"></div><label for="messageSubject">Subject</label><input id="messageSubject" name="subject" required maxlength="120" placeholder="Message subject"><label for="messageBody">Message</label><textarea id="messageBody" name="body" required maxlength="4000" placeholder="Write your message" rows="6"></textarea>';save='Save demo message'}
 else if(type==='boothvoucher'){if(voucherClaimed){toast('Voucher already claimed in demo');return}title='Re-Up Voucher';fields='<p style="font-size:18px;font-weight:750;margin:8px 0 12px">Use your 7-day voucher?</p><p class="photo-hint">Demo only. No actual rent credit will be applied.</p>';save='Yes'}
@@ -1051,7 +976,7 @@ else if(type==='clients'){title='Client details';fields='<label for="clientDirec
 else if(type==='findshop'){title='Find a shop';fields='<label for="shopSearch">Search shops</label><input id="shopSearch" type="search" autocomplete="off" placeholder="Start typing a shop or location" oninput="renderShopMatches()" onkeydown="shopSearchKeys(event)"><p class="photo-hint" id="shopMatchCount" role="status"></p><div class="shop-results" id="shopMatches"></div>';save='Close'}
 else if(type==='shopdetail'){const shop=barberShops[index];if(!shop)return;title=shop;fields='<p class="photo-hint">Chop It Up · sample shop roster</p>'+barberDirectory.filter(b=>b.shop===shop).map(b=>'<div class="listrow">'+safe(b.name)+'</div>').join('')+'<button type="button" class="action secondary" style="width:100%;margin-top:14px" onclick="messageShop('+index+')">Message this shop</button><button type="button" class="payment-edit-link" onclick="openSheet(&quot;findshop&quot;)">Back to shop search</button>';save='Close'}
 else if(type==='more'){title='All actions';fields=moreActionsMarkup()}
-$('sheetTitle').textContent=title;$('sheetFields').innerHTML=fields;$('saveBtn').textContent=save;$('saveBtn').disabled=false;$('saveBtn').classList.toggle('block-client-danger',type==='blockclientdirect'||type==='blockclient');document.querySelector('#sheetForm .sheetfooter button[type="button"]').textContent=type==='block'?'Done':type==='allbookings'||type==='cancelbookings'?'Close':'Cancel';$('saveBtn').classList.toggle('hidden',type==='customerlist'||type==='clients'||type==='findshop'||type==='shopdetail'||type==='more'||type==='block'||type==='manageblocked'||type==='allfuture'||type==='futurebooking'||type==='readmessage'||type==='pastbooking'||type==='clientdetail'||type==='allbookings'||type==='cancelbookings'||(type==='blockclient'&&getClients().every(name=>blockedClients.has(name))));$('veil').classList.add('open');document.body.style.overflow='hidden';if(type==='profile-photo')renderPhotoPreview();if(type==='blockclient')filterClientChoices('');if(type==='composemessage')renderRecipientPicker();if(type==='customerlist')renderCustomerSheetList();if(type==='customerfollowup')renderCustomerFollowupDraft();if(type==='service')toggleInquiryOnly();if(type==='day'){
+$('sheetTitle').textContent=title;$('sheetFields').innerHTML=fields;$('saveBtn').textContent=save;$('saveBtn').disabled=false;$('saveBtn').classList.toggle('block-client-danger',type==='blockclientdirect'||type==='blockclient');document.querySelector('#sheetForm .sheetfooter button[type="button"]').textContent=type==='block'?'Done':type==='allbookings'||type==='cancelbookings'?'Close':'Cancel';$('saveBtn').classList.toggle('hidden',type==='customerlist'||type==='clients'||type==='findshop'||type==='shopdetail'||type==='more'||type==='block'||type==='manageblocked'||type==='allfuture'||type==='futurebooking'||type==='readmessage'||type==='pastbooking'||type==='clientdetail'||type==='allbookings'||type==='cancelbookings'||(type==='blockclient'&&getClients().every(name=>blockedClients.has(name))));$('veil').classList.add('open');document.body.style.overflow='hidden';if(type==='profile-photo')renderPhotoPreview();if(type==='blockclient')filterClientChoices('');if(type==='composemessage')renderRecipientPicker();if(type==='customerlist')renderCustomerSheetList();if(type==='service')toggleInquiryOnly();if(type==='day'){
  dayTimeDraftDirty=false;
  toggleDayHours();
  if(days[index].periods.length){
@@ -1076,14 +1001,6 @@ function closeSheet(){
 }
 function toast(message){const t=$('toast');t.textContent=message;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
 function saveSheet(e){e.preventDefault();if(mode==='deleteservice'){deleteSelectedService();return}if(mode==='blockday'){saveFullDayOff();return}const d=Object.fromEntries(new FormData(e.target));
-if(mode==='customerfollowup'){
- const cohort=customerFollowupBuckets.find(b=>b.id===selected),recipients=customerDraftRecipients.filter(name=>!blockedClients.has(name));
- const subject=String(d.subject||'').trim(),body=String(d.body||'').trim();
- if(!cohort||recipients.length!==1||!subject||!body){toast('Choose one customer and complete the draft');return}
- const draft={id:'customer-draft-'+Date.now(),bucket:cohort.id,subject,body,recipients:[...recipients],savedAt:new Date().toISOString(),delivered:false};
- try{localStorage.setItem(customerFollowupDraftKey,JSON.stringify([...customerFollowupDrafts,draft]))}catch{toast('Unable to save the reminder draft in this browser');return}
- customerFollowupDrafts.push(draft);renderCustomers();closeSheet();toast('Individual reminder draft saved — not sent');return
-}
 if(mode==='boothvoucher'){if(voucherClaimed){closeSheet();return}try{localStorage.setItem(voucherClaimKey,'1')}catch{toast('Unable to save the demo voucher claim');return}voucherClaimed=true;renderVoucher();closeSheet();toast('7-day voucher claimed in demo only');return}if(mode==='payment-methods'){const updated={...barberProfile,paymentMethods:normalizePaymentMethods(new FormData(e.target).getAll('paymentMethods'))};try{localStorage.setItem('tbg-demo-barber-profile-v1',JSON.stringify(updated))}catch{toast('Could not save payment methods in this browser');return}barberProfile=updated;renderBarberProfile();closeSheet();toast('Payment methods saved in this browser');return}if(mode==='profile-photo'){if(photoBusy)return;const key='tbg-demo-barber-photo';try{if(photoDraft)localStorage.setItem(key,photoDraft);else localStorage.removeItem(key)}catch(err){toast('Image too large for browser storage. Try a smaller photo.');return}renderStoredPhotos();closeSheet();toast('Photo saved in this browser — demo only');return}if(mode==='composemessage'){const subject=String(d.subject||'').trim(),body=String(d.body||'').trim(),count=recipientCount();if(!subject||!body){toast('Subject and message are required');return}if(count<1){toast('Select at least one recipient');return}const recipients=recipientMode==='all'?'All barbers ('+count+')':recipientMode==='shops'?[...selectedShops].join(', ')+' ('+count+' barbers)':[...selectedBarbers].join(', ');messages.unshift({id:'sent-'+Date.now(),subject,from:'To: '+recipients,date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),body,unread:false,folder:'sent'});storeMessages();setMessageFilter('sent');closeSheet();toast('Saved in Sent — no real message delivered');return}if(mode==='blockclient'){if(!d.client||!getClients().includes(d.client)||blockedClients.has(d.client)||d.confirm!=='on'){toast('Select a client and confirm the action');return}blockedClients.add(d.client);localStorage.setItem('tbg-demo-blocked-clients',JSON.stringify([...blockedClients]));render();closeSheet();toast('Client blocked in demo only');return}else if(mode==='blockclientdirect'){const name=String(selected||'');if(!getClients().includes(name)||blockedClients.has(name)||d.confirm!=='on'){toast('Confirm the client before blocking');return}blockedClients.add(name);try{localStorage.setItem('tbg-demo-blocked-clients',JSON.stringify([...blockedClients]))}catch{blockedClients.delete(name);toast('Could not save blocked client');return}render();closeSheet();toast('Client blocked in demo only');return}else if(mode==='unblockclient'){const name=getClients()[selected];if(!blockedClients.has(name)){closeSheet();return}blockedClients.delete(name);localStorage.setItem('tbg-demo-blocked-clients',JSON.stringify([...blockedClients]));render();closeSheet();toast('Client unblocked in demo');return}else if(mode==='booking'){const reason=String(d.cancelReason||'').trim();if(!reason){toast('A cancellation reason is required');return}if(bookings[selected].status==='Cancelled'){toast('Appointment is already cancelled');return}if(!saveManualCancellation(bookings[selected],reason))return}else if(mode==='cancel-futurebooking'){const reason=String(d.cancelReason||'').trim(),b=futureBookings[selected];if(!reason){toast('A cancellation reason is required');return}if(!b||b.status==='Cancelled'){toast('Appointment is already cancelled');return}if(!saveManualCancellation(b,reason))return}else if(mode==='newbooking'){const when=parseClock(d.time);const service=services.find(x=>x.name===d.service);const duration=service?.duration||30;if(!service){toast('Select an available service');renderAppointmentSlots();return}if(service.inquiryOnly){toast('Inquiry-only services cannot be booked online');return}if(!d.date||when===null||!appointmentFit(d.date,when,duration)){toast('Select an available appointment time');renderAppointmentSlots();return}const created={name:String(d.name||'').trim(),service:d.service,duration:duration,price:service.price,time:formatClock(when),date:d.date,status:'Confirmed'};if(!created.name){toast('Enter a customer name');return}if(!saveNewDemoAppointment(created))return}else if(mode==='service'){const name=String(d.preset||'').trim();if(!name||!availableServiceNames().includes(name)){toast('Select or enter a valid service');return}const inquiryOnly=d.inquiryOnly==='on',previous=selected>=0?services[selected]:null;const s={name,description:String(d.description||'').trim(),duration:inquiryOnly?(previous?.duration||30):Number(d.duration),price:inquiryOnly?(previous?.price||0):Number(d.price),inquiryOnly};if(!inquiryOnly&&(!Number.isFinite(s.duration)||s.duration<5||!Number.isFinite(s.price)||s.price<0)){toast('Check duration and price');return}if(selected<0)services.push(s);else services[selected]=s;if(!saveServices()){if(selected<0)services.pop();else services[selected]=previous;return}}else if(mode==='day'){if($('f_status')?.value==='Open'&&!addDayPeriod())return;closeSheet();return}else if(mode==='profile'){const updated={...barberProfile,paymentMethods:normalizePaymentMethods(new FormData(e.target).getAll('paymentMethods'))};for(const key of ['firstName','lastName','nickname','email','phone','twitter','facebook','instagram','description','yearsExperience'])updated[key]=String(d[key]||'').trim();if(!updated.firstName||!updated.lastName||!updated.nickname||!updated.email||!updated.phone){toast('Complete the required profile fields');return}if(updated.yearsExperience!==''&&(!Number.isInteger(Number(updated.yearsExperience))||Number(updated.yearsExperience)<0||Number(updated.yearsExperience)>80)){toast('Years of experience must be between 0 and 80');return}try{localStorage.setItem('tbg-demo-barber-profile-v1',JSON.stringify(updated))}catch(err){toast('Could not save the demo profile in this browser');return}barberProfile=updated;renderBarberProfile();renderStoredPhotos()}render();closeSheet();toast('Saved in demo — not connected to live data')}
 window.addEventListener('keydown',e=>{
  if($('ackGate').classList.contains('active')){
