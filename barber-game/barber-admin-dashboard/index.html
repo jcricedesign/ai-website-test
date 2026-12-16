@@ -140,23 +140,23 @@
 </style></head><body>
 <div class="shell"><header class="top"><button class="brand-home" type="button" onclick="go('today',document.querySelector('.navinside button'))" aria-label="Chop It Up — Home"><img class="brand-logo" src="/barber-game/chop-it-up/ChopItUp-Logo.png" alt="Chop It Up Barbershops" width="120" height="48" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="brand" hidden>CHOP IT UP</span></button><button type="button" id="settingsMenuButton" class="settings-menu-trigger" aria-label="Open settings menu" aria-haspopup="dialog" onclick="openSheet('settingsmenu')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>
 <div class="hero" id="today"><span class="eyebrow">Barber workspace · Mobile concept</span><h1>Good morning, Kyle.</h1><p class="muted">Your day at Chop It Up · Kirkland</p><div class="identity"><div class="avatar" id="headerPhoto">KB</div><div><b id="headerBarberName">Kyle Brown</b><span>Barber profile · Active</span></div></div></div>
-<div class="pills"><button type="button" class="metric metric-button" onclick="openSheet('allbookings')" aria-label="View all bookings today"><strong id="bookingCount">8</strong><span>Bookings today</span><span class="metric-hint">View all →</span></button><div class="metric"><strong>6</strong><span>Open slots</span></div><div class="metric"><div aria-live="polite" aria-atomic="true"><strong id="appointmentRevenue">$0</strong><span id="appointmentRevenueLabel">Potential revenue</span></div></div></div>
+<div class="pills"><button type="button" class="metric metric-button" onclick="openSheet('allbookings')" aria-label="View all bookings today"><strong id="bookingCount">8</strong><span>Bookings today</span><span class="metric-hint">View all →</span></button><div class="metric"><strong>6</strong><span>Open slots</span></div><div class="metric"><div aria-live="polite" aria-atomic="true"><strong id="appointmentRevenue">$0</strong><span id="appointmentRevenueLabel">Potential revenue today</span></div></div></div>
 <section class="section compact-section expanded" id="bookings"><div class="heading"><button type="button" class="section-heading-toggle" aria-expanded="true" aria-controls="bookingsBody" onclick="toggleAdminSection('bookings')"><span class="section-toggle-title">Appointments</span><span class="section-toggle-summary" id="bookingsSummary">8 appointments today</span><svg class="section-chevron bi bi-arrow-right-circle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/></svg></button><div class="block-tools"><button class="action secondary" onclick="openSheet('newbooking')">+ New</button></div></div>
 <div class="card appointments-card" aria-labelledby="appointmentCardHeading">
   <div class="between"><b id="appointmentCardHeading">Your appointments</b><span class="pill" id="scheduleCount">8 today</span></div>
   <div class="appointment-tabs" role="tablist" aria-label="Appointment timeline">
-    <button type="button" role="tab" id="appointmentTabToday" class="appointment-tab" aria-selected="false" aria-controls="appointmentPanelToday" data-appointment-tab="today" tabindex="-1" onclick="setAppointmentTab('today')"><span id="todayTabCount" class="appointment-tab-count">8</span> Today</button>
-    <button type="button" role="tab" id="appointmentTabUpcoming" class="appointment-tab" aria-selected="true" aria-controls="appointmentPanelUpcoming" data-appointment-tab="upcoming" onclick="setAppointmentTab('upcoming')"><span id="upcomingTabCount" class="appointment-tab-count">0</span> Upcoming</button>
+    <button type="button" role="tab" id="appointmentTabToday" class="appointment-tab" aria-selected="true" aria-controls="appointmentPanelToday" data-appointment-tab="today" onclick="setAppointmentTab('today')"><span id="todayTabCount" class="appointment-tab-count">8</span> Today</button>
+    <button type="button" role="tab" id="appointmentTabUpcoming" class="appointment-tab" aria-selected="false" aria-controls="appointmentPanelUpcoming" data-appointment-tab="upcoming" tabindex="-1" onclick="setAppointmentTab('upcoming')"><span id="upcomingTabCount" class="appointment-tab-count">0</span> Upcoming</button>
     <button type="button" role="tab" id="appointmentTabPast" class="appointment-tab" aria-selected="false" aria-controls="appointmentPanelPast" data-appointment-tab="past" tabindex="-1" onclick="setAppointmentTab('past')">Past</button>
   </div>
-  <div role="tabpanel" id="appointmentPanelToday" aria-labelledby="appointmentTabToday" hidden>
+  <div role="tabpanel" id="appointmentPanelToday" aria-labelledby="appointmentTabToday">
     <div class="history-tabs today-subtabs" role="group" aria-label="Filter today's appointments">
-      <button type="button" class="history-tab" aria-pressed="true" data-today-filter="completed" onclick="setTodayFilter('completed')">Completed</button>
-      <button type="button" class="history-tab" aria-pressed="false" data-today-filter="upcoming" onclick="setTodayFilter('upcoming')">Upcoming today</button>
+      <button type="button" class="history-tab" aria-pressed="false" data-today-filter="completed" onclick="setTodayFilter('completed')">Completed</button>
+      <button type="button" class="history-tab" aria-pressed="true" data-today-filter="upcoming" onclick="setTodayFilter('upcoming')">Upcoming today</button>
     </div>
     <div id="bookingList"></div>
   </div>
-  <div role="tabpanel" id="appointmentPanelUpcoming" aria-labelledby="appointmentTabUpcoming">
+  <div role="tabpanel" id="appointmentPanelUpcoming" aria-labelledby="appointmentTabUpcoming" hidden>
     <div class="sub appointment-sub" id="futureRange">All appointments after today</div>
     <span class="pill hidden" id="futureCount">0 scheduled</span>
     <div id="futurePreview"></div>
@@ -247,7 +247,7 @@ function demoPastHistory(today=localDateISO(),existing=pastBookings){
 pastBookings.push(...demoPastHistory());
 pastBookings.sort((a,b)=>customerLocalDate(b.date)-customerLocalDate(a.date)||(parseClock(b.time)??0)-(parseClock(a.time)??0));
 let pastFilter='All',pastVisible=3;
-let appointmentTab='upcoming',todayFilter='completed',futureAppointmentsExpanded=false;
+let appointmentTab='today',todayFilter='upcoming',futureAppointmentsExpanded=false;
 const bookings=[
 {name:'Alex Rivera',service:'Haircut',price:35,time:'9:30 AM',status:'Completed'},
 {name:'Jordan Lee',service:'Line Up',price:18,time:'10:15 AM',status:'Completed'},
