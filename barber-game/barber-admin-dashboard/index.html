@@ -97,8 +97,23 @@
 /* Standalone Insights panel */
 .insights-panel{padding:24px 0 0;scroll-margin-top:10px}
 .insights-panel h1{font-size:clamp(26px,6vw,32px);line-height:1.15;letter-spacing:-.04em;margin:0 0 6px}
-.insights-motto{font-size:14px;line-height:1.5;color:#65746c;margin:0}
-[data-theme="dark"] .insights-motto{color:var(--dark-muted)}
+.career-status-card,.career-next-card{border:1px solid #e0e6df;border-radius:16px;padding:16px;margin:14px 0;background:#fff}
+.career-status-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;line-height:1.4;color:#65746c;font-weight:650}
+.career-example{font-size:11px;font-weight:650;color:#65746c}
+.career-status-card h2,.career-next-card h2{font-size:24px;line-height:1.2;letter-spacing:-.035em;margin:7px 0 0}
+.career-next-card{background:#edf6ee;border-color:#c4decc}
+.career-next-card .career-status-label,.career-next-card h2{color:#215b3e}
+.career-next-card p{font-size:14px;line-height:1.55;margin:10px 0 0}
+.career-level-details{margin:16px 0 0;border:1px solid #dce6de;border-radius:14px;background:#fff;padding:0 14px}
+.career-level-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;font-size:14px;line-height:1.4;font-weight:750;color:#215b3e;list-style:none}
+.career-level-details summary::-webkit-details-marker{display:none}
+.career-level-details summary::after{content:'+';font-size:21px;line-height:1;flex:none}
+.career-level-details[open] summary::after{content:'−'}
+.career-level-details .growth-levels{padding:0 0 14px}
+[data-theme="dark"] :is(.career-status-card,.career-level-details){background:var(--dark-surface);border-color:var(--dark-line)}
+[data-theme="dark"] .career-next-card{background:var(--dark-tint);border-color:var(--dark-line)}
+[data-theme="dark"] :is(.career-status-label,.career-example){color:var(--dark-muted)}
+[data-theme="dark"] :is(.career-next-card .career-status-label,.career-next-card h2,.career-level-details summary){color:var(--dark-green)}
 .growth-levels{list-style:none;margin:0;padding:14px 0 2px;display:grid;gap:12px}
 .growth-level{min-width:0;border:1px solid #e0e6df;border-radius:14px;padding:14px;background:#fff}
 .growth-level h2{font-size:17px;line-height:1.3;margin:0 0 10px;font-weight:750;color:#215b3e}
@@ -299,15 +314,26 @@ html{scroll-padding-top:70px}
 
 </main>
 <main id="insights" class="insights-panel" aria-labelledby="insightsTitle" hidden>
-<h1 id="insightsTitle">Growth Program</h1>
-<p class="insights-motto">Learn · Grow · Lead · Own</p>
-<ol class="growth-levels" aria-label="Chop It Up Growth Program progression">
+<h1 id="insightsTitle">Insights</h1>
+<section class="career-status-card" aria-labelledby="careerStatusTitle">
+  <div class="career-status-label"><span>Current status</span><span class="career-example" id="careerExample">Example</span></div>
+  <h2 id="careerStatusTitle">5 Star Status</h2>
+</section>
+<section class="career-next-card" aria-labelledby="careerNextTitle">
+  <div class="career-status-label" id="careerNextLabel">Your next milestone</div>
+  <h2 id="careerNextTitle">All Star Status</h2>
+  <p id="careerNextMessage">Keep building your reputation. Maintain 5 Star Status for 9 months, work toward 1,000 online appointments, and lead by example in your shop.</p>
+</section>
+<details class="career-level-details" id="careerLevelDetails">
+  <summary>View all career levels and requirements</summary>
+  <ol class="growth-levels" aria-label="Chop It Up Growth Program progression">
 <li class="growth-level"><h2>New Guy</h2><ul><li>Join the Chop It Up team (licensed or student).</li><li>Set up your barber profile and services.</li><li>Learn CIUB standards and culture.</li><li>Begin building your clientele and reputation.</li></ul></li>
 <li class="growth-level"><h2>5 Star Status</h2><ul><li>Maintain a 5-star rating (reliability, cleanliness, marketing, haircut quality, customer service).</li><li>Keep your schedule active and professional.</li><li>Acquire 500 online appointments.</li></ul></li>
 <li class="growth-level"><h2>All Star Status</h2><ul><li>Maintain 5 Star Status for 9 months.</li><li>Show leadership, mentorship and management in day-to-day shop operations.</li><li>Manage your schedule and clientele at a high level.</li><li>Have at least 1,000 online appointments.</li></ul></li>
 <li class="growth-level"><h2>Master Barber</h2><ul><li>Maintain All Star Status for 12 months.</li><li>Acquire a total of 5,000 online appointments.</li><li>Own a minimum of 5% of a CIUB location.</li></ul></li>
 <li class="growth-level"><h2>Grand Master Barber</h2><ul><li>Maintain Master Barber for 1 year.</li><li>Acquire a minimum of 25% in one location or a minimum of 5% in two locations.</li><li>Acquire 10,000 appointments.</li></ul></li>
 </ol>
+</details>
 </main>
 </div>
 <nav class="bottom" aria-label="Dashboard sections"><div class="navinside">
@@ -1136,10 +1162,28 @@ function renderServiceCards(){
  }).join('');
 }
 function render(){syncMinimumBookingNotice();renderCustomers();updateCompactSectionSummaries();renderYearlyReports();renderVoucher();renderFutureAppointments();renderTimeBlocks();renderBlockedClients();renderMessages();renderPast();const todayRows=todayAppointmentRows();$('bookingCount').textContent=todayRows.length;$('todayTabCount').textContent=todayRows.length;$('scheduleCount').textContent=todayRows.length+' today';$('scheduleCancelledCount').textContent=todayRows.filter(({b})=>b.status==='Cancelled').length+' cancelled';renderAppointmentTabs();renderServiceCards();$('days').innerHTML=days.map((d,i)=>'<div class="weekday"><div style="min-width:0;flex:1"><b>'+safe(d.name)+'</b><div style="margin-top:5px">'+(d.periods.length?d.periods.map((p,j)=>'<div class="sub" style="margin:3px 0;white-space:normal">'+safe(formatClock(p.start))+' – '+safe(formatClock(p.end))+'</div>').join(''):'<span class="sub">Closed</span>')+'</div></div><button class="minibutton" onclick="openSheet(\'day\','+i+')">Edit</button></div>').join('')}
+// Career stage is supplied by the barber profile when connected; otherwise show a labeled example.
+const careerInsightStages=[
+ {title:'New Guy',nextMessage:'Build a strong reputation, keep your schedule active and professional, and work toward 500 online appointments.'},
+ {title:'5 Star Status',nextMessage:'Keep building your reputation. Maintain 5 Star Status for 9 months, work toward 1,000 online appointments, and lead by example in your shop.'},
+ {title:'All Star Status',nextMessage:'Keep leading. Maintain All Star Status for 12 months, work toward 5,000 online appointments, and build toward at least 5% ownership of a CIUB location.'},
+ {title:'Master Barber',nextMessage:'Grow your legacy. Maintain Master Barber for a year, work toward 10,000 appointments, and build toward 25% ownership in one location or 5% in two.'},
+ {title:'Grand Master Barber',nextMessage:'Keep setting the standard. Mentor the next generation of barbers and continue building your legacy.'}
+];
+function renderCareerInsight(stage=barberProfile.careerStage){
+ const found=typeof stage==='string'?careerInsightStages.findIndex(level=>level.title.toLowerCase()===stage.trim().toLowerCase()):-1;
+ const index=found<0?1:found, current=careerInsightStages[index], next=careerInsightStages[index+1];
+ $('careerExample').hidden=found>=0;
+ $('careerStatusTitle').textContent=current.title;
+ $('careerNextLabel').textContent=next?'Your next milestone':'Keep leading';
+ $('careerNextTitle').textContent=next?next.title:'Build your legacy';
+ $('careerNextMessage').textContent=current.nextMessage;
+}
 function go(id,btn){
  closeSheet();const target=$(id);if(!target)return;
  const insights=id==='insights';
  $('homePanel').hidden=insights;$('insights').hidden=!insights;
+ if(insights){renderCareerInsight();$('careerLevelDetails').open=false}
  if(!insights){const section=target.closest('.compact-section');if(section)toggleAdminSection(section.id,true,false);else if(id==='today')toggleAdminSection('bookings',true,false)}
  const nav=[...document.querySelectorAll('.navinside button')];const selectedTab=btn||nav[insights?2:0];
  nav.forEach(x=>{x.classList.toggle('active',x===selectedTab);if(x===selectedTab)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
