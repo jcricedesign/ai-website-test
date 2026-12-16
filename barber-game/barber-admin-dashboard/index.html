@@ -143,13 +143,13 @@
 [data-theme="dark"] :is(.goal-panel-card .goal-achieved,.goal-next-card .goal-metrics strong,.goal-next-card .goal-metrics .sub){color:var(--dark-green)}
 [data-theme="dark"] .goal-panel-card .goal-tip-actions{border-color:var(--dark-line)}
 
-/* Home attribution */
-.home-attribution{display:flex;justify-content:center;padding:24px 0 8px;text-align:center}
-.home-attribution a{display:inline-flex;flex-direction:column;align-items:center;gap:7px;padding:8px 16px;min-height:44px;text-decoration:none;color:#737a75;font-size:12px;line-height:1.4}
-.home-attribution img{display:block;width:132px;max-width:100%;height:auto;filter:brightness(0) invert(65%)}
-.home-attribution a:focus-visible{outline:2px solid #47795c;outline-offset:3px;border-radius:8px}
-[data-theme="dark"] .home-attribution a{color:var(--dark-muted)}
-[data-theme="dark"] .home-attribution img{filter:brightness(0) invert(72%)}
+/* Home attribution — matches the customer footer */
+.home-attribution{background:#111;color:#fff;margin:24px -18px -120px;padding:64px 24px calc(64px + 76px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.home-attribution p{font-size:13px;margin:0;color:#888;line-height:1.4}
+.home-attribution a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px;color:#fff}
+.home-attribution a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.home-attribution img{display:block;width:144px;max-width:100%;height:auto;opacity:.54}
+@media(min-width:850px){.home-attribution{padding-bottom:64px}}
 
 .settings-attribution{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 4px 4px;color:#737a75;font-size:13px;line-height:1.4;text-align:center;text-decoration:underline;text-underline-offset:3px}
 .settings-attribution:focus-visible{outline:2px solid #47795c;outline-offset:2px;border-radius:6px}
@@ -346,7 +346,7 @@ html{scroll-padding-top:70px}
 
 <section class="section compact-section" id="messages"><div class="heading"><button type="button" class="section-heading-toggle" aria-expanded="false" aria-controls="messagesBody" onclick="toggleAdminSection('messages')"><span class="section-toggle-title">Messages</span><span class="section-toggle-summary" id="messagesSummary">Shop communications</span><svg class="section-chevron bi bi-arrow-right-circle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/></svg></button></div><div class="card"><div class="between"><b>Received messages</b><span class="sub">Shop communications</span></div><div id="messageList"></div></div><p class="sub" style="margin:10px 0 0">Demonstration only — no real messages are received.</p></section>
 
-<footer class="home-attribution"><a href="https://thebarbergame.com" target="_blank" rel="noopener noreferrer"><span>Powered by</span><img src="/barber-game/assets/barbergame-combo-white.svg" alt="The Barbergame" width="132" height="32"></a></footer>
+<footer class="home-attribution"><p>Powered by</p><a href="https://thebarbergame.com" target="_blank" rel="noopener noreferrer"><img src="/barber-game/assets/barbergame-combo-white.svg" alt="The Barbergame" width="144" height="35"></a></footer>
 </main>
 <main id="goals" class="goals-panel" aria-labelledby="goalsTitle" hidden>
 <h1 id="goalsTitle">Goals</h1>
