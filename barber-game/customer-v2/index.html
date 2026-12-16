@@ -154,8 +154,9 @@ function readSharedDemoService(raw){
 }
 const sharedDemoRaw=new URLSearchParams(location.search).get('demoService');
 const sharedDemoService=readSharedDemoService(sharedDemoRaw);
+const sharedDemoProfile=new URLSearchParams(location.search).get('demoProfile')==='1';
 const state={recoveryChannel:'email',recoveryTarget:'',refer:null,step:'discover',area:'lynnwood',overlay:'',expanded:{},laterExpanded:{},allTimes:{},menu:'',shop:null,barber:null,slot:'',day:'Today',service:null,offerTime:'',offerDay:'Today',offerMinutes:0,generalBooking:false,name:'',email:'',phone:'',notes:'',accountUsername:'',accountEmail:'',demoCaptcha:false,profileReady:false,confirmed:false,profileTab:'about',profileReturn:'discover',barberLocation:'all',returnShop:null,directoryFromMenu:false,locationsFromMenu:false};
-const ACCOUNT_KEY='chopitup-customer-demo-account-v1'+(sharedDemoService?':shared:'+sharedDemoRaw:'');
+const ACCOUNT_KEY='chopitup-customer-demo-account-v1'+(sharedDemoService?':shared:'+sharedDemoRaw:sharedDemoProfile?':shared-profile':'');
 const sampleAccount={name:'Alex Morgan',username:'alexm',email:'alex@example.com',phone:'(425) 555-0142',notes:'',appointment:{shop:'kirkland',barber:0,service:0,day:'Tomorrow',slot:'2:00'}};
 function demoAccount(){try{return JSON.parse(localStorage.getItem(ACCOUNT_KEY))||sampleAccount}catch{return sampleAccount}}
 function saveDemoAccount(){const appointment=state.confirmed&&state.shop&&state.barber&&state.service?{shop:state.shop.id,barber:state.shop.barbers.indexOf(state.barber),service:services.indexOf(state.service),day:state.day,slot:state.slot}:null;try{localStorage.setItem(ACCOUNT_KEY,JSON.stringify({name:state.name,username:state.accountUsername,email:state.accountEmail||state.email,phone:state.phone,notes:state.notes,appointment}))}catch{}}
@@ -175,13 +176,13 @@ const services=[
 ];
 // Shared admin links are a separate demo scenario; the normal customer roster is unchanged.
 let sharedDemoShop=null,sharedDemoBarber=null;
-if(sharedDemoService){
+if(sharedDemoService||sharedDemoProfile){
  sharedDemoShop=shops.find(shop=>shop.id==='kirkland');
  const kb=shops.flatMap(shop=>shop.barbers).find(barber=>barber.name==='KB');
  if(sharedDemoShop&&kb){
   sharedDemoBarber={...kb,name:'Kyle Brown',slots:[...kb.slots]};
   sharedDemoShop.barbers.push(sharedDemoBarber);
-  services.push(sharedDemoService);
+  if(sharedDemoService)services.push(sharedDemoService);
  }
 }
 function serviceDurationMinutes(service){
@@ -421,7 +422,7 @@ document.addEventListener('change',e=>{if(e.target.id==='barber-location'){state
 function fit(){if(innerWidth<=800)return;const stage=$('.stage'),phone=$('.phone'),caption=$('#caption');const h=Math.max(420,innerHeight-stage.getBoundingClientRect().top-54-(caption?.offsetHeight||0)),w=Math.max(280,stage.clientWidth-12),scale=Math.min(1,h/866,w/414);phone.style.transform=`translate(-50%,-50%) scale(${scale})`;stage.style.height=h+'px'}window.addEventListener('resize',fit);render();requestAnimationFrame(fit);
 if(document.documentElement.classList.contains('splash-preview')){const overlay=$('#splash-overlay');let splashTimer;const runSplash=()=>{clearTimeout(splashTimer);$('#device').scrollTop=0;overlay.style.transition='none';overlay.classList.remove('done');overlay.getBoundingClientRect();overlay.style.transition='';splashTimer=setTimeout(()=>overlay.classList.add('done'),1250)};$('#splash-replay').addEventListener('click',runSplash);runSplash()}
 if(sharedDemoBarber&&!location.hash){
- state.shop=sharedDemoShop;state.barber=sharedDemoBarber;state.service=sharedDemoService;state.day='Today';state.returnShop=sharedDemoShop.id;go('time');
+ state.shop=sharedDemoShop;state.barber=sharedDemoBarber;state.service=sharedDemoProfile?null:sharedDemoService;state.day='Today';state.returnShop=sharedDemoShop.id;go(sharedDemoProfile?'profile':'time');
 }
 if(location.hash){const id=location.hash.slice(1);if(id==='signin')go('signin');else if(id==='barbers')go('all-barbers');else if(id.startsWith('barber=')){const match=/^barber=([a-z-]+):(\d+)$/.exec(id),shop=shops.find(item=>item.id===match?.[1]),barber=shop?.barbers[Number(match?.[2])];if(barber){state.shop=shop;state.barber=barber;state.profileReturn='discover';state.returnShop=shop.id;go('profile')}}else if(shops.some(s=>s.id===id))requestAnimationFrame(()=>$('#shop-'+id)?.scrollIntoView({block:'start'}))}
 </script>
