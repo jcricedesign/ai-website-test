@@ -477,6 +477,103 @@ html{scroll-padding-top:70px}
 [data-theme="dark"] .traffic-bars:before{border-color:var(--dark-line);background:linear-gradient(to bottom,transparent calc(50% - .5px),var(--dark-line) calc(50% - .5px),var(--dark-line) calc(50% + .5px),transparent calc(50% + .5px))}
 [data-theme="dark"] .traffic-bar[aria-pressed="true"]{background:#304b3c;box-shadow:inset 0 0 0 2px #9bd9b5}
 [data-theme="dark"] .traffic-bar-fill[data-tier="peak"],[data-theme="dark"] .traffic-key[data-tier="peak"]{background:#267652;border-color:#9bd9b5}
+
+/* Barber admin shared visual system — stage 1.
+   Consolidated semantic tokens and component roles; workflow and data rules stay unchanged. */
+:root{
+  --ui-text:#18271f;--ui-muted:#5e6d64;--ui-brand:#007c4a;
+  --ui-action:#215d40;--ui-subheading:#087549;--ui-tint:#e6f0e8;
+  --ui-canvas:#f6f7f4;--ui-surface:#fff;--ui-raised:#fff;
+  --ui-border:#dfe6df;--ui-control-border:#c5d3c9;--ui-rule:#e3e9e3;
+  --ui-open-border:#bfdbca;--ui-inactive:#e6e6e6;--ui-on-brand:#fff;
+  --ui-focus:#276f50;--ui-card-radius:14px;--ui-control-radius:10px;
+  --ui-section-gap:16px;--ui-section-size:19px;
+}
+:root[data-theme="dark"]{
+  --ui-text:var(--dark-text);--ui-muted:var(--dark-muted);
+  --ui-action:var(--dark-green);--ui-subheading:var(--dark-green);
+  --ui-tint:var(--dark-tint);--ui-canvas:var(--dark-shell);
+  --ui-surface:var(--dark-surface);--ui-raised:var(--dark-raised);
+  --ui-border:var(--dark-line);--ui-control-border:var(--dark-line);
+  --ui-rule:var(--dark-line);--ui-open-border:var(--dark-line);
+  --ui-inactive:#34443b;--ui-focus:var(--dark-green);
+}
+/* Text hierarchy: headings and row names, section labels, supporting details. */
+.shell{background:var(--ui-canvas);color:var(--ui-text)}
+.shell .top{background:var(--ui-canvas);border-color:var(--ui-rule)}
+.shell :is(.hero h1,#goalsTitle,#insightsTitle){font-size:clamp(30px,7vw,36px);line-height:1.12;letter-spacing:-.04em}
+.shell .hero{padding:24px 0 16px}
+.shell .hero>.eyebrow[aria-hidden="true"]{display:none}
+.shell .hero h1{margin:0 0 8px}
+.shell .identity{margin-top:18px}
+.shell :is(.section-toggle-title,#trafficTitle,#financialGoalTitle){font-size:var(--ui-section-size);line-height:1.25;letter-spacing:-.025em;font-weight:800;color:var(--ui-text)}
+.shell :is(.sub,.muted,.identity span,.metric span,.section-toggle-summary,.photo-hint,.profile-edit-hint,.customer-directory-help,.customer-directory-meta,.weekday span,.message-meta,.message-preview,.goal-card-label){color:var(--ui-muted)}
+.shell .section-toggle-summary,.shell #schedule .availability-summary{font-size:13px;font-weight:500;line-height:1.45;color:var(--ui-muted)}
+.shell :is(#appointmentCardHeading,#blockedClientsTitle,#earningsReportsTitle,#goalRecordTitle,#reupTitle,.customer-directory-label,.profile-subheading,#schedule .availability-subheading,#messages .card>.between>b){color:var(--ui-subheading);font-size:16px;font-weight:750;line-height:1.3}
+.shell :is(.cardtitle,.message-subject){font-size:16px;font-weight:700;line-height:1.35}
+.shell :is(.metric strong,.finance-amount,.goal-target-amount,.goal-metrics strong,.reup-total strong,.reup-percent,#trafficCompleted,#trafficRecordValue){font-variant-numeric:tabular-nums}
+.shell #earnings :is(.finance-amount,.reup-total strong,.reup-total-slash,.reup-percent){font-size:24px}
+.shell :is(.section-chevron,.metric-hint,.payment-edit-link,.profile-photo-edit,.customer-directory-arrow){color:var(--ui-action)}
+/* A common spacing rhythm and surface treatment across all three tabs. */
+.shell .pills{margin:6px 0 18px}
+.shell .metric{padding:14px 12px;border-radius:var(--ui-card-radius);border-color:var(--ui-border)}
+#homePanel .compact-section{margin-bottom:var(--ui-section-gap)}
+#homePanel .compact-section>.heading{min-height:72px}
+#homePanel .compact-section:not(.expanded)>.heading{
+  background:var(--ui-surface);border-color:var(--ui-border);
+  border-radius:var(--ui-card-radius);box-shadow:0 1px 4px #153b190b;
+}
+#homePanel .compact-section.expanded{
+  background:var(--ui-surface);border-color:var(--ui-open-border);
+  border-radius:var(--ui-card-radius);box-shadow:0 1px 4px #153b190b;
+}
+#homePanel .compact-section-body{--section-divider:var(--ui-rule)}
+.shell :is(.metric,.goal-panel-card,.career-status-card,.career-level-details,.traffic-card){
+  background:var(--ui-surface);border-color:var(--ui-border);border-radius:var(--ui-card-radius);
+}
+.shell :is(.goal-panel-card,.career-status-card,.career-next-card,.career-level-details,.traffic-card){margin-block:var(--ui-section-gap);padding:16px}
+.shell :is(.career-next-card,.goal-next-card){background:var(--ui-tint);border-color:var(--ui-open-border);border-radius:var(--ui-card-radius)}
+.shell :is(.listrow,.goal-tip-actions){border-color:var(--ui-rule)}
+[data-theme="dark"] #homePanel .compact-section.expanded,
+[data-theme="dark"] #homePanel .compact-section:not(.expanded)>.heading{box-shadow:none}
+/* Action hierarchy: solid primary, tinted secondary, outlined tertiary.
+   Danger, icon-only, and selected service/status variants retain their existing styles. */
+.shell .action,.sheet .action{border-radius:var(--ui-control-radius)}
+.shell .action:not(.secondary):not(.ghost):not(.danger):not(.block-client-danger),
+.sheet .action:not(.secondary):not(.ghost):not(.danger):not(.block-client-danger){background:var(--ui-brand);color:var(--ui-on-brand)}
+.shell .action.secondary,.sheet .action.secondary{background:var(--ui-tint);color:var(--ui-action)}
+.shell .action.ghost:not([aria-pressed="true"]),.sheet .action.ghost:not([aria-pressed="true"]){
+  background:var(--ui-raised);color:var(--ui-action);border-color:var(--ui-control-border)
+}
+.shell .minibutton:not(.appointment-detail-icon):not(.danger):not([aria-pressed="true"]){
+  border-radius:var(--ui-control-radius);color:var(--ui-action);border-color:var(--ui-control-border)
+}
+.shell .metric-button:hover,.shell .metric-button[aria-expanded="true"]{
+  background:var(--ui-tint);border-color:var(--ui-open-border)
+}
+.shell .metric .metric-hint{color:var(--ui-action)}
+/* Use the same selected/inactive treatment for peer-level filters. */
+.shell .appointment-tab{
+  min-height:44px;border-radius:var(--ui-control-radius);background:var(--ui-inactive)!important;
+  border-color:var(--ui-border);color:var(--ui-text)!important;font-weight:700
+}
+.shell .appointment-tab[aria-selected="true"]{
+  background:var(--ui-brand)!important;color:var(--ui-on-brand)!important;border-color:var(--ui-brand)
+}
+.shell .traffic-controls button{
+  border-radius:var(--ui-control-radius);background:var(--ui-inactive);
+  color:var(--ui-text);border-color:var(--ui-border);font-weight:700
+}
+.shell .traffic-scope{background:var(--ui-tint);border-radius:var(--ui-control-radius)}
+.shell .traffic-scope button{border-radius:var(--ui-control-radius);font-weight:700;color:var(--ui-text)}
+.shell :is(.traffic-controls,.traffic-scope) button[aria-pressed="true"],
+[data-theme="dark"] .shell :is(.traffic-controls,.traffic-scope) button[aria-pressed="true"]{
+  background:var(--ui-brand);color:var(--ui-on-brand);border-color:var(--ui-brand)
+}
+.shell .traffic-scope button:not([aria-pressed="true"]){background:transparent}
+.shell :is(button,a,input,select,textarea):focus-visible,.sheet :is(button,a,input,select,textarea):focus-visible{outline-color:var(--ui-focus)}
+@media(max-width:440px){.shell{--ui-section-size:18px}}
+@media(max-width:360px){.shell .metric{padding:14px 8px}}
 </style></head><body>
 <aside class="admin-review-rail" aria-label="Prototype review navigation">
  <a class="review-back" href="/barber-game/">← The Barbergame</a>
