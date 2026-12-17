@@ -555,6 +555,25 @@ html{scroll-padding-top:70px}
 <main id="goals" class="goals-panel" aria-labelledby="goalsTitle" hidden>
 <h1 id="goalsTitle">Goals</h1>
 <div id="financialGoalModule" class="financial-goal"></div>
+<section class="career-status-card" aria-labelledby="careerStatusTitle">
+  <div class="career-status-label"><span>Current status</span><span class="career-example" id="careerExample">Example</span></div>
+  <div class="career-status-row"><h2 id="careerStatusTitle">5 Star Status</h2><span class="career-status-since" id="careerStatusSince">since April 12th, 2023</span></div>
+</section>
+<section class="career-next-card" aria-labelledby="careerNextTitle">
+  <div class="career-status-label" id="careerNextLabel">Your next milestone</div>
+  <h2 id="careerNextTitle">All Star Status</h2>
+  <p id="careerNextMessage">Keep building your reputation. Maintain 5 Star Status for 9 months, work toward 1,000 online appointments, and lead by example in your shop.</p>
+</section>
+<details class="career-level-details" id="careerLevelDetails">
+  <summary>View all career levels and requirements</summary>
+  <ol class="growth-levels" aria-label="Chop It Up Growth Program progression">
+<li class="growth-level"><h2>New Guy</h2><ul><li>Join the Chop It Up team (licensed or student).</li><li>Set up your barber profile and services.</li><li>Learn CIUB standards and culture.</li><li>Begin building your clientele and reputation.</li></ul></li>
+<li class="growth-level"><h2>5 Star Status</h2><ul><li>Maintain a 5-star rating (reliability, cleanliness, marketing, haircut quality, customer service).</li><li>Keep your schedule active and professional.</li><li>Acquire 500 online appointments.</li></ul></li>
+<li class="growth-level"><h2>All Star Status</h2><ul><li>Maintain 5 Star Status for 9 months.</li><li>Show leadership, mentorship and management in day-to-day shop operations.</li><li>Manage your schedule and clientele at a high level.</li><li>Have at least 1,000 online appointments.</li></ul></li>
+<li class="growth-level"><h2>Master Barber</h2><ul><li>Maintain All Star Status for 12 months.</li><li>Acquire a total of 5,000 online appointments.</li><li>Own a minimum of 5% of a CIUB location.</li></ul></li>
+<li class="growth-level"><h2>Grand Master Barber</h2><ul><li>Maintain Master Barber for 1 year.</li><li>Acquire a minimum of 25% in one location or a minimum of 5% in two locations.</li><li>Acquire 10,000 appointments.</li></ul></li>
+</ol>
+</details>
 </main>
 <main id="insights" class="insights-panel" aria-labelledby="insightsTitle" hidden>
 <h1 id="insightsTitle">Insights</h1>
@@ -592,25 +611,7 @@ html{scroll-padding-top:70px}
   <p class="sub traffic-footnote" id="trafficFootnote">Demo data · Not live. Counts include booked and completed appointments through today.</p>
 </section>
 
-<section class="career-status-card" aria-labelledby="careerStatusTitle">
-  <div class="career-status-label"><span>Current status</span><span class="career-example" id="careerExample">Example</span></div>
-  <div class="career-status-row"><h2 id="careerStatusTitle">5 Star Status</h2><span class="career-status-since" id="careerStatusSince">since April 12th, 2023</span></div>
-</section>
-<section class="career-next-card" aria-labelledby="careerNextTitle">
-  <div class="career-status-label" id="careerNextLabel">Your next milestone</div>
-  <h2 id="careerNextTitle">All Star Status</h2>
-  <p id="careerNextMessage">Keep building your reputation. Maintain 5 Star Status for 9 months, work toward 1,000 online appointments, and lead by example in your shop.</p>
-</section>
-<details class="career-level-details" id="careerLevelDetails">
-  <summary>View all career levels and requirements</summary>
-  <ol class="growth-levels" aria-label="Chop It Up Growth Program progression">
-<li class="growth-level"><h2>New Guy</h2><ul><li>Join the Chop It Up team (licensed or student).</li><li>Set up your barber profile and services.</li><li>Learn CIUB standards and culture.</li><li>Begin building your clientele and reputation.</li></ul></li>
-<li class="growth-level"><h2>5 Star Status</h2><ul><li>Maintain a 5-star rating (reliability, cleanliness, marketing, haircut quality, customer service).</li><li>Keep your schedule active and professional.</li><li>Acquire 500 online appointments.</li></ul></li>
-<li class="growth-level"><h2>All Star Status</h2><ul><li>Maintain 5 Star Status for 9 months.</li><li>Show leadership, mentorship and management in day-to-day shop operations.</li><li>Manage your schedule and clientele at a high level.</li><li>Have at least 1,000 online appointments.</li></ul></li>
-<li class="growth-level"><h2>Master Barber</h2><ul><li>Maintain All Star Status for 12 months.</li><li>Acquire a total of 5,000 online appointments.</li><li>Own a minimum of 5% of a CIUB location.</li></ul></li>
-<li class="growth-level"><h2>Grand Master Barber</h2><ul><li>Maintain Master Barber for 1 year.</li><li>Acquire a minimum of 25% in one location or a minimum of 5% in two locations.</li><li>Acquire 10,000 appointments.</li></ul></li>
-</ol>
-</details>
+
 </main>
 </div>
 <nav class="bottom" aria-label="Dashboard sections"><div class="navinside">
@@ -1741,7 +1742,7 @@ function renderTrafficFlow(){
  if(selectedBar){scroll.scrollLeft=Math.max(0,selectedBar.offsetLeft-scroll.clientWidth/2+selectedBar.clientWidth/2);}
 }
 
-function renderCareerInsight(stage=barberProfile.careerStage){
+function renderCareerGoals(stage=barberProfile.careerStage){
  const found=typeof stage==='string'?careerInsightStages.findIndex(level=>level.title.toLowerCase()===stage.trim().toLowerCase()):-1;
  const index=found<0?1:found, current=careerInsightStages[index], next=careerInsightStages[index+1];
  $('careerExample').hidden=found>=0;
@@ -1757,7 +1758,8 @@ function go(id,btn){
  closeSheet();const target=$(id);if(!target)return;
  const insights=id==='insights',goals=id==='goals'||id==='financialGoalModule',home=!insights&&!goals;
  $('homePanel').hidden=!home;$('insights').hidden=!insights;$('goals').hidden=!goals;
- if(insights){renderTrafficFlow();renderCareerInsight();$('careerLevelDetails').open=false}
+ if(insights)renderTrafficFlow();
+ if(goals){renderCareerGoals();$('careerLevelDetails').open=false}
  if(home){const section=target.closest('.compact-section');if(section)toggleAdminSection(section.id,true,false);else if(id==='today')toggleAdminSection('bookings',true,false)}
  const nav=[...document.querySelectorAll('.navinside button')];const selectedTab=btn||nav[insights?2:goals?1:0];
  nav.forEach(x=>{x.classList.toggle('active',x===selectedTab);if(x===selectedTab)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
