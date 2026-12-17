@@ -426,6 +426,57 @@ html{scroll-padding-top:70px}
 .metric span,.metric-hint,.navinside button,.pill{font-size:12px}
 .sub,.photo-hint,.section-toggle-summary{font-size:13px}
 @media(max-width:360px){.metric{padding:14px 8px}.pill{padding:4px 6px}}
+
+/* Traffic Flow: mobile-first appointment insights. */
+.traffic-card{background:#fff;border:1px solid #dfe6df;border-radius:16px;padding:14px;margin:14px 0 20px;color:#18271f}
+.traffic-card h2{font-size:22px;letter-spacing:-.035em;line-height:1.2;margin:0 0 5px}
+.traffic-card .sub{line-height:1.4;margin:0}
+.traffic-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:14px 0 10px}
+.traffic-scope{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9f1eb;border-radius:11px;padding:4px}
+.traffic-controls button,.traffic-scope button{min-height:44px;border:1px solid #dce4de;border-radius:9px;background:#f2f4f1;color:#35483c;font-size:12px;font-weight:750;padding:5px 2px}
+.traffic-scope button{border:0;background:transparent}
+.traffic-controls button[aria-pressed="true"],.traffic-scope button[aria-pressed="true"]{background:#215d40;color:#fff;border-color:#215d40}
+.traffic-totals{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:14px 0;padding:12px 0;border-bottom:1px solid #e3e9e3}
+.traffic-total{min-width:0}.traffic-total strong{display:block;font-size:23px;line-height:1.2;letter-spacing:-.04em;color:#215d40;margin-top:3px}
+.traffic-total:last-child:not(:first-child){text-align:right}
+.traffic-period-nav{display:grid;grid-template-columns:44px 1fr 44px auto;align-items:center;gap:6px}
+.traffic-period-nav button{min-height:44px;padding:5px 8px;font-size:13px}
+.traffic-period-nav button:disabled{opacity:.45;cursor:not-allowed}
+.traffic-period-nav strong{text-align:center;font-size:13px;line-height:1.3;min-width:0}
+.traffic-selection{margin:12px 0 8px;min-height:42px;font-size:13px;line-height:1.45;color:#215d40;font-weight:650}
+.traffic-plot{display:flex;align-items:flex-start;border:1px solid #dce6df;border-radius:12px;padding:8px 7px 6px;gap:4px}
+.traffic-axis{display:flex;flex-direction:column;justify-content:space-between;height:156px;min-width:29px;text-align:right;color:#65746c;font-size:10px;padding:0 1px 0 0}
+.traffic-chart-scroll{min-width:0;flex:1;overflow-x:auto;overscroll-behavior-x:contain;padding:3px 3px 8px}
+.traffic-bars{display:grid;grid-template-columns:repeat(var(--traffic-count),minmax(40px,1fr));gap:2px;min-width:calc(var(--traffic-count)*42px);position:relative}
+.traffic-bars:before{content:"";position:absolute;pointer-events:none;left:0;right:0;top:0;height:150px;border-top:1px solid #e1e7e2;border-bottom:1px solid #cfd9d1;background:linear-gradient(to bottom,transparent calc(50% - .5px),#e1e7e2 calc(50% - .5px),#e1e7e2 calc(50% + .5px),transparent calc(50% + .5px))}
+.traffic-bar{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;border:0;background:transparent;padding:0 2px 4px;border-radius:6px;color:inherit;font:inherit;gap:4px}
+.traffic-bar[aria-pressed="true"]{background:#e9f3ec;box-shadow:inset 0 0 0 2px #276f50}
+.traffic-bar:disabled{opacity:.55;cursor:default}
+.traffic-bar-plot{height:150px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.traffic-bar-fill{width:72%;max-width:35px;height:var(--bar-height);border-radius:5px 5px 0 0;border:1px solid #5f997f;background:#adcab9}
+.traffic-bar-fill[data-tier="average"],.traffic-key[data-tier="average"]{background:#4aa264;border-color:#2e7845}
+.traffic-bar-fill[data-tier="peak"],.traffic-key[data-tier="peak"]{background:#174b37;border-color:#174b37}
+.traffic-bar-fill[data-tier="none"]{height:0;border:0}
+.traffic-bar-value{font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
+.traffic-bar-label{font-size:11px;text-align:center;line-height:1.2;white-space:nowrap}
+.traffic-timeline{margin:14px 0 12px}.traffic-timeline label{display:block;font-size:12px;font-weight:750;margin-bottom:2px}
+.traffic-timeline input{width:100%;height:34px;margin:0;accent-color:#215d40;cursor:pointer}
+.traffic-timeline input:disabled{cursor:default;opacity:.5}
+.traffic-timeline-labels{display:flex;justify-content:space-between;font-size:11px;color:#65746c}
+.traffic-legend{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;margin:12px 0}
+.traffic-legend-item{display:flex;align-items:center;gap:5px;font-size:11px;line-height:1.3}
+.traffic-key{display:inline-block;flex:none;width:12px;height:12px;border:1px solid #5f997f;border-radius:3px;background:#adcab9}
+.traffic-footnote{border-top:1px solid #e3e9e3;padding-top:10px;font-size:11px!important}
+[data-theme="dark"] .traffic-card{background:var(--dark-surface);border-color:var(--dark-line);color:var(--dark-text)}
+[data-theme="dark"] .traffic-scope,[data-theme="dark"] .traffic-controls button{background:var(--dark-raised);border-color:var(--dark-line);color:var(--dark-text)}
+[data-theme="dark"] .traffic-scope button{color:var(--dark-text)}
+[data-theme="dark"] .traffic-controls button[aria-pressed="true"],[data-theme="dark"] .traffic-scope button[aria-pressed="true"]{background:#9bd9b5;color:#18271f;border-color:#9bd9b5}
+[data-theme="dark"] .traffic-total strong,[data-theme="dark"] .traffic-selection{color:var(--dark-green)}
+[data-theme="dark"] :is(.traffic-totals,.traffic-plot,.traffic-footnote){border-color:var(--dark-line)}
+[data-theme="dark"] :is(.traffic-axis,.traffic-timeline-labels){color:var(--dark-muted)}
+[data-theme="dark"] .traffic-bars:before{border-color:var(--dark-line);background:linear-gradient(to bottom,transparent calc(50% - .5px),var(--dark-line) calc(50% - .5px),var(--dark-line) calc(50% + .5px),transparent calc(50% + .5px))}
+[data-theme="dark"] .traffic-bar[aria-pressed="true"]{background:#304b3c;box-shadow:inset 0 0 0 2px #9bd9b5}
+[data-theme="dark"] .traffic-bar-fill[data-tier="peak"],[data-theme="dark"] .traffic-key[data-tier="peak"]{background:#267652;border-color:#9bd9b5}
 </style></head><body>
 <aside class="admin-review-rail" aria-label="Prototype review navigation">
  <a class="review-back" href="/barber-game/">← The Barbergame</a>
@@ -507,6 +558,40 @@ html{scroll-padding-top:70px}
 </main>
 <main id="insights" class="insights-panel" aria-labelledby="insightsTitle" hidden>
 <h1 id="insightsTitle">Insights</h1>
+<section class="traffic-card" aria-labelledby="trafficTitle">
+  <h2 id="trafficTitle">Traffic Flow</h2>
+  <p class="sub" id="trafficScopeCopy">Your booked appointments, excluding cancellations.</p>
+  <div class="traffic-controls" role="group" aria-label="Time interval">
+    <button type="button" data-traffic-unit="hours" aria-pressed="false" onclick="setTrafficUnit('hours')">Hours</button>
+    <button type="button" data-traffic-unit="days" aria-pressed="false" onclick="setTrafficUnit('days')">Days</button>
+    <button type="button" data-traffic-unit="weeks" aria-pressed="true" onclick="setTrafficUnit('weeks')">Weeks</button>
+    <button type="button" data-traffic-unit="months" aria-pressed="false" onclick="setTrafficUnit('months')">Months</button>
+  </div>
+  <div class="traffic-scope" role="group" aria-label="Appointment scope">
+    <button type="button" data-traffic-scope="personal" aria-pressed="true" onclick="setTrafficScope('personal')">Personal</button>
+    <button type="button" data-traffic-scope="company" aria-pressed="false" onclick="setTrafficScope('company')">Company</button>
+  </div>
+  <div class="traffic-totals">
+    <div class="traffic-total"><div class="sub">Completed appointments</div><strong id="trafficCompleted">—</strong><div class="sub" id="trafficHistoryRange"></div></div>
+    <div class="traffic-total" id="trafficRecord"><div class="sub" id="trafficRecordLabel">Best week earnings</div><strong id="trafficRecordValue">—</strong><div class="sub">In sample history</div></div>
+  </div>
+  <div class="traffic-period-nav">
+    <button class="action ghost" type="button" id="trafficPrev" aria-label="Previous period" onclick="moveTrafficPeriod(-1)">‹</button>
+    <strong id="trafficPeriodLabel">—</strong>
+    <button class="action ghost" type="button" id="trafficNext" aria-label="Next period" onclick="moveTrafficPeriod(1)">›</button>
+    <button class="action ghost" type="button" id="trafficCurrent" onclick="moveTrafficPeriod(0)">Current</button>
+  </div>
+  <div class="traffic-selection" id="trafficSelection" role="status" aria-live="polite">Select a bar to explore appointments.</div>
+  <p class="qa-sr-only" id="trafficChartHelp">Appointment count chart. Select a bar for its details. Scroll horizontally to see more intervals when needed.</p>
+  <div class="traffic-plot">
+    <div class="traffic-axis" aria-hidden="true"><span id="trafficAxisHigh">—</span><span id="trafficAxisMid">—</span><span>0</span></div>
+    <div class="traffic-chart-scroll" id="trafficScroll" aria-label="Appointment count chart" role="region" aria-describedby="trafficChartHelp" tabindex="0"><div class="traffic-bars" id="trafficBars" role="group" aria-label="Appointment periods"></div></div>
+  </div>
+  <div class="traffic-timeline"><label for="trafficTimeline">Timeline</label><input id="trafficTimeline" type="range" min="0" max="0" value="0" oninput="setTrafficTimeline(this.value)"><div class="traffic-timeline-labels"><span>Earlier</span><span>Latest</span></div></div>
+  <div class="traffic-legend" id="trafficLegend" aria-label="Traffic bands"></div>
+  <p class="sub traffic-footnote" id="trafficFootnote">Demo data · Not live. Counts include booked and completed appointments through today.</p>
+</section>
+
 <section class="career-status-card" aria-labelledby="careerStatusTitle">
   <div class="career-status-label"><span>Current status</span><span class="career-example" id="careerExample">Example</span></div>
   <div class="career-status-row"><h2 id="careerStatusTitle">5 Star Status</h2><span class="career-status-since" id="careerStatusSince">since April 12th, 2023</span></div>
@@ -1508,6 +1593,154 @@ const careerInsightStages=[
  {title:'Master Barber',nextMessage:'Grow your legacy. Maintain Master Barber for a year, work toward 10,000 appointments, and build toward 25% ownership in one location or 5% in two.'},
  {title:'Grand Master Barber',nextMessage:'Keep setting the standard. Mentor the next generation of barbers and continue building your legacy.'}
 ];
+
+/* Traffic Flow is deliberately read-only. Personal uses the dashboard's sample
+   appointments; company is a deterministic fictional aggregate, not customer data. */
+const trafficDayMs=86400000;
+let trafficScope='personal',trafficUnit='weeks',trafficOffset=0,trafficSelected=-1,trafficVisibleRows=[];
+const trafficNumber=n=>Number(n).toLocaleString('en-US');
+const trafficDay=iso=>Date.parse(iso+'T00:00:00Z')/trafficDayMs;
+const trafficDate=day=>new Date(day*trafficDayMs);
+const trafficFmt=(day,options)=>trafficDate(day).toLocaleDateString('en-US',{...options,timeZone:'UTC'});
+const trafficMonthStart=day=>{const d=trafficDate(day);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)/trafficDayMs};
+const trafficYearStart=day=>Date.UTC(trafficDate(day).getUTCFullYear(),0,1)/trafficDayMs;
+const trafficNextMonth=day=>{const d=trafficDate(day);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)/trafficDayMs};
+function trafficPeriodStart(day,unit){
+ if(unit==='hours')return day;
+ if(unit==='days')return day-(trafficDate(day).getUTCDay()+6)%7;
+ return unit==='weeks'?trafficMonthStart(day):trafficYearStart(day);
+}
+function trafficNextPeriod(day,unit){
+ if(unit==='hours')return day+1;if(unit==='days')return day+7;if(unit==='weeks')return trafficNextMonth(day);
+ return Date.UTC(trafficDate(day).getUTCFullYear()+1,0,1)/trafficDayMs;
+}
+function trafficBucketKey(day,hour,unit){
+ if(unit==='hours')return day+':'+hour;
+ if(unit==='days')return String(day);
+ if(unit==='weeks')return String(trafficMonthStart(day)+7*Math.floor((trafficDate(day).getUTCDate()-1)/7));
+ return String(trafficMonthStart(day));
+}
+function trafficPersonalRecords(today){
+ return [...pastBookings,...bookings,...futureBookings].flatMap(b=>{
+  if(b.status!=='Completed'&&!activeScheduledAppointment(b))return [];
+  const date=customerLocalDate(b.date||localDateISO()),day=date?trafficDay(reupISO(date)):NaN;
+  const minutes=parseClock(b.time);
+  if(!Number.isFinite(day)||day>today||minutes===null)return [];
+  const completed=b.status==='Completed';
+  return [{day,hour:Math.floor(minutes/60),count:1,completed:completed?1:0,cents:completed?appointmentRevenueCents(b):0}];
+ });
+}
+function trafficCompanyRecords(today){
+ const records=[],first=Date.UTC(trafficDate(today).getUTCFullYear()-1,0,1)/trafficDayMs;
+ // Stable day/hour pattern with weekend and midday variation; aggregates are
+ // fictional and consistent across interval views. No future history is fabricated.
+ for(let day=first;day<=today;day++){
+  const weekday=trafficDate(day).getUTCDay(),dayFactor=[.56,.68,.88,1,1.05,1.22,1.36][weekday];
+  for(let hour=8;hour<24;hour++){
+   const wave=[4,12,19,24,28,30,29,26,25,22,18,13,8,5,3,1][hour-8];
+   const seed=(Math.imul(day+17,1103515245)^Math.imul(hour+11,12345))>>>0;
+   const count=Math.max(0,Math.round(wave*dayFactor*(.78+(seed%45)/100)));
+   records.push({day,hour,count,completed:day<today?count:0,cents:0});
+  }
+ }
+ return records;
+}
+function trafficAggregate(records,unit){
+ const map=new Map();
+ for(const r of records){
+  const key=trafficBucketKey(r.day,r.hour,unit),v=map.get(key)||{count:0,completed:0,cents:0};
+  v.count+=r.count;v.completed+=r.completed;v.cents+=r.cents;map.set(key,v);
+ }
+ return map;
+}
+function trafficDateRange(start,end){
+ const opts={month:'short',day:'numeric'};
+ if(start===end)return trafficFmt(start,{...opts,year:'numeric'});
+ return trafficFmt(start,trafficDate(start).getUTCFullYear()===trafficDate(end).getUTCFullYear()?opts:{...opts,year:'numeric'})+' – '+trafficFmt(end,{...opts,year:'numeric'});
+}
+function trafficPeriodLabel(start,unit){
+ if(unit==='hours')return trafficFmt(start,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ if(unit==='days')return trafficDateRange(start,start+6);
+ if(unit==='weeks')return trafficFmt(start,{month:'long',year:'numeric'});
+ return String(trafficDate(start).getUTCFullYear());
+}
+function trafficMakeRows(start,today,unit,hourStart,agg,first){
+ const rows=[];
+ const add=(day,end,hour,label,detail)=>{
+  const values=agg.get(trafficBucketKey(day,hour,unit))||{count:0,completed:0,cents:0};
+  rows.push({label,detail,unavailable:day>today||end<first,partial:end>today&&day<=today,...values});
+ };
+ if(unit==='hours'){
+  for(let hour=hourStart;hour<24;hour++){
+   const label=(hour%12||12)+(hour<12?'a':'p');
+   add(start,start,hour,label,trafficFmt(start,{month:'short',day:'numeric'})+' · '+formatClock(hour*60)+' – '+(hour===23?'12:00 AM':formatClock((hour+1)*60)));
+  }
+ }else if(unit==='days'){
+  for(let day=start;day<start+7;day++)add(day,day,0,trafficFmt(day,{weekday:'short'}),trafficFmt(day,{weekday:'long',month:'short',day:'numeric',year:'numeric'}));
+ }else if(unit==='weeks'){
+  const end=trafficNextMonth(start);let index=0;
+  for(let day=start;day<end;day+=7){const last=Math.min(day+6,end-1);add(day,last,0,'Wk '+(++index),'Week '+index+' · '+trafficDateRange(day,last));}
+ }else{
+  for(let day=start;day<trafficNextPeriod(start,'months');day=trafficNextMonth(day))add(day,trafficNextMonth(day)-1,0,trafficFmt(day,{month:'short'}),trafficFmt(day,{month:'long',year:'numeric'}));
+ }
+ return rows;
+}
+function trafficThresholds(scope,unit){
+ return (scope==='personal'?{hours:[2,4],days:[6,12],weeks:[40,100],months:[160,400]}:{hours:[12,30],days:[100,250],weeks:[500,1500],months:[2000,6000]})[unit];
+}
+function trafficTier(count,limits){return count>=limits[1]?'peak':count>=limits[0]?'average':'slow'}
+function trafficAxisMax(value){
+ const raw=Math.max(2,value),step=10**Math.floor(Math.log10(raw)),base=raw/step;
+ return Math.max(2,(base<=2?2:base<=4?4:base<=6?6:base<=8?8:10)*step);
+}
+function setTrafficUnit(unit){if(!['hours','days','weeks','months'].includes(unit)||unit===trafficUnit)return;trafficUnit=unit;trafficOffset=0;trafficSelected=-1;renderTrafficFlow()}
+function setTrafficScope(scope){if(!['personal','company'].includes(scope)||scope===trafficScope)return;trafficScope=scope;trafficOffset=0;trafficSelected=-1;renderTrafficFlow()}
+function moveTrafficPeriod(direction){trafficOffset=direction===0?0:Math.max(0,trafficOffset-direction);trafficSelected=-1;renderTrafficFlow()}
+function setTrafficTimeline(value){const slider=$('trafficTimeline');trafficOffset=Number(slider.max)-Number(value);trafficSelected=-1;renderTrafficFlow()}
+function selectTrafficBar(index){
+ const row=trafficVisibleRows[index];if(!row||row.unavailable)return;
+ trafficSelected=index;const limits=trafficThresholds(trafficScope,trafficUnit),tier=trafficTier(row.count,limits);
+ document.querySelectorAll('[data-traffic-bar]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.trafficBar)===index)));
+ $('trafficSelection').textContent=row.detail+' · '+trafficNumber(row.count)+' '+(row.count===1?'appointment':'appointments')+' · '+tier[0].toUpperCase()+tier.slice(1)+(row.partial?' (through today)':'')+(trafficScope==='personal'?' · '+reupMoney(row.cents)+' earned':'');
+}
+function renderTrafficFlow(){
+ if(!$('trafficBars')||developingPersona)return;
+ const today=trafficDay(localDateISO()),records=trafficScope==='personal'?trafficPersonalRecords(today):trafficCompanyRecords(today);
+ const first=records.reduce((min,r)=>Math.min(min,r.day),today),periods=[];
+ for(let p=trafficPeriodStart(first,trafficUnit);p<=today;p=trafficNextPeriod(p,trafficUnit))periods.push(p);
+ trafficOffset=Math.max(0,Math.min(periods.length-1,trafficOffset));
+ const index=periods.length-1-trafficOffset,start=periods[index],agg=trafficAggregate(records,trafficUnit);
+ const hourStart=records.reduce((min,r)=>Math.min(min,r.hour),8),rows=trafficMakeRows(start,today,trafficUnit,hourStart,agg,first);
+ trafficVisibleRows=rows;
+ document.querySelectorAll('[data-traffic-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficUnit===trafficUnit)));
+ document.querySelectorAll('[data-traffic-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficScope===trafficScope)));
+ const personal=trafficScope==='personal';
+ $('trafficScopeCopy').textContent=personal?'Your booked appointments, excluding cancellations.':'Booked appointments across 10 sample locations.';
+ $('trafficCompleted').textContent=trafficNumber(records.reduce((sum,r)=>sum+r.completed,0));
+ $('trafficHistoryRange').textContent=trafficDateRange(first,today);
+ $('trafficRecord').hidden=!personal;
+ $('trafficRecordLabel').textContent='Best '+({hours:'hour',days:'day',weeks:'week',months:'month'})[trafficUnit]+' earnings';
+ $('trafficRecordValue').textContent=reupMoney([...agg.values()].reduce((max,v)=>Math.max(max,v.cents),0));
+ $('trafficPeriodLabel').textContent=trafficPeriodLabel(start,trafficUnit);
+ $('trafficPrev').disabled=index===0;$('trafficNext').disabled=trafficOffset===0;$('trafficCurrent').disabled=trafficOffset===0;
+ const slider=$('trafficTimeline');slider.max=String(periods.length-1);slider.value=String(index);slider.disabled=periods.length<=1;
+ slider.setAttribute('aria-valuetext',trafficPeriodLabel(start,trafficUnit));
+ const limits=trafficThresholds(trafficScope,trafficUnit),max=trafficAxisMax(Math.max(0,...rows.map(r=>r.count)));
+ $('trafficAxisHigh').textContent=trafficNumber(max);$('trafficAxisMid').textContent=trafficNumber(max/2);
+ const chart=$('trafficBars');chart.style.setProperty('--traffic-count',String(rows.length));
+ chart.innerHTML=rows.map((r,i)=>{
+  const count=r.unavailable?'—':trafficNumber(r.count),tier=trafficTier(r.count,limits),height=r.unavailable||!r.count?0:100*r.count/max;
+  const label=r.detail+', '+(r.unavailable?'No sample data':count+' appointments, '+tier+(r.partial?', through today':'')); 
+  return '<button class="traffic-bar" type="button" data-traffic-bar="'+i+'" aria-pressed="false" aria-label="'+safe(label)+'" '+(r.unavailable?'disabled':'onclick="selectTrafficBar('+i+')"')+'><span class="traffic-bar-plot" aria-hidden="true"><span class="traffic-bar-fill" data-tier="'+(height?tier:'none')+'" style="--bar-height:'+height+'%"></span></span><span class="traffic-bar-value" aria-hidden="true">'+count+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(r.label)+'</span></button>';
+ }).join('');
+ $('trafficLegend').innerHTML=[['slow','0–'+trafficNumber(limits[0]-1),'Slow'],['average',trafficNumber(limits[0])+'–'+trafficNumber(limits[1]-1),'Average'],['peak',trafficNumber(limits[1])+'+','Peak']].map(([tier,range,label])=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+tier+'" aria-hidden="true"></span><span><strong>'+range+'</strong><br>'+label+'</span></span>').join('');
+ $('trafficFootnote').textContent=personal?'Demo data · Counts include booked and completed appointments through today. Earnings are completed services only.':'Demo data · Fictional company-wide volume, not live. Includes bookings through today.';
+ if(trafficSelected<0||!rows[trafficSelected]||rows[trafficSelected].unavailable){trafficSelected=rows.findIndex(r=>!r.unavailable&&r.partial);if(trafficSelected<0){if(trafficUnit==='hours'&&trafficOffset===0){const nowHour=new Date().getHours();trafficSelected=Math.max(0,Math.min(rows.length-1,nowHour-hourStart))}else if(trafficOffset===0){for(let i=rows.length-1;i>=0;i--)if(!rows[i].unavailable){trafficSelected=i;break}}else trafficSelected=rows.findIndex(r=>!r.unavailable);}}
+ if(trafficSelected>=0)selectTrafficBar(trafficSelected);else $('trafficSelection').textContent='No sample data for this period.';
+ const scroll=$('trafficScroll'),selectedBar=chart.querySelector('[data-traffic-bar="'+trafficSelected+'"]');
+ if(selectedBar){scroll.scrollLeft=Math.max(0,selectedBar.offsetLeft-scroll.clientWidth/2+selectedBar.clientWidth/2);}
+}
+
 function renderCareerInsight(stage=barberProfile.careerStage){
  const found=typeof stage==='string'?careerInsightStages.findIndex(level=>level.title.toLowerCase()===stage.trim().toLowerCase()):-1;
  const index=found<0?1:found, current=careerInsightStages[index], next=careerInsightStages[index+1];
@@ -1524,7 +1757,7 @@ function go(id,btn){
  closeSheet();const target=$(id);if(!target)return;
  const insights=id==='insights',goals=id==='goals'||id==='financialGoalModule',home=!insights&&!goals;
  $('homePanel').hidden=!home;$('insights').hidden=!insights;$('goals').hidden=!goals;
- if(insights){renderCareerInsight();$('careerLevelDetails').open=false}
+ if(insights){renderTrafficFlow();renderCareerInsight();$('careerLevelDetails').open=false}
  if(home){const section=target.closest('.compact-section');if(section)toggleAdminSection(section.id,true,false);else if(id==='today')toggleAdminSection('bookings',true,false)}
  const nav=[...document.querySelectorAll('.navinside button')];const selectedTab=btn||nav[insights?2:goals?1:0];
  nav.forEach(x=>{x.classList.toggle('active',x===selectedTab);if(x===selectedTab)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
