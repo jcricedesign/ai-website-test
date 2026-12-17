@@ -395,9 +395,12 @@ html{scroll-padding-top:70px}
 [data-theme="dark"] .identity .barber-status-dot{background:#809388}
 [data-theme="dark"] .identity .barber-status-dot[data-working="true"]{background:#54cf8c}
 @media(prefers-reduced-motion:reduce){.identity .barber-status-dot[data-working="true"]{animation:none}}
-.identity .barber-identity-meta #barberActivityText{display:inline;margin:0}
-.identity .public-profile-link{color:#215d40;text-underline-offset:2px;font-weight:650}
-[data-theme="dark"] .identity .public-profile-link{color:var(--dark-green)}
+.identity .identity-details{flex:1;min-width:0}
+.identity .identity-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;margin-top:2px;font-size:12px;line-height:1.3}
+.identity .identity-links a,.identity .identity-links button{display:inline-flex;align-items:center;min-height:28px;padding:0;border:0;background:none;font:inherit;font-weight:650;white-space:nowrap;text-decoration:underline;text-underline-offset:2px;color:#215d40}
+.identity .identity-links a[hidden]{display:none!important}
+.identity #barberActivityText{display:block;margin:0}
+[data-theme="dark"] .identity .identity-links :is(a,button){color:var(--dark-green)}
 
 /* Shared feedback and accessibility */
 .qa-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -445,7 +448,7 @@ html{scroll-padding-top:70px}
 </main>
 <div class="shell"><a class="dashboard-skip" href="#homePanel" onclick="skipDashboardContent(event)">Skip to content</a><header class="top"><button class="brand-home" type="button" onclick="go('today',document.querySelector('.navinside button'))" aria-label="Chop It Up — Home"><img class="brand-logo" src="/barber-game/chop-it-up/ChopItUp-Logo.png" alt="Chop It Up Barbershops" width="120" height="48" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="brand" hidden>CHOP IT UP</span></button><button type="button" id="settingsMenuButton" class="settings-menu-trigger" aria-label="Open settings menu" aria-haspopup="dialog" onclick="openSheet('settingsmenu')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>
 <main id="homePanel">
-<div class="hero" id="today"><span class="eyebrow" aria-hidden="true">&nbsp;</span><h1>Good morning, <span id="greetingBarberName">Kyle</span>.</h1><p class="muted">Your day at Chop It Up · Kirkland</p><div class="identity"><div class="identity-portrait"><div class="avatar" id="headerPhoto">KB</div></div><div><div class="identity-name-row"><b id="headerBarberName">Kyle Brown</b><span class="barber-status-dot" id="barberStatusDot" aria-hidden="true" data-working="false"></span></div><span class="barber-identity-meta"><a class="public-profile-link" href="/barber-game/customer-v2/?demoProfile=1" target="_blank" rel="noopener">View my public profile</a><span id="publicProfileUnavailable" hidden><button type="button" class="public-profile-link" style="border:0;padding:0;background:transparent;font:inherit;text-decoration:underline" onclick="go('profile',null)">Barber profile</button></span> · <span id="barberActivityText">Working today</span></span><div class="sub" id="personaTenure" hidden></div></div></div></div>
+<div class="hero" id="today"><span class="eyebrow" aria-hidden="true">&nbsp;</span><h1>Good morning, <span id="greetingBarberName">Kyle</span>.</h1><p class="muted">Your day at Chop It Up · Kirkland</p><div class="identity"><div class="identity-portrait"><div class="avatar" id="headerPhoto">KB</div></div><div class="identity-details"><div class="identity-name-row"><b id="headerBarberName">Kyle Brown</b><span class="barber-status-dot" id="barberStatusDot" aria-hidden="true" data-working="false"></span></div><div class="identity-links"><a class="public-profile-link" href="/barber-game/customer-v2/?demoProfile=1" target="_blank" rel="noopener" aria-label="View public profile (opens in a new tab)">View public profile</a><button type="button" onclick="go('profile',null)" aria-label="View profile settings">View profile</button></div><span id="barberActivityText">Working today</span><div class="sub" id="personaTenure" hidden></div></div></div></div>
 <div id="reupAccountNotice" class="reup-account-notice" role="status" hidden></div>
 <div class="pills"><button type="button" class="metric metric-button" onclick="openSheet('allbookings')" aria-label="View all bookings today"><strong id="bookingCount">8</strong><span>Bookings today</span><span class="metric-hint">View all →</span></button><button type="button" class="metric metric-button" id="todaySlotsToggle" aria-expanded="false" aria-controls="todaySlotsPanel" onclick="toggleTodaySlots()"><strong id="todayOpenSlotCount">0</strong><span>Open slots</span><span class="metric-hint">View all →</span></button><div class="metric"><div aria-live="polite" aria-atomic="true"><strong id="appointmentRevenue"><span id="appointmentRevenueValue" aria-hidden="true">$0</span><span id="appointmentRevenueAccessible">$0</span></strong><span id="appointmentRevenueLabel">Potential revenue today</span></div></div></div>
 <section class="card today-slots-panel" id="todaySlotsPanel" aria-labelledby="todaySlotsTitle" hidden><div class="between"><h2 id="todaySlotsTitle">Today's open slots</h2><button type="button" class="minibutton" aria-label="Close today's open slots" onclick="toggleTodaySlots(false);$('todaySlotsToggle').focus()">✕</button></div><p class="sub" id="todaySlotsHelp">Tap a time to block it, or tap a blocked time to restore it.</p><div id="todaySlotsStatus" class="sub" role="status"></div><div id="todaySlotsGrid" class="slot-grid"></div></section>
@@ -1331,7 +1334,6 @@ function renderPersonaNavigation(){
   $('incomeDetailsLink').hidden=true;
   // The customer prototype only contains Kyle's shared public profile.
   document.querySelector('a.public-profile-link').hidden=true;
-  $('publicProfileUnavailable').hidden=false;
  }
 }
 const reupMoney=c=>goalMoney(c/100).replace(/\.00$/,'');
