@@ -422,7 +422,7 @@ html{scroll-padding-top:70px}
 .sub,.photo-hint,.section-toggle-summary{font-size:13px}
 @media(max-width:360px){.metric{padding:14px 8px}.pill{padding:4px 6px}}
 
-/* Traffic Flow: fully visible, tap-selectable pixel chart. */
+/* Traffic Flow: fully visible, tap-selectable gradient bars. */
 .traffic-card{background:#fff;border:1px solid #dfe6df;border-radius:16px;padding:14px;margin:14px 0 20px;color:#18271f;min-width:0}
 .traffic-card h2{font-size:22px;letter-spacing:-.035em;line-height:1.2;margin:0 0 5px}
 .traffic-card .sub{line-height:1.4;margin:0}
@@ -432,8 +432,8 @@ html{scroll-padding-top:70px}
 .traffic-scope button{border:0;background:transparent}
 .traffic-controls button[aria-pressed="true"],.traffic-scope button[aria-pressed="true"]{background:#215d40;color:#fff;border-color:#215d40}
 .traffic-total{min-width:0}.traffic-total strong{display:block;font-size:23px;line-height:1.2;letter-spacing:-.04em;color:#215d40;margin-top:3px}
-.traffic-period-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px}
-.traffic-period-nav button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0}
+.traffic-period-nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;margin:10px 0 0}
+.traffic-period-nav button{display:grid;place-items:center;min-width:48px;min-height:48px;padding:0}
 .traffic-period-nav button svg{width:20px;height:20px}
 .traffic-period-nav button:disabled{opacity:.4;cursor:not-allowed}
 .traffic-period-nav strong{text-align:center;font-size:14px;line-height:1.3;min-width:0}
@@ -443,11 +443,13 @@ html{scroll-padding-top:70px}
 .traffic-bar{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;border:0;background:transparent;padding:0 0 5px;border-radius:4px;color:inherit;font:inherit;gap:5px}
 .traffic-bar[aria-pressed="true"]{background:var(--ui-tint);box-shadow:inset 0 0 0 1px var(--ui-action)}
 .traffic-bar:disabled{opacity:.55;cursor:default}
-.traffic-bar-plot{height:var(--traffic-plot-height);width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding:2px 0}
-.traffic-pixel-row{display:flex;justify-content:center;gap:2px;width:100%;height:10px;flex:none}
-.traffic-pixel{width:10px;max-width:calc(100% - 2px);height:10px;flex:0 1 10px;border:1px solid #639a81;background:#adcab9;border-radius:1px}
-.traffic-bar[data-tier="average"] .traffic-pixel,.traffic-key[data-tier="average"]{background:#4aa264;border-color:#2e7845}
-.traffic-bar[data-tier="peak"] .traffic-pixel,.traffic-key[data-tier="peak"]{background:#174b37;border-color:#174b37}
+.traffic-bar-plot{height:var(--traffic-plot-height);width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.traffic-bar-fill{width:72%;max-width:34px;height:var(--bar-height);flex:none;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#c3ddd0 0%,#91baa5 100%)}
+.traffic-bars[data-unit="weeks"] .traffic-bar-fill{max-width:44px}
+.traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#7cbf91 0%,#40965c 100%)}
+.traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#397e61 0%,#174b37 100%)}
+.traffic-key[data-tier="average"]{background:#4aa264;border-color:#2e7845}
+.traffic-key[data-tier="peak"]{background:#174b37;border-color:#174b37}
 .traffic-bar-label{font-size:11px;text-align:center;line-height:1.2;white-space:nowrap}
 .traffic-bars[data-unit="months"] .traffic-bar-label{font-size:clamp(9px,2.5vw,12px)}
 .traffic-bar-unavailable,.traffic-bar-zero{font-size:11px;color:var(--ui-muted);line-height:12px;margin-bottom:1px}
@@ -464,7 +466,8 @@ html{scroll-padding-top:70px}
 [data-theme="dark"] .traffic-total strong,[data-theme="dark"] .traffic-selection{color:var(--dark-green)}
 [data-theme="dark"] .traffic-bars:before{border-color:var(--dark-line)}
 [data-theme="dark"] .traffic-bar[aria-pressed="true"]{background:#304b3c;box-shadow:inset 0 0 0 2px #9bd9b5}
-[data-theme="dark"] .traffic-bar[data-tier="peak"] .traffic-pixel,[data-theme="dark"] .traffic-key[data-tier="peak"]{background:#267652;border-color:#9bd9b5}
+[data-theme="dark"] .traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#69ad8a 0%,#267652 100%)}
+[data-theme="dark"] .traffic-key[data-tier="peak"]{background:#267652;border-color:#9bd9b5}
 
 /* Barber admin shared visual system — stage 1.
    Consolidated semantic tokens and component roles; workflow and data rules stay unchanged. */
@@ -758,14 +761,14 @@ html{scroll-padding-top:70px}
     </div>
     <div class="traffic-total"><div class="sub">Completed · lifetime</div><strong id="trafficCompleted">—</strong></div>
   </div>
+  <p class="qa-sr-only" id="trafficChartHelp">Relative appointment traffic chart. Select a bar to see its date and appointment band. Use the previous and next buttons to browse time periods.</p>
+  <div class="traffic-plot" role="region" aria-label="Appointment traffic chart" aria-describedby="trafficChartHelp">
+    <div class="traffic-bars" id="trafficBars" role="group" aria-label="Appointment periods"></div>
+  </div>
   <div class="traffic-period-nav" role="group" aria-label="Browse time periods">
     <button class="action ghost" type="button" id="trafficPrev" aria-label="Previous period" onclick="moveTrafficPeriod(-1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
     <strong id="trafficPeriodLabel" aria-live="polite">—</strong>
     <button class="action ghost" type="button" id="trafficNext" aria-label="Next period" onclick="moveTrafficPeriod(1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-  </div>
-  <p class="qa-sr-only" id="trafficChartHelp">Relative appointment traffic in stacked blocks. Select a bar to see its date and appointment band. Use the previous and next buttons to browse time periods.</p>
-  <div class="traffic-plot" role="region" aria-label="Appointment traffic chart" aria-describedby="trafficChartHelp">
-    <div class="traffic-bars" id="trafficBars" role="group" aria-label="Appointment periods"></div>
   </div>
   <div class="traffic-selection" id="trafficSelection" role="status" aria-live="polite"></div>
   <div id="trafficRecord" class="traffic-record" role="img" hidden><span>Period record</span><strong id="trafficRecordValue">—</strong></div>
@@ -1892,7 +1895,6 @@ function trafficFindRecord(rows){
 function setTrafficUnit(unit){if(!['hours','days','weeks','months'].includes(unit)||unit===trafficUnit)return;trafficUnit=unit;trafficOffset=0;trafficSelected=-1;renderTrafficFlow()}
 function setTrafficScope(scope){if(!['personal','company'].includes(scope)||scope===trafficScope)return;trafficScope=scope;renderTrafficFlow()}
 function moveTrafficPeriod(direction){trafficOffset=direction===0?0:Math.max(0,trafficOffset-direction);trafficSelected=-1;renderTrafficFlow()}
-function trafficPixelLevels(index){return index>0?Math.min(12,Math.max(1,Math.round(index/100*12))):0}
 function trafficRowText(row){
  if(!row.band)return row.detail+' · No sample data';
  return row.detail+' · '+trafficBandLabel(row.band)+' · '+trafficBandRange(row.band,trafficScope)+' appointments'+(row.partial?' (partial period)':'')+(trafficScope==='personal'&&Number.isFinite(row.earnedCents)?' · '+reupMoney(row.earnedCents)+' earned':'');
@@ -1927,20 +1929,20 @@ function renderTrafficFlow(){
   trafficVisibleRows=rows;
   $('trafficError').hidden=true;chart.style.setProperty('--traffic-count',String(rows.length));chart.dataset.unit=trafficUnit;
   const record=personal?trafficFindRecord(rows):null;
-  const recordTop=record?144-trafficPixelLevels(record.index)*12:0;
+  const recordTop=record?144*(1-record.index/100):0;
   if(record){
    recordLabel.hidden=false;
    $('trafficRecordValue').textContent=reupMoney(record.earnedCents);
    recordLabel.setAttribute('aria-label','Record earnings '+reupMoney(record.earnedCents)+' · '+record.detail+'. Line marks the traffic bar height for this period.');
   }
   chart.innerHTML=(record?'<span class="traffic-record-line" aria-hidden="true" style="--record-top:'+recordTop+'px"></span>':'')+rows.map((r,i)=>{
-   const available=Boolean(r.band),levels=available?trafficPixelLevels(r.index):0,pixelsPerRow=trafficUnit==='months'?1:trafficUnit==='weeks'?3:2;
-    const pixels=Array.from({length:levels},()=>'<span class="traffic-pixel-row">'+ '<span class="traffic-pixel"></span>'.repeat(pixelsPerRow)+'</span>').join('');
-    const label=trafficUnit==='hours'?r.label.replace(' ',''):r.label;
-   return '<button class="traffic-bar" type="button" data-traffic-bar="'+i+'" data-tier="'+(available?r.band:'none')+'" aria-pressed="false" aria-label="'+safe(trafficRowText(r))+'" '+(!available?'disabled':'onclick="selectTrafficBar('+i+')"')+'><span class="traffic-bar-plot" aria-hidden="true">'+(pixels||'<span class="'+(available?'traffic-bar-zero':'traffic-bar-unavailable')+'">'+(available?'0':'—')+'</span>')+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(label)+'</span></button>';
+   const available=Boolean(r.band),height=available?Math.max(0,Math.min(100,r.index)):0;
+   const fill=height>0?'<span class="traffic-bar-fill" style="--bar-height:'+height+'%"></span>':'';
+   const label=trafficUnit==='hours'?r.label.replace(' ',''):r.label;
+   return '<button class="traffic-bar" type="button" data-traffic-bar="'+i+'" data-tier="'+(available?r.band:'none')+'" aria-pressed="false" aria-label="'+safe(trafficRowText(r))+'" '+(!available?'disabled':'onclick="selectTrafficBar('+i+')"')+'><span class="traffic-bar-plot" aria-hidden="true">'+(fill||'<span class="'+(available?'traffic-bar-zero':'traffic-bar-unavailable')+'">'+(available?'0':'—')+'</span>')+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(label)+'</span></button>';
   }).join('');
   if(trafficSelected>=0&&rows[trafficSelected]?.band)selectTrafficBar(trafficSelected);
-   else{const latest=rows.findLastIndex(r=>r.band);if(latest>=0)selectTrafficBar(latest);else{trafficSelected=-1;$('trafficSelection').textContent='No sample data for this period.'}}
+  else{const latest=rows.findLastIndex(r=>r.band);if(latest>=0)selectTrafficBar(latest);else{trafficSelected=-1;$('trafficSelection').textContent='No sample data for this period.'}}
  }catch{
   trafficVisibleRows=[];trafficSelected=-1;chart.innerHTML='';$('trafficSelection').textContent='';recordLabel.hidden=true;$('trafficError').hidden=false;
  }
