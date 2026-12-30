@@ -432,10 +432,11 @@ html{scroll-padding-top:70px}
 .traffic-scope button{border:0;background:transparent}
 .traffic-controls button[aria-pressed="true"],.traffic-scope button[aria-pressed="true"]{background:#215d40;color:#fff;border-color:#215d40}
 .traffic-total{min-width:0}.traffic-total strong{display:block;font-size:23px;line-height:1.2;letter-spacing:-.04em;color:#215d40;margin-top:3px}
-.traffic-period-nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;margin:10px 0 0}
-.traffic-period-nav button{display:grid;place-items:center;min-width:48px;min-height:48px;padding:0}
-.traffic-period-nav button svg{width:20px;height:20px}
-.traffic-period-nav button:disabled{opacity:.4;cursor:not-allowed}
+.traffic-period-nav{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:8px;margin:10px 0 0}
+.traffic-period-nav button{display:grid;place-items:center;min-width:56px;min-height:52px;padding:0}
+.traffic-period-nav button svg{width:26px;height:26px}
+#trafficPrev:not(:disabled),#trafficNext:not(:disabled){background:var(--ui-brand);border-color:var(--ui-brand);color:var(--ui-on-brand)}
+#trafficPrev:disabled,#trafficNext:disabled{background:var(--ui-inactive);border-color:var(--ui-border);color:var(--ui-muted);opacity:.72;cursor:not-allowed}
 .traffic-period-nav strong{text-align:center;font-size:14px;line-height:1.3;min-width:0}
 .traffic-plot{min-width:0;margin-top:10px}
 .traffic-bars{--traffic-plot-height:144px;display:grid;grid-template-columns:repeat(var(--traffic-count),minmax(0,1fr));gap:1px;width:100%;min-width:0;position:relative}
@@ -766,9 +767,9 @@ html{scroll-padding-top:70px}
     <div class="traffic-bars" id="trafficBars" role="group" aria-label="Appointment periods"></div>
   </div>
   <div class="traffic-period-nav" role="group" aria-label="Browse time periods">
-    <button class="action ghost" type="button" id="trafficPrev" aria-label="Previous period" onclick="moveTrafficPeriod(-1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="action ghost" type="button" id="trafficPrev" aria-label="Previous period" onclick="moveTrafficPeriod(-1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
     <strong id="trafficPeriodLabel" aria-live="polite">—</strong>
-    <button class="action ghost" type="button" id="trafficNext" aria-label="Next period" onclick="moveTrafficPeriod(1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button class="action ghost" type="button" id="trafficNext" aria-label="Next period" onclick="moveTrafficPeriod(1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
   <div class="traffic-selection" id="trafficSelection" role="status" aria-live="polite"></div>
   <div id="trafficRecord" class="traffic-record" role="img" hidden><span>Period record</span><strong id="trafficRecordValue">—</strong></div>
