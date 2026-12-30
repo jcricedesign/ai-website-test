@@ -139,13 +139,10 @@
 .goal-next-card .goal-metrics .sub{color:#215b3e;font-weight:650;margin:0}
 .goal-panel-card label{font-size:13px}
 .goal-panel-card .goal-error:empty{display:none}
-.goal-panel-card .goal-tip-actions{margin-top:14px;padding-top:14px;border-top:1px solid #e0e6df}
-.goal-panel-card #goalTipHelp{flex:0 0 100%;margin:0 0 2px}
 [data-theme="dark"] .goal-panel-card{background:var(--dark-surface);border-color:var(--dark-line)}
 [data-theme="dark"] .goal-next-card{background:var(--dark-tint)}
 [data-theme="dark"] .goal-panel-card .goal-card-label{color:var(--dark-muted)}
 [data-theme="dark"] :is(.goal-panel-card .goal-achieved,.goal-next-card .goal-metrics strong,.goal-next-card .goal-metrics .sub){color:var(--dark-green)}
-[data-theme="dark"] .goal-panel-card .goal-tip-actions{border-color:var(--dark-line)}
 
 /* Compact Home attribution */
 .home-attribution{display:flex;justify-content:center;padding:6px 0 2px;text-align:center;color:#000}
@@ -526,7 +523,7 @@ html{scroll-padding-top:70px}
 }
 .shell :is(.goal-panel-card,.career-status-card,.career-next-card,.career-level-details,.traffic-card){margin-block:var(--ui-section-gap);padding:16px}
 .shell :is(.career-next-card,.goal-next-card){background:var(--ui-tint);border-color:var(--ui-open-border);border-radius:var(--ui-card-radius)}
-.shell :is(.listrow,.goal-tip-actions){border-color:var(--ui-rule)}
+.shell .listrow{border-color:var(--ui-rule)}
 [data-theme="dark"] #homePanel .compact-section.expanded,
 [data-theme="dark"] #homePanel .compact-section:not(.expanded)>.heading{box-shadow:none}
 /* Action hierarchy: solid primary, tinted secondary, outlined tertiary.
@@ -595,7 +592,6 @@ html{scroll-padding-top:70px}
 .shell .goal-panel-card .goal-daily-help{margin-top:8px;font-size:12px;color:var(--ui-muted)}
 .shell .goal-record-section{margin-top:16px;padding-top:14px;border-top:1px solid var(--ui-rule)}
 .shell .goal-record-section form{margin-top:10px}
-.shell .goal-record-section .goal-tip-actions{margin-top:12px;padding-top:12px}
 .shell .career-goal-module .career-status-row{margin-top:4px}
 .shell .career-goal-module :is(#careerStatusTitle,#careerNextTitle){font-size:24px;line-height:1.2;letter-spacing:-.035em;margin:4px 0 0;font-weight:800}
 .shell .career-goal-module #careerNextTitle{color:var(--ui-action)}
@@ -1732,19 +1728,36 @@ function renderReup(){
  return '<div class="reup-day '+(work?'work':'off')+(d===today?' today':'')+(complete?' reup-done':'')+'" aria-label="'+day+' '+dateLabel(d)+', '+label+(d===today?', today':'')+'" title="'+label+'"><b>'+day+'</b><span>'+Number(d.slice(-2))+'</span><span class="reup-day-amount">'+(work?reupMoney(amount):'Off')+(complete?'<span class="reup-done-check" aria-hidden="true">✓</span>':'')+'</span></div>'}).join('')+'</div><div class="reup-availability"><button type="button" class="reup-schedule-link" onclick="go(\'schedule\',null)">Availability</button></div>';
 }
 const financialGoalKey='tbg-demo-financial-goal-v1';
-let financialGoal=(()=>{try{const g=JSON.parse(personaStorage.getItem(financialGoalKey)||'null');if(g&&(!Number.isFinite(g.tips)||g.tips<0))g.tips=0;return g&&Number.isFinite(g.target)&&g.target>0&&Number.isFinite(g.progress)&&g.progress>=0&&/^\d{4}-\d{2}-\d{2}$/.test(g.deadline)&&Number.isFinite(Date.parse(g.deadline))?g:null}catch{return null}})();
+let financialGoal=(()=>{try{const g=JSON.parse(personaStorage.getItem(financialGoalKey)||'null');return g&&Number.isFinite(g.target)&&g.target>0&&Number.isFinite(g.progress)&&g.progress>=0&&/^\d{4}-\d{2}-\d{2}$/.test(g.deadline)&&Number.isFinite(Date.parse(g.deadline))?{target:g.target,progress:g.progress,deadline:g.deadline}:null}catch{return null}})();
 const goalMoney=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
 function goalDays(deadline,today=localDateISO()){return Math.round((Date.parse(deadline)-Date.parse(today))/86400000)}
 function goalMetrics(g,today=localDateISO()){const days=goalDays(g.deadline,today),remaining=Math.max(0,g.target-g.progress);return {days,remaining,percent:Math.min(100,Math.floor(g.progress/g.target*100)),daily:days>=0?Math.ceil(remaining/(days+1)*100)/100:null}}
-function renderFinancialGoal(edit=false,addTip=false){const el=$('financialGoalModule');if(!el)return;const g=financialGoal;
- if(!g||edit){el.innerHTML='<section class="goal-panel-card" aria-labelledby="financialGoalTitle"><h2 id="financialGoalTitle">'+(g?'Edit financial goal':'Add a financial goal')+'</h2><p class="sub">Set a personal goal for an amount you want to earn or save, and a deadline.</p><form onsubmit="saveFinancialGoal(event)"><div><label for="goalTarget">Goal amount ($)</label><input id="goalTarget" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" required value="'+(g?g.target:'')+'" placeholder="5,000"></div><div><label for="goalDeadline">Deadline</label><input id="goalDeadline" type="date" required min="'+localDateISO()+'" value="'+(g?safe(g.deadline):'')+'"></div><div><label for="goalProgress">Total already earned or saved, including tips ($)</label><input id="goalProgress" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" required value="'+(g?g.progress:0)+'"></div><p id="goalError" class="goal-error" role="alert"></p><div class="goal-actions"><button class="action" type="submit">Save goal</button>'+(g?'<button class="action secondary" type="button" onclick="renderFinancialGoal()">Cancel</button>':'')+'</div></form><p class="sub">Demo only · saved in this browser.</p></section>';return}
+function renderFinancialGoal(edit=false){const el=$('financialGoalModule');if(!el)return;const g=financialGoal;
+ if(!g||edit){el.innerHTML='<section class="goal-panel-card" aria-labelledby="financialGoalTitle"><h2 id="financialGoalTitle">'+(g?'Edit financial goal':'Add a financial goal')+'</h2><p class="sub">Set a personal goal for an amount you want to earn or save, and a deadline.</p><form onsubmit="saveFinancialGoal(event)"><div><label for="goalTarget">Goal amount ($)</label><input id="goalTarget" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" required value="'+(g?g.target:'')+'" placeholder="5,000"></div><div><label for="goalDeadline">Deadline</label><input id="goalDeadline" type="date" required min="'+localDateISO()+'" value="'+(g?safe(g.deadline):'')+'"></div><div><label for="goalProgress">Total already earned or saved ($)</label><input id="goalProgress" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" required value="'+(g?g.progress:0)+'"></div><p id="goalError" class="goal-error" role="alert"></p><div class="goal-actions"><button class="action" type="submit">Save goal</button>'+(g?'<button class="action secondary" type="button" onclick="renderFinancialGoal()">Cancel</button>':'')+'</div></form><p class="sub">Demo only · saved in this browser.</p></section>';return}
  const m=goalMetrics(g),deadline=new Date(g.deadline+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
- el.innerHTML='<section class="goal-panel-card" aria-labelledby="financialGoalTitle"><div class="between"><h2 id="financialGoalTitle">Financial goal</h2><button class="minibutton" type="button" onclick="renderFinancialGoal(true);$(\'goalTarget\').focus()">Edit</button></div><div class="goal-card-label">Target · '+safe(deadline)+'</div><div class="goal-target-amount">'+goalMoney(g.target)+'</div><div class="between goal-progress-heading"><b>Progress</b><b>'+m.percent+'%</b></div><progress max="100" value="'+m.percent+'" aria-label="Overall financial goal progress"></progress><p class="sub">Recorded '+goalMoney(g.progress)+' · '+goalMoney(m.remaining)+' remaining</p><p class="sub">Recorded tips: '+goalMoney(g.tips||0)+'</p>'+(m.remaining===0?'<p class="sub goal-achieved"><b>Goal achieved</b></p>':'')+'<div class="goal-next-card" role="group" aria-label="Time and daily target"><div class="goal-metrics"><div><span class="sub">Time remaining</span><strong>'+(m.days<0?Math.abs(m.days)+'d overdue':m.days===0?'Due today':(m.days+1)+' days')+'</strong></div><div><span class="sub">Needed per day</span><strong>'+(m.remaining===0?goalMoney(0):m.daily===null?'—':goalMoney(m.daily))+'</strong></div></div>'+(m.days>=0?'<p class="sub goal-daily-help">Daily target includes today.</p>':'')+'</div><section class="goal-record-section" aria-labelledby="goalRecordTitle"><h3 id="goalRecordTitle">Record earnings</h3><form onsubmit="updateGoalProgress(event)"><div><label for="goalProgress">Total earned or saved toward goal, including tips ($)</label><input id="goalProgress" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" required value="'+g.progress+'"></div><p id="goalError" class="goal-error" role="alert"></p><button class="action secondary" type="submit">Update progress</button></form><p class="sub">Progress is recorded manually.</p><div class="goal-actions goal-tip-actions"><p class="sub" id="goalTipHelp">For personal use only. Tips added here are not included in your yearly earnings report.</p><button class="action secondary" type="button" aria-expanded="'+addTip+'" onclick="renderFinancialGoal(false,true);$(\'goalTip\').focus()">+ Add Tip</button></div>'+(addTip?'<form onsubmit="addGoalTip(event)"><div><label for="goalTip">Tip amount ($)</label><input id="goalTip" aria-describedby="goalTipHelp" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" required placeholder="0.00"></div><p class="sub">Only enter tips not already included in your progress.</p><p id="tipError" class="goal-error" role="alert"></p><div class="goal-actions"><button class="action" type="submit">Add Tip</button><button class="action secondary" type="button" onclick="renderFinancialGoal()">Cancel</button></div></form>':'')+'</section></section>';
+ el.innerHTML='<section class="goal-panel-card" aria-labelledby="financialGoalTitle"><div class="between"><h2 id="financialGoalTitle">Financial goal</h2><button class="minibutton" type="button" onclick="renderFinancialGoal(true);$(\'goalTarget\').focus()">Edit</button></div><div class="goal-card-label">Target · '+safe(deadline)+'</div><div class="goal-target-amount">'+goalMoney(g.target)+'</div><div class="between goal-progress-heading"><b>Progress</b><b>'+m.percent+'%</b></div><progress max="100" value="'+m.percent+'" aria-label="Overall financial goal progress"></progress><p class="sub">Recorded '+goalMoney(g.progress)+' · '+goalMoney(m.remaining)+' remaining</p>'+(m.remaining===0?'<p class="sub goal-achieved"><b>Goal achieved</b></p>':'')+'<div class="goal-next-card" role="group" aria-label="Time and daily target"><div class="goal-metrics"><div><span class="sub">Time remaining</span><strong>'+(m.days<0?Math.abs(m.days)+'d overdue':m.days===0?'Due today':(m.days+1)+' days')+'</strong></div><div><span class="sub">Needed per day</span><strong>'+(m.remaining===0?goalMoney(0):m.daily===null?'—':goalMoney(m.daily))+'</strong></div></div>'+(m.days>=0?'<p class="sub goal-daily-help">Daily target includes today.</p>':'')+'</div><section class="goal-record-section" aria-labelledby="goalRecordTitle"><h3 id="goalRecordTitle">Record earnings</h3><form onsubmit="updateGoalProgress(event)"><div><label for="goalProgress">Total earned or saved toward goal ($)</label><input id="goalProgress" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" required value="'+g.progress+'"></div><p id="goalError" class="goal-error" role="alert"></p><button class="action secondary" type="submit">Update progress</button></form><p class="sub">Progress is recorded manually.</p></section></section>';
 }
-function persistFinancialGoal(g){try{personaStorage.setItem(financialGoalKey,JSON.stringify(g))}catch{$('goalError').textContent='Could not save the goal in this browser.';return false}financialGoal=g;renderFinancialGoal();$('financialGoalTitle').setAttribute('tabindex','-1');$('financialGoalTitle').focus({preventScroll:true});return true}
-function saveFinancialGoal(e){e.preventDefault();const target=$('goalTarget').valueAsNumber,progress=$('goalProgress').valueAsNumber,deadline=$('goalDeadline').value;if(!Number.isFinite(target)||target<=0||!Number.isFinite(progress)||progress<(financialGoal?.tips||0)||!deadline||goalDays(deadline)<0){$('goalError').textContent='Enter a positive goal, valid progress and a deadline today or later.';return}persistFinancialGoal({target,progress,deadline,tips:financialGoal?.tips||0})}
-function addGoalTip(e){e.preventDefault();const amount=$('goalTip').valueAsNumber,g=financialGoal;if(!g||!Number.isFinite(amount)||amount<=0||Math.abs(amount*100-Math.round(amount*100))>0.00001||g.progress+amount>1000000000){$('tipError').textContent='Enter a valid positive tip amount.';return}const progress=(Math.round(g.progress*100)+Math.round(amount*100))/100,tips=(Math.round((g.tips||0)*100)+Math.round(amount*100))/100;if(!persistFinancialGoal({...g,progress,tips})){ $('tipError').textContent='Could not save the tip in this browser.'; }}
- function updateGoalProgress(e){e.preventDefault();const progress=$('goalProgress').valueAsNumber;if(!Number.isFinite(progress)||progress<(financialGoal?.tips||0)){$('goalError').textContent='Enter a valid total including recorded tips.';return}persistFinancialGoal({...financialGoal,progress})}
+function persistFinancialGoal(g){
+ try{personaStorage.setItem(financialGoalKey,JSON.stringify(g))}
+ catch{$('goalError').textContent='Could not save the goal in this browser.';return false}
+ // Dismiss the mobile keyboard on a successful save, before replacing the form.
+ $('goalProgress')?.blur();
+ const focused=document.activeElement;
+ if(focused?.matches('input')&&$('financialGoalModule')?.contains(focused))focused.blur();
+ financialGoal=g;renderFinancialGoal();
+ $('financialGoalTitle').setAttribute('tabindex','-1');$('financialGoalTitle').focus({preventScroll:true});return true;
+}
+function goalAmountValid(amount,min=0){return Number.isFinite(amount)&&amount>=min&&amount<=1000000000&&Math.abs(amount*100-Math.round(amount*100))<0.00001}
+function saveFinancialGoal(e){
+ e.preventDefault();const target=$('goalTarget').valueAsNumber,progress=$('goalProgress').valueAsNumber,deadline=$('goalDeadline').value;
+ if(!goalAmountValid(target,0.01)||!goalAmountValid(progress)||!deadline||goalDays(deadline)<0){$('goalError').textContent='Enter a positive goal, valid progress and a deadline today or later.';return}
+ persistFinancialGoal({target,progress,deadline});
+}
+function updateGoalProgress(e){
+ e.preventDefault();const progress=$('goalProgress').valueAsNumber;
+ if(!financialGoal||!goalAmountValid(progress)){$('goalError').textContent='Enter a valid total earned or saved.';return}
+ persistFinancialGoal({...financialGoal,progress});
+}
 function serviceBookingLink(service){
  return location.origin+'/barber-game/customer-v2/?demoService='+encodeURIComponent(JSON.stringify({name:service.name,price:service.price,duration:service.duration}));
 }
