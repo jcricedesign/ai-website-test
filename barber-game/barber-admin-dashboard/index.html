@@ -626,6 +626,7 @@ html{scroll-padding-top:70px}
 .traffic-record{display:flex;flex-direction:column;justify-content:center;gap:2px;color:var(--traffic-gold);background:var(--traffic-gold-bg);border:1px solid var(--traffic-gold-border);padding:7px 9px}
 .traffic-record-label{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:750;white-space:nowrap}
 .traffic-record-label:before{content:"";display:block;width:13px;flex:none;border-top:2px dashed currentColor}
+.traffic-record[data-on-chart="false"] .traffic-record-label:before{display:none}
 .traffic-record strong{font-size:23px}
 .traffic-record-meta{font-size:10px;font-weight:650;line-height:1.3}
 .traffic-record-line{position:absolute;left:0;right:0;top:var(--record-top);border-top:2px dashed #92702b;z-index:2;pointer-events:none}
@@ -1906,8 +1907,28 @@ function fetchTraffic(scope,buckets,now,first){
 // Approved demo lifetime fixtures. This is independent of the visible window,
 // the date filters and the sample history used to draw the chart.
 function fetchLifetimeTotal(scope){return scope==='personal'?12480:128450}
-function trafficFindRecord(rows){
- return rows.reduce((best,r)=>r.band&&Number.isFinite(r.earnedCents)&&r.earnedCents>=0&&(!best||r.earnedCents>best.earnedCents)?r:best,null);
+// High scores are independent of the visible date window. Aggregate only
+// known completed service earnings into the same time buckets as the chart.
+function fetchPersonalBest(unit,now){
+ const pages=new Map(),totals=new Map();
+ for(const r of trafficPersonalRecords(now)){
+  if(!Number.isFinite(r.earnedCents)||r.earnedCents<0)continue;
+  const start=trafficPeriodStart(r.day,unit);
+  if(!pages.has(start))pages.set(start,trafficBuckets(start,unit));
+  const bucket=pages.get(start).find(b=>r.day>=b.day&&r.day<=b.end&&r.creditMinute>=b.begin&&r.creditMinute<b.finish&&r.begin<b.finish&&r.finish>b.begin);
+  if(!bucket)continue;
+  const existing=totals.get(bucket.id);
+  if(existing)existing.earnedCents+=r.earnedCents;
+  else totals.set(bucket.id,{...bucket,earnedCents:r.earnedCents});
+ }
+ // A tie preserves the earlier record, regardless of the order of bookings.
+ return [...totals.values()].reduce((best,row)=>!best||row.earnedCents>best.earnedCents||(row.earnedCents===best.earnedCents&&(row.day<best.day||(row.day===best.day&&row.begin<best.begin)))?row:best,null);
+}
+function trafficBestDate(record,unit){
+ if(unit==='hours')return trafficFmt(record.day,{month:'short',day:'numeric',year:'numeric'})+' · '+trafficClock(record.begin)+'–'+trafficClock(record.finish);
+ if(unit==='days')return trafficFmt(record.day,{month:'short',day:'numeric',year:'numeric'});
+ if(unit==='weeks')return trafficFmt(record.day,{month:'short',day:'numeric'})+'–'+trafficDate(record.end).getUTCDate()+', '+trafficDate(record.day).getUTCFullYear();
+ return trafficFmt(record.day,{month:'short',year:'numeric'});
 }
 function setTrafficUnit(unit){
  if(trafficScope!=='personal'||!['hours','days','weeks','months'].includes(unit)||unit===trafficUnit)return;
@@ -1984,16 +2005,20 @@ function renderTrafficFlow(){
   const rows=buckets.map(b=>({...b,...trafficBucketState(b,now,first),...byId.get(b.id)}));
   trafficVisibleRows=rows;
   $('trafficError').hidden=true;chart.style.setProperty('--traffic-count',String(rows.length));chart.dataset.unit=trafficUnit;
-  const record=personal?trafficFindRecord(rows):null;
-  const recordTop=record?144*(1-record.index/100):0;
+  const record=personal?fetchPersonalBest(trafficUnit,now):null;
+  // Chart heights are relative appointment volume, not earnings. Only mark
+  // the high score's actual bar when that record belongs to the visible period.
+  const visibleRecord=record?rows.find(r=>r.id===record.id&&r.band&&Number.isFinite(r.index)):null;
+  const recordTop=visibleRecord?144*(1-visibleRecord.index/100):0;
   if(record){
    recordLabel.hidden=false;
+   recordLabel.dataset.onChart=String(Boolean(visibleRecord));
    $('trafficRecordValue').textContent=reupMoney(record.earnedCents);
-   const bestScope={hours:'day',days:'week',weeks:'month',months:'year'}[trafficUnit];
-    $('trafficRecordPeriod').textContent=record.label+' · this '+bestScope;
-    recordLabel.setAttribute('aria-label','Personal best in this '+bestScope+': '+reupMoney(record.earnedCents)+' earned · '+record.detail+'. Line marks the traffic bar height for this period.');
+   const bestScope={hours:'two-hour interval',days:'day',weeks:'week',months:'month'}[trafficUnit];
+   $('trafficRecordPeriod').textContent=trafficBestDate(record,trafficUnit);
+   recordLabel.setAttribute('aria-label','Personal best '+bestScope+' in available history: '+reupMoney(record.earnedCents)+' earned · '+record.detail+(visibleRecord?'. Line marks the record interval’s traffic bar height.':'. Record is outside the displayed period.'));
   }
-  chart.innerHTML=(record?'<span class="traffic-record-line" aria-hidden="true" style="--record-top:'+recordTop+'px"></span>':'')+rows.map((r,i)=>{
+  chart.innerHTML=(visibleRecord?'<span class="traffic-record-line" aria-hidden="true" style="--record-top:'+recordTop+'px"></span>':'')+rows.map((r,i)=>{
    const available=Boolean(r.band),height=available?Math.max(0,Math.min(100,r.index)):0;
    const fill=height>0?'<span class="traffic-bar-fill" style="--bar-height:'+height+'%"></span>':'';
    const label=trafficUnit==='hours'?r.label.replace(' ',''):r.label;
