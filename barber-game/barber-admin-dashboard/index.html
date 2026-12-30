@@ -423,7 +423,7 @@ html{scroll-padding-top:70px}
 @media(max-width:360px){.metric{padding:14px 8px}.pill{padding:4px 6px}}
 
 /* Traffic Flow: fully visible, tap-selectable gradient bars. */
-.traffic-card{--traffic-data:#a33430;--traffic-tint:#fbeeed;--traffic-outline:#b8423c;--traffic-gold:#785619;--traffic-gold-bg:#fbf5e7;--traffic-gold-border:#ead9af;background:#fff;border:1px solid #dfe6df;border-radius:16px;padding:14px;margin:14px 0 20px;color:#18271f;min-width:0}
+.traffic-card{--traffic-data:#215d40;--traffic-tint:#e9f3ed;--traffic-outline:#39805a;--traffic-gold:#785619;--traffic-gold-bg:#fbf5e7;--traffic-gold-border:#ead9af;background:#fff;border:1px solid #dfe6df;border-radius:16px;padding:14px;margin:14px 0 20px;color:#18271f;min-width:0}
 .traffic-card h2{font-size:22px;letter-spacing:-.035em;line-height:1.2;margin:0 0 5px}
 .traffic-card .sub{line-height:1.4;margin:0}
 .traffic-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0 10px}
@@ -445,12 +445,12 @@ html{scroll-padding-top:70px}
 .traffic-bar[aria-pressed="true"]{background:var(--traffic-tint);box-shadow:inset 0 0 0 1px var(--traffic-outline)}
 .traffic-bar:disabled{opacity:.55;cursor:default}
 .traffic-bar-plot{height:var(--traffic-plot-height);width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.traffic-bar-fill{width:72%;max-width:34px;height:var(--bar-height);flex:none;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#f2c2bc 0%,#d9958d 100%)}
+.traffic-bar-fill{width:72%;max-width:34px;height:var(--bar-height);flex:none;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#d5e9dc 0%,#a7c9b3 100%)}
 .traffic-bars[data-unit="weeks"] .traffic-bar-fill{max-width:44px}
-.traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#ea9187 0%,#ca574f 100%)}
-.traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#ca5e58 0%,#932e2a 100%)}
-.traffic-key[data-tier="average"]{background:#d66c63;border-color:#b84940}
-.traffic-key[data-tier="peak"]{background:#a33935;border-color:#a33935}
+.traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#86c49a 0%,#469c64 100%)}
+.traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#43896a 0%,#1b503b 100%)}
+.traffic-key[data-tier="average"]{background:#58a674;border-color:#398557}
+.traffic-key[data-tier="peak"]{background:#286247;border-color:#286247}
 .traffic-bar-label{font-size:11px;text-align:center;line-height:1.2;white-space:nowrap}
 .traffic-bars[data-unit="months"] .traffic-bar-label{font-size:clamp(9px,2.5vw,12px)}
 .traffic-bar-unavailable,.traffic-bar-zero{font-size:11px;color:var(--ui-muted);line-height:12px;margin-bottom:1px}
@@ -458,15 +458,15 @@ html{scroll-padding-top:70px}
 .traffic-selection:empty{display:none}
 .traffic-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
 .traffic-legend-item{display:flex;align-items:flex-start;gap:4px;font-size:10px;line-height:1.35;min-width:0}
-.traffic-key{display:inline-block;flex:none;width:9px;height:9px;margin-top:2px;border:1px solid #bf8179;border-radius:2px;background:#edb7b0}
+.traffic-key{display:inline-block;flex:none;width:9px;height:9px;margin-top:2px;border:1px solid #85b496;border-radius:2px;background:#bfdcc8}
 .traffic-footnote{font-size:11px!important}
-[data-theme="dark"] .traffic-card{--traffic-data:#f5a39b;--traffic-tint:#4b2829;--traffic-outline:#ec938a;--traffic-gold:#f2cf84;--traffic-gold-bg:#3d3423;--traffic-gold-border:#685735;background:var(--dark-surface);border-color:var(--dark-line);color:var(--dark-text)}
+[data-theme="dark"] .traffic-card{--traffic-data:#9bd9b5;--traffic-tint:#304b3c;--traffic-outline:#9bd9b5;--traffic-gold:#f2cf84;--traffic-gold-bg:#3d3423;--traffic-gold-border:#685735;background:var(--dark-surface);border-color:var(--dark-line);color:var(--dark-text)}
 [data-theme="dark"] .traffic-scope,[data-theme="dark"] .traffic-controls button{background:var(--dark-raised);border-color:var(--dark-line);color:var(--dark-text)}
 [data-theme="dark"] .traffic-scope button{color:var(--dark-text)}
 [data-theme="dark"] .traffic-controls button[aria-pressed="true"],[data-theme="dark"] .traffic-scope button[aria-pressed="true"]{background:#9bd9b5;color:#18271f;border-color:#9bd9b5}
 [data-theme="dark"] .traffic-bars:before{border-color:var(--dark-line)}
-[data-theme="dark"] .traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#e0847b 0%,#b0433d 100%)}
-[data-theme="dark"] .traffic-key[data-tier="peak"]{background:#b0433d;border-color:#e0847b}
+[data-theme="dark"] .traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#65aa87 0%,#28734f 100%)}
+[data-theme="dark"] .traffic-key[data-tier="peak"]{background:#28734f;border-color:#65aa87}
 
 /* Barber admin shared visual system — stage 1.
    Consolidated semantic tokens and component roles; workflow and data rules stay unchanged. */
