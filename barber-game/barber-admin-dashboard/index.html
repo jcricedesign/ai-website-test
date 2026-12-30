@@ -423,7 +423,7 @@ html{scroll-padding-top:70px}
 @media(max-width:360px){.metric{padding:14px 8px}.pill{padding:4px 6px}}
 
 /* Traffic Flow: fully visible, tap-selectable gradient bars. */
-.traffic-card{background:#fff;border:1px solid #dfe6df;border-radius:16px;padding:14px;margin:14px 0 20px;color:#18271f;min-width:0}
+.traffic-card{--traffic-data:#a33430;--traffic-tint:#fbeeed;--traffic-outline:#b8423c;--traffic-gold:#785619;--traffic-gold-bg:#fbf5e7;--traffic-gold-border:#ead9af;background:#fff;border:1px solid #dfe6df;border-radius:16px;padding:14px;margin:14px 0 20px;color:#18271f;min-width:0}
 .traffic-card h2{font-size:22px;letter-spacing:-.035em;line-height:1.2;margin:0 0 5px}
 .traffic-card .sub{line-height:1.4;margin:0}
 .traffic-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0 10px}
@@ -442,33 +442,31 @@ html{scroll-padding-top:70px}
 .traffic-bars{--traffic-plot-height:144px;display:grid;grid-template-columns:repeat(var(--traffic-count),minmax(0,1fr));gap:1px;width:100%;min-width:0;position:relative}
 .traffic-bars:before{content:"";position:absolute;pointer-events:none;left:0;right:0;top:0;height:var(--traffic-plot-height);border-bottom:1px solid var(--ui-rule)}
 .traffic-bar{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;border:0;background:transparent;padding:0 0 5px;border-radius:4px;color:inherit;font:inherit;gap:5px}
-.traffic-bar[aria-pressed="true"]{background:var(--ui-tint);box-shadow:inset 0 0 0 1px var(--ui-action)}
+.traffic-bar[aria-pressed="true"]{background:var(--traffic-tint);box-shadow:inset 0 0 0 1px var(--traffic-outline)}
 .traffic-bar:disabled{opacity:.55;cursor:default}
 .traffic-bar-plot{height:var(--traffic-plot-height);width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.traffic-bar-fill{width:72%;max-width:34px;height:var(--bar-height);flex:none;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#c3ddd0 0%,#91baa5 100%)}
+.traffic-bar-fill{width:72%;max-width:34px;height:var(--bar-height);flex:none;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#f2c2bc 0%,#d9958d 100%)}
 .traffic-bars[data-unit="weeks"] .traffic-bar-fill{max-width:44px}
-.traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#7cbf91 0%,#40965c 100%)}
-.traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#397e61 0%,#174b37 100%)}
-.traffic-key[data-tier="average"]{background:#4aa264;border-color:#2e7845}
-.traffic-key[data-tier="peak"]{background:#174b37;border-color:#174b37}
+.traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#ea9187 0%,#ca574f 100%)}
+.traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#ca5e58 0%,#932e2a 100%)}
+.traffic-key[data-tier="average"]{background:#d66c63;border-color:#b84940}
+.traffic-key[data-tier="peak"]{background:#a33935;border-color:#a33935}
 .traffic-bar-label{font-size:11px;text-align:center;line-height:1.2;white-space:nowrap}
 .traffic-bars[data-unit="months"] .traffic-bar-label{font-size:clamp(9px,2.5vw,12px)}
 .traffic-bar-unavailable,.traffic-bar-zero{font-size:11px;color:var(--ui-muted);line-height:12px;margin-bottom:1px}
-.traffic-selection{font-size:13px;line-height:1.45;color:#215d40;font-weight:650}
+.traffic-selection{font-size:12px;line-height:1.35;color:var(--traffic-data);font-weight:650}
 .traffic-selection:empty{display:none}
-.traffic-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0}
-.traffic-legend-item{display:flex;align-items:flex-start;gap:5px;font-size:11px;line-height:1.3}
-.traffic-key{display:inline-block;flex:none;width:10px;height:10px;margin-top:2px;border:1px solid #5f997f;border-radius:1px;background:#adcab9}
+.traffic-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.traffic-legend-item{display:flex;align-items:flex-start;gap:4px;font-size:10px;line-height:1.35;min-width:0}
+.traffic-key{display:inline-block;flex:none;width:9px;height:9px;margin-top:2px;border:1px solid #bf8179;border-radius:2px;background:#edb7b0}
 .traffic-footnote{font-size:11px!important}
-[data-theme="dark"] .traffic-card{background:var(--dark-surface);border-color:var(--dark-line);color:var(--dark-text)}
+[data-theme="dark"] .traffic-card{--traffic-data:#f5a39b;--traffic-tint:#4b2829;--traffic-outline:#ec938a;--traffic-gold:#f2cf84;--traffic-gold-bg:#3d3423;--traffic-gold-border:#685735;background:var(--dark-surface);border-color:var(--dark-line);color:var(--dark-text)}
 [data-theme="dark"] .traffic-scope,[data-theme="dark"] .traffic-controls button{background:var(--dark-raised);border-color:var(--dark-line);color:var(--dark-text)}
 [data-theme="dark"] .traffic-scope button{color:var(--dark-text)}
 [data-theme="dark"] .traffic-controls button[aria-pressed="true"],[data-theme="dark"] .traffic-scope button[aria-pressed="true"]{background:#9bd9b5;color:#18271f;border-color:#9bd9b5}
-[data-theme="dark"] .traffic-total strong,[data-theme="dark"] .traffic-selection{color:var(--dark-green)}
 [data-theme="dark"] .traffic-bars:before{border-color:var(--dark-line)}
-[data-theme="dark"] .traffic-bar[aria-pressed="true"]{background:#304b3c;box-shadow:inset 0 0 0 2px #9bd9b5}
-[data-theme="dark"] .traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#69ad8a 0%,#267652 100%)}
-[data-theme="dark"] .traffic-key[data-tier="peak"]{background:#267652;border-color:#9bd9b5}
+[data-theme="dark"] .traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#e0847b 0%,#b0433d 100%)}
+[data-theme="dark"] .traffic-key[data-tier="peak"]{background:#b0433d;border-color:#e0847b}
 
 /* Barber admin shared visual system — stage 1.
    Consolidated semantic tokens and component roles; workflow and data rules stay unchanged. */
@@ -615,16 +613,22 @@ html{scroll-padding-top:70px}
 .shell .traffic-scope-summary .traffic-scope{flex:0 1 52%;min-width:132px}
 .shell .traffic-scope-summary .traffic-total{text-align:right;flex:1;min-width:0}
 .shell .traffic-total .sub{font-size:11px}
-.shell .traffic-total strong{color:var(--ui-action);font-size:23px;font-variant-numeric:tabular-nums;margin:0}
-.shell .traffic-selection{margin:8px 0 0;color:var(--ui-action);font-size:13px;min-height:0}
+.shell .traffic-total strong{color:var(--traffic-data);font-size:23px;font-variant-numeric:tabular-nums;margin:0}
 .shell .traffic-plot{padding:5px 0 0}
-.traffic-record{display:flex;align-items:center;gap:6px;color:#785b20;font-size:11px;line-height:1.3;margin-top:6px}
-.traffic-record:before{content:"";display:block;width:16px;flex:none;border-top:2px dashed currentColor}
-.traffic-record strong{font-size:12px;font-variant-numeric:tabular-nums}
+.traffic-results{display:flex;align-items:stretch;gap:8px;margin:10px 0 0}
+.traffic-selection,.traffic-record{flex:1 1 0;min-width:0;padding:8px 9px;border-radius:8px;line-height:1.25}
+.traffic-selection{display:flex;flex-direction:column;justify-content:center;gap:2px;background:var(--ui-canvas);color:var(--traffic-data)}
+.traffic-result-label,.traffic-result-meta{font-size:11px;font-weight:600;color:var(--ui-muted);line-height:1.3}
+.traffic-result-value,.traffic-record strong{display:block;font-variant-numeric:tabular-nums;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+.traffic-record{display:flex;flex-direction:column;justify-content:center;gap:2px;color:var(--traffic-gold);background:var(--traffic-gold-bg);border:1px solid var(--traffic-gold-border);padding:7px 9px}
+.traffic-record-label{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:750;white-space:nowrap}
+.traffic-record-label:before{content:"";display:block;width:13px;flex:none;border-top:2px dashed currentColor}
+.traffic-record strong{font-size:23px}
+.traffic-record-meta{font-size:10px;font-weight:650;line-height:1.3}
 .traffic-record-line{position:absolute;left:0;right:0;top:var(--record-top);border-top:2px dashed #92702b;z-index:2;pointer-events:none}
-[data-theme="dark"] .traffic-record{color:#f2cf84}[data-theme="dark"] .traffic-record-line{border-color:#f2cf84}
+[data-theme="dark"] .traffic-record-line{border-color:var(--traffic-gold)}
 .traffic-record[hidden],#trafficError[hidden]{display:none!important}
-.shell .traffic-legend{margin:12px 0 6px}
+.shell .traffic-legend{margin:9px 0 5px}
 .shell .traffic-footnote{font-size:11px!important}
 @media(max-width:360px){
  .shell .traffic-card{padding:10px}
@@ -634,6 +638,12 @@ html{scroll-padding-top:70px}
  .traffic-bars[data-unit="months"] .traffic-bar-label{font-size:9px}
  .traffic-bars[data-unit="hours"] .traffic-bar-label{font-size:9px}
  .traffic-legend-item{font-size:10px;gap:3px}
+ .traffic-results{gap:5px}
+ .traffic-selection,.traffic-record{padding:7px 6px}
+ .traffic-result-value{font-size:19px}
+ .traffic-record strong{font-size:21px}
+ .traffic-record-label{font-size:10px;gap:3px}
+ .traffic-record-label:before{width:9px}
 }
 /* Block client picker: one optional selection, with a distinct commit action. */
 #clientChoices{max-height:min(34dvh,280px);overflow-y:auto;overscroll-behavior:contain;padding:2px 3px}
@@ -771,11 +781,13 @@ html{scroll-padding-top:70px}
     <strong id="trafficPeriodLabel" aria-live="polite">—</strong>
     <button class="action ghost" type="button" id="trafficNext" aria-label="Next period" onclick="moveTrafficPeriod(1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
-  <div class="traffic-selection" id="trafficSelection" role="status" aria-live="polite"></div>
-  <div id="trafficRecord" class="traffic-record" role="img" hidden><span>Period record</span><strong id="trafficRecordValue">—</strong></div>
+  <div class="traffic-results">
+    <div class="traffic-selection" id="trafficSelection" role="status" aria-live="polite"></div>
+    <div id="trafficRecord" class="traffic-record" role="img" hidden><span class="traffic-record-label">Personal best</span><strong id="trafficRecordValue">—</strong><span class="traffic-record-meta" id="trafficRecordPeriod"></span></div>
+  </div>
   <div id="trafficError" role="alert" hidden><p>Traffic data is unavailable. Please try again.</p><button class="action ghost" type="button" onclick="renderTrafficFlow()">Retry</button></div>
   <div class="traffic-legend" id="trafficLegend" aria-label="Traffic bands"></div>
-  <p class="sub traffic-footnote" id="trafficFootnote">Demo data · not live</p>
+  <p class="sub traffic-footnote" id="trafficFootnote">Demo data</p>
 </section>
 
 
@@ -1900,11 +1912,24 @@ function trafficRowText(row){
  if(!row.band)return row.detail+' · No sample data';
  return row.detail+' · '+trafficBandLabel(row.band)+' · '+trafficBandRange(row.band,trafficScope)+' appointments'+(row.partial?' (partial period)':'')+(trafficScope==='personal'&&Number.isFinite(row.earnedCents)?' · '+reupMoney(row.earnedCents)+' earned':'');
 }
+function trafficCompactPeriod(row){
+ if(trafficUnit==='hours')return trafficClock(row.begin)+'–'+trafficClock(row.finish);
+ if(trafficUnit==='days')return trafficFmt(row.day,{weekday:'short',month:'short',day:'numeric'});
+ if(trafficUnit==='weeks')return row.label+' · '+trafficFmt(row.day,{month:'short',day:'numeric'})+'–'+trafficDate(row.end).getUTCDate();
+ return trafficFmt(row.day,{month:'long'});
+}
+function trafficCompactResult(row){
+ const earned=trafficScope==='personal'&&Number.isFinite(row.earnedCents);
+ const range=trafficBandRange(row.band,trafficScope);
+ const value=earned?reupMoney(row.earnedCents):range;
+ const meta=(earned?range+' appts':trafficBandLabel(row.band)+' · appts')+(row.partial?' · Partial':'');
+ return '<span class="qa-sr-only">'+safe(trafficRowText(row))+'</span><span class="traffic-result-label" aria-hidden="true">'+safe(trafficCompactPeriod(row))+'</span><strong class="traffic-result-value" aria-hidden="true">'+safe(value)+'</strong><span class="traffic-result-meta" aria-hidden="true">'+safe(meta)+'</span>';
+}
 function selectTrafficBar(index){
  const row=trafficVisibleRows[index];if(!row||!row.band)return;
  trafficSelected=index;
  document.querySelectorAll('[data-traffic-bar]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.trafficBar)===index)));
- $('trafficSelection').textContent=trafficRowText(row);
+ $('trafficSelection').innerHTML=trafficCompactResult(row);
 }
 function renderTrafficFlow(){
  if(!$('trafficBars')||developingPersona)return;
@@ -1920,7 +1945,7 @@ function renderTrafficFlow(){
  document.querySelectorAll('[data-traffic-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficScope===trafficScope)));
  $('trafficPeriodLabel').textContent=trafficPeriodLabel(start,trafficUnit);
  $('trafficPrev').disabled=index===0;$('trafficNext').disabled=trafficOffset===0;
- $('trafficLegend').innerHTML=['slow','average','peak'].map(band=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+band+'" aria-hidden="true"></span><span><strong>'+trafficBandRange(band,trafficScope)+'</strong><br>'+trafficBandLabel(band)+'</span></span>').join('');
+ $('trafficLegend').innerHTML=['slow','average','peak'].map(band=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+band+'" aria-hidden="true"></span><span><strong>'+trafficBandRange(band,trafficScope)+'</strong> '+trafficBandLabel(band)+'</span></span>').join('');
  const recordLabel=$('trafficRecord'),chart=$('trafficBars');
  recordLabel.hidden=true;recordLabel.removeAttribute('aria-label');
  try{$('trafficCompleted').textContent=trafficNumber(fetchLifetimeTotal(trafficScope))}catch{$('trafficCompleted').textContent='Unavailable'}
@@ -1934,7 +1959,9 @@ function renderTrafficFlow(){
   if(record){
    recordLabel.hidden=false;
    $('trafficRecordValue').textContent=reupMoney(record.earnedCents);
-   recordLabel.setAttribute('aria-label','Record earnings '+reupMoney(record.earnedCents)+' · '+record.detail+'. Line marks the traffic bar height for this period.');
+   const bestScope={hours:'day',days:'week',weeks:'month',months:'year'}[trafficUnit];
+    $('trafficRecordPeriod').textContent=record.label+' · this '+bestScope;
+    recordLabel.setAttribute('aria-label','Personal best in this '+bestScope+': '+reupMoney(record.earnedCents)+' earned · '+record.detail+'. Line marks the traffic bar height for this period.');
   }
   chart.innerHTML=(record?'<span class="traffic-record-line" aria-hidden="true" style="--record-top:'+recordTop+'px"></span>':'')+rows.map((r,i)=>{
    const available=Boolean(r.band),height=available?Math.max(0,Math.min(100,r.index)):0;
