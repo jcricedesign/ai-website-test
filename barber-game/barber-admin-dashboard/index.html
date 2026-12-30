@@ -767,7 +767,7 @@ html{scroll-padding-top:70px}
       <button type="button" data-traffic-scope="personal" aria-pressed="false" onclick="setTrafficScope('personal')">Personal</button>
       <button type="button" data-traffic-scope="company" aria-pressed="true" onclick="setTrafficScope('company')">Company</button>
     </div>
-    <div class="traffic-total"><div class="sub" id="trafficTotalLabel">Active appts · today</div><strong id="trafficScopeTotal">—</strong></div>
+    <div class="traffic-total"><div class="sub" id="trafficTotalLabel">Traffic · today</div><strong id="trafficScopeTotal">—</strong></div>
   </div>
   <div class="traffic-controls" id="trafficPersonalControls" role="group" aria-label="Personal time interval" hidden>
     <button type="button" data-traffic-unit="hours" aria-pressed="true" onclick="setTrafficUnit('hours')">Hours</button>
@@ -1970,6 +1970,7 @@ function moveTrafficPeriod(direction){
 }
 function trafficRowText(row){
  if(!row.band)return row.detail+' · No sample data';
+ if(trafficScope==='company')return row.detail+' · '+trafficBandLabel(row.band)+(row.partial?' (partial period)':'');
  return row.detail+' · '+trafficBandLabel(row.band)+' · '+trafficBandRange(row.band,trafficScope)+' appointments'+(row.partial?' (partial period)':'')+(trafficScope==='personal'&&Number.isFinite(row.earnedCents)?' · '+reupMoney(row.earnedCents)+' earned':'');
 }
 function trafficCompactPeriod(row){
@@ -1979,11 +1980,11 @@ function trafficCompactPeriod(row){
  return trafficFmt(row.day,{month:'long'});
 }
 function trafficCompactResult(row){
- const earned=trafficScope==='personal'&&Number.isFinite(row.earnedCents);
- const range=trafficBandRange(row.band,trafficScope);
- const value=earned?reupMoney(row.earnedCents):range;
- const meta=(earned?range+' appts':trafficBandLabel(row.band)+' · appts')+(row.partial?' · Partial':'');
- return '<span class="qa-sr-only">'+safe(trafficRowText(row))+'</span><span class="traffic-result-label" aria-hidden="true">'+safe(trafficCompactPeriod(row))+'</span><strong class="traffic-result-value" aria-hidden="true">'+safe(value)+'</strong><span class="traffic-result-meta" aria-hidden="true">'+safe(meta)+'</span>';
+ const personal=trafficScope==='personal',earned=personal&&Number.isFinite(row.earnedCents);
+ const range=personal?trafficBandRange(row.band,trafficScope):'';
+ const value=personal?(earned?reupMoney(row.earnedCents):range):trafficBandLabel(row.band);
+ const meta=personal?(earned?range+' appts':trafficBandLabel(row.band)+' · appts')+(row.partial?' · Partial':''):(row.partial?'Partial period':'');
+ return '<span class="qa-sr-only">'+safe(trafficRowText(row))+'</span><span class="traffic-result-label" aria-hidden="true">'+safe(trafficCompactPeriod(row))+'</span><strong class="traffic-result-value" aria-hidden="true">'+safe(value)+'</strong>'+(meta?'<span class="traffic-result-meta" aria-hidden="true">'+safe(meta)+'</span>':'');
 }
 function selectTrafficBar(index){
  const row=trafficVisibleRows[index];if(!row||!row.band)return;
@@ -2011,10 +2012,10 @@ function renderTrafficFlow(){
  $('trafficPrev').hidden=!personal;$('trafficNext').hidden=!personal;
  $('trafficPrev').disabled=!personal||index===0;$('trafficNext').disabled=!personal||trafficOffset===0;
  $('trafficPrev').setAttribute('aria-label','Previous '+pageUnit);$('trafficNext').setAttribute('aria-label','Next '+pageUnit);
- $('trafficLegend').innerHTML=['slow','average','peak'].map(band=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+band+'" aria-hidden="true"></span><span><strong>'+trafficBandRange(band,trafficScope)+'</strong> '+trafficBandLabel(band)+'</span></span>').join('');
+ $('trafficLegend').innerHTML=['slow','average','peak'].map(band=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+band+'" aria-hidden="true"></span><span>'+(personal?'<strong>'+trafficBandRange(band,trafficScope)+'</strong> ':'')+trafficBandLabel(band)+'</span></span>').join('');
  const recordLabel=$('trafficRecord'),chart=$('trafficBars');
  recordLabel.hidden=true;recordLabel.removeAttribute('aria-label');
- $('trafficTotalLabel').textContent=personal?'Completed · lifetime':'Active appts · today';
+ $('trafficTotalLabel').textContent=personal?'Completed · lifetime':'Traffic · today';
  $('trafficScopeTotal').textContent='—';
  if(personal){try{$('trafficScopeTotal').textContent=trafficNumber(fetchLifetimeTotal(trafficScope))}catch{$('trafficScopeTotal').textContent='Unavailable'}}
  try{
@@ -2022,7 +2023,7 @@ function renderTrafficFlow(){
   if(!personal){
    // Aggregate today independently so an appointment spanning hours counts only once.
    const daily=fetchTraffic(trafficScope,[{id:'daily:'+today,day:today,end:today,begin:480,finish:1440}],now,today)[0];
-   $('trafficScopeTotal').textContent=daily?.band?trafficBandRange(daily.band,trafficScope):'—';
+   $('trafficScopeTotal').textContent=daily?.band?trafficBandLabel(daily.band):'—';
   }
   const rows=buckets.map(b=>({...b,...trafficBucketState(b,now,first),...byId.get(b.id)}));
   trafficVisibleRows=rows;
@@ -2044,7 +2045,7 @@ function renderTrafficFlow(){
    const available=Boolean(r.band),height=available?Math.max(0,Math.min(100,r.index)):0;
    const fill=height>0?'<span class="traffic-bar-fill" style="--bar-height:'+height+'%"></span>':'';
    const label=trafficUnit==='hours'?r.label.replace(' ',''):r.label;
-   return '<button class="traffic-bar" type="button" data-traffic-bar="'+i+'" data-tier="'+(available?r.band:'none')+'" aria-pressed="false" aria-label="'+safe(trafficRowText(r))+'" '+(!available?'disabled':'onclick="selectTrafficBar('+i+')"')+'><span class="traffic-bar-plot" aria-hidden="true">'+(fill||'<span class="'+(available?'traffic-bar-zero':'traffic-bar-unavailable')+'">'+(available?'0':'—')+'</span>')+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(label)+'</span></button>';
+   return '<button class="traffic-bar" type="button" data-traffic-bar="'+i+'" data-tier="'+(available?r.band:'none')+'" aria-pressed="false" aria-label="'+safe(trafficRowText(r))+'" '+(!available?'disabled':'onclick="selectTrafficBar('+i+')"')+'><span class="traffic-bar-plot" aria-hidden="true">'+(fill||'<span class="'+(available?'traffic-bar-zero':'traffic-bar-unavailable')+'">'+(available?(personal?'0':'•'):'—')+'</span>')+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(label)+'</span></button>';
   }).join('');
   if(trafficSelected>=0&&rows[trafficSelected]?.band)selectTrafficBar(trafficSelected);
   else{const latest=rows.findLastIndex(r=>r.band);if(latest>=0)selectTrafficBar(latest);else{trafficSelected=-1;$('trafficSelection').textContent='No sample data for this period.'}}
