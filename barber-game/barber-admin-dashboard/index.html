@@ -427,6 +427,7 @@ html{scroll-padding-top:70px}
 .traffic-card h2{font-size:22px;letter-spacing:-.035em;line-height:1.2;margin:0 0 5px}
 .traffic-card .sub{line-height:1.4;margin:0}
 .traffic-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0 10px}
+.traffic-controls[hidden]{display:none!important}
 .traffic-scope{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9f1eb;border-radius:11px;padding:4px}
 .traffic-controls button,.traffic-scope button{min-height:44px;border:1px solid #dce4de;border-radius:9px;background:#f2f4f1;color:#35483c;font-size:12px;font-weight:750;padding:5px 2px}
 .traffic-scope button{border:0;background:transparent}
@@ -435,6 +436,8 @@ html{scroll-padding-top:70px}
 .traffic-period-nav{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:8px;margin:10px 0 0}
 .traffic-period-nav button{display:grid;place-items:center;min-width:56px;min-height:52px;padding:0}
 .traffic-period-nav button svg{width:26px;height:26px}
+.traffic-period-nav button[hidden]{display:none!important}
+.traffic-period-nav[data-today-only="true"]{grid-template-columns:minmax(0,1fr);margin:9px 0 0;min-height:30px}
 #trafficPrev:not(:disabled),#trafficNext:not(:disabled){background:var(--ui-brand);border-color:var(--ui-brand);color:var(--ui-on-brand)}
 #trafficPrev:disabled,#trafficNext:disabled{background:var(--ui-inactive);border-color:var(--ui-border);color:var(--ui-muted);opacity:.72;cursor:not-allowed}
 .traffic-period-nav strong{text-align:center;font-size:14px;line-height:1.3;min-width:0}
@@ -501,7 +504,7 @@ html{scroll-padding-top:70px}
 .shell .section-toggle-summary,.shell #schedule .availability-summary{font-size:13px;font-weight:500;line-height:1.45;color:var(--ui-muted)}
 .shell :is(#blockedClientsTitle,#earningsReportsTitle,#goalRecordTitle,#reupTitle,.customer-directory-label,.profile-subheading,#schedule .availability-subheading){color:var(--ui-subheading);font-size:16px;font-weight:750;line-height:1.3}
 .shell :is(.cardtitle,.message-subject){font-size:16px;font-weight:700;line-height:1.35}
-.shell :is(.metric strong,.finance-amount,.goal-target-amount,.goal-metrics strong,.reup-total strong,.reup-percent,#trafficDailyTotal,#trafficRecordValue){font-variant-numeric:tabular-nums}
+.shell :is(.metric strong,.finance-amount,.goal-target-amount,.goal-metrics strong,.reup-total strong,.reup-percent,#trafficScopeTotal,#trafficRecordValue){font-variant-numeric:tabular-nums}
 .shell #earnings :is(.finance-amount,.reup-total strong,.reup-total-slash,.reup-percent){font-size:24px}
 .shell :is(.section-chevron,.metric-hint,.payment-edit-link,.profile-photo-edit,.customer-directory-arrow){color:var(--ui-action)}
 /* A common spacing rhythm and surface treatment across all three tabs. */
@@ -764,16 +767,22 @@ html{scroll-padding-top:70px}
       <button type="button" data-traffic-scope="personal" aria-pressed="false" onclick="setTrafficScope('personal')">Personal</button>
       <button type="button" data-traffic-scope="company" aria-pressed="true" onclick="setTrafficScope('company')">Company</button>
     </div>
-    <div class="traffic-total"><div class="sub">Active appts · day</div><strong id="trafficDailyTotal">—</strong></div>
+    <div class="traffic-total"><div class="sub" id="trafficTotalLabel">Active appts · today</div><strong id="trafficScopeTotal">—</strong></div>
   </div>
-  <p class="qa-sr-only" id="trafficChartHelp">Relative appointment traffic chart. Select a bar to see its date and appointment band. Use the previous and next buttons to browse one day at a time.</p>
+  <div class="traffic-controls" id="trafficPersonalControls" role="group" aria-label="Personal time interval" hidden>
+    <button type="button" data-traffic-unit="hours" aria-pressed="true" onclick="setTrafficUnit('hours')">Hours</button>
+    <button type="button" data-traffic-unit="days" aria-pressed="false" onclick="setTrafficUnit('days')">Days</button>
+    <button type="button" data-traffic-unit="weeks" aria-pressed="false" onclick="setTrafficUnit('weeks')">Weeks</button>
+    <button type="button" data-traffic-unit="months" aria-pressed="false" onclick="setTrafficUnit('months')">Months</button>
+  </div>
+  <p class="qa-sr-only" id="trafficChartHelp">Relative appointment traffic chart. Select a bar to see its date and appointment band. Personal insights can be paged through time. Company insights are limited to today.</p>
   <div class="traffic-plot" role="region" aria-label="Appointment traffic chart" aria-describedby="trafficChartHelp">
     <div class="traffic-bars" id="trafficBars" role="group" aria-label="Appointment periods"></div>
   </div>
-  <div class="traffic-period-nav" role="group" aria-label="Browse time periods">
-    <button class="action ghost" type="button" id="trafficPrev" aria-label="Previous day" onclick="moveTrafficPeriod(-1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div class="traffic-period-nav" id="trafficPeriodNav" data-today-only="true" role="group" aria-label="Time period">
+    <button class="action ghost" type="button" id="trafficPrev" aria-label="Previous day" onclick="moveTrafficPeriod(-1)" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
     <strong id="trafficPeriodLabel" aria-live="polite">—</strong>
-    <button class="action ghost" type="button" id="trafficNext" aria-label="Next day" onclick="moveTrafficPeriod(1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button class="action ghost" type="button" id="trafficNext" aria-label="Next day" onclick="moveTrafficPeriod(1)" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
   <div class="traffic-results">
     <div class="traffic-selection" id="trafficSelection" role="status" aria-live="polite"></div>
@@ -1772,8 +1781,8 @@ const careerInsightStages=[
    Backend replacement must authorize scope on the server, return only id/band/index
    and Personal earnedCents, and fetch lifetime completed counts separately. */
 const trafficDayMs=86400000;
-const trafficUnit='hours'; // Daily Insights always displays the eight two-hour shop intervals.
-let trafficScope='company',trafficOffset=0,trafficSelected=-1,trafficVisibleRows=[];
+let trafficScope='company',trafficUnit='hours',trafficOffset=0,trafficSelected=-1,trafficVisibleRows=[];
+let trafficPersonalState={unit:'hours',offset:0,selected:-1};
 const trafficNumber=n=>Number(n).toLocaleString('en-US');
 const trafficDay=iso=>Date.parse(iso+'T00:00:00Z')/trafficDayMs;
 const trafficDate=day=>new Date(day*trafficDayMs);
@@ -1900,8 +1909,22 @@ function fetchLifetimeTotal(scope){return scope==='personal'?12480:128450}
 function trafficFindRecord(rows){
  return rows.reduce((best,r)=>r.band&&Number.isFinite(r.earnedCents)&&r.earnedCents>=0&&(!best||r.earnedCents>best.earnedCents)?r:best,null);
 }
-function setTrafficScope(scope){if(!['personal','company'].includes(scope)||scope===trafficScope)return;trafficScope=scope;renderTrafficFlow()}
-function moveTrafficPeriod(direction){trafficOffset=direction===0?0:Math.max(0,trafficOffset-direction);trafficSelected=-1;renderTrafficFlow()}
+function setTrafficUnit(unit){
+ if(trafficScope!=='personal'||!['hours','days','weeks','months'].includes(unit)||unit===trafficUnit)return;
+ trafficUnit=unit;trafficOffset=0;trafficSelected=-1;renderTrafficFlow();
+}
+function setTrafficScope(scope){
+ if(!['personal','company'].includes(scope)||scope===trafficScope)return;
+ if(trafficScope==='personal')trafficPersonalState={unit:trafficUnit,offset:trafficOffset,selected:trafficSelected};
+ trafficScope=scope;
+ if(scope==='personal'){trafficUnit=trafficPersonalState.unit;trafficOffset=trafficPersonalState.offset;trafficSelected=trafficPersonalState.selected}
+ else{trafficUnit='hours';trafficOffset=0;trafficSelected=-1}
+ renderTrafficFlow();
+}
+function moveTrafficPeriod(direction){
+ if(trafficScope!=='personal')return;
+ trafficOffset=direction===0?0:Math.max(0,trafficOffset-direction);trafficSelected=-1;renderTrafficFlow();
+}
 function trafficRowText(row){
  if(!row.band)return row.detail+' · No sample data';
  return row.detail+' · '+trafficBandLabel(row.band)+' · '+trafficBandRange(row.band,trafficScope)+' appointments'+(row.partial?' (partial period)':'')+(trafficScope==='personal'&&Number.isFinite(row.earnedCents)?' · '+reupMoney(row.earnedCents)+' earned':'');
@@ -1931,23 +1954,33 @@ function renderTrafficFlow(){
  const timelineFirst=Date.UTC(trafficDate(today).getUTCFullYear()-1,0,1)/trafficDayMs;
  // One shared timeline preserves the date when switching scope. Personal sample
  // history only exists for this year; earlier buckets visibly indicate missing data.
- const first=personal?trafficYearStart(today):timelineFirst,periods=[];
- for(let p=trafficPeriodStart(timelineFirst,trafficUnit);p<=today;p=trafficNextPeriod(p,trafficUnit))periods.push(p);
+ if(!personal){trafficUnit='hours';trafficOffset=0}
+ const first=personal?trafficYearStart(today):today,periods=personal?[]:[today];
+ if(personal)for(let p=trafficPeriodStart(timelineFirst,trafficUnit);p<=today;p=trafficNextPeriod(p,trafficUnit))periods.push(p);
  trafficOffset=Math.max(0,Math.min(periods.length-1,trafficOffset));
  const index=periods.length-1-trafficOffset,start=periods[index],buckets=trafficBuckets(start,trafficUnit);
  document.querySelectorAll('[data-traffic-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficScope===trafficScope)));
- $('trafficPeriodLabel').textContent=start===today?'Today · '+trafficFmt(start,{month:'short',day:'numeric'}):trafficPeriodLabel(start,trafficUnit);
- $('trafficPrev').disabled=index===0;$('trafficNext').disabled=trafficOffset===0;
+ $('trafficPersonalControls').hidden=!personal;
+ document.querySelectorAll('[data-traffic-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficUnit===trafficUnit)));
+ $('trafficPeriodLabel').textContent=trafficUnit==='hours'&&start===today?'Today · '+trafficFmt(start,{month:'short',day:'numeric'}):trafficPeriodLabel(start,trafficUnit);
+ $('trafficPeriodNav').dataset.todayOnly=String(!personal);
+ const pageUnit={hours:'day',days:'week',weeks:'month',months:'year'}[trafficUnit];
+ $('trafficPrev').hidden=!personal;$('trafficNext').hidden=!personal;
+ $('trafficPrev').disabled=!personal||index===0;$('trafficNext').disabled=!personal||trafficOffset===0;
+ $('trafficPrev').setAttribute('aria-label','Previous '+pageUnit);$('trafficNext').setAttribute('aria-label','Next '+pageUnit);
  $('trafficLegend').innerHTML=['slow','average','peak'].map(band=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+band+'" aria-hidden="true"></span><span><strong>'+trafficBandRange(band,trafficScope)+'</strong> '+trafficBandLabel(band)+'</span></span>').join('');
  const recordLabel=$('trafficRecord'),chart=$('trafficBars');
  recordLabel.hidden=true;recordLabel.removeAttribute('aria-label');
- $('trafficDailyTotal').textContent='—';
+ $('trafficTotalLabel').textContent=personal?'Completed · lifetime':'Active appts · today';
+ $('trafficScopeTotal').textContent='—';
+ if(personal){try{$('trafficScopeTotal').textContent=trafficNumber(fetchLifetimeTotal(trafficScope))}catch{$('trafficScopeTotal').textContent='Unavailable'}}
  try{
   const values=fetchTraffic(trafficScope,buckets,now,first),byId=new Map(values.map(v=>[v.id,v]));
-  // Aggregate the day independently so services spanning multiple hour buckets
-  // are counted only once. Keep the same privacy-preserving appointment bands.
-  const daily=fetchTraffic(trafficScope,[{id:'daily:'+start,day:start,end:start,begin:480,finish:1440}],now,first)[0];
-  $('trafficDailyTotal').textContent=daily?.band?trafficBandRange(daily.band,trafficScope):'—';
+  if(!personal){
+   // Aggregate today independently so an appointment spanning hours counts only once.
+   const daily=fetchTraffic(trafficScope,[{id:'daily:'+today,day:today,end:today,begin:480,finish:1440}],now,today)[0];
+   $('trafficScopeTotal').textContent=daily?.band?trafficBandRange(daily.band,trafficScope):'—';
+  }
   const rows=buckets.map(b=>({...b,...trafficBucketState(b,now,first),...byId.get(b.id)}));
   trafficVisibleRows=rows;
   $('trafficError').hidden=true;chart.style.setProperty('--traffic-count',String(rows.length));chart.dataset.unit=trafficUnit;
