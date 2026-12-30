@@ -660,63 +660,16 @@ html{scroll-padding-top:70px}
 #clientPreview[hidden]{display:none!important}
 #sheet:has(#blockClientSelection) .sheetfooter{position:sticky;bottom:0;z-index:4;flex-wrap:wrap;background:var(--ui-surface);border-top:1px solid var(--ui-rule);padding:12px 0 4px;margin-top:12px;box-shadow:0 -8px 10px var(--ui-surface)}
 #saveBtn.block-client-danger:disabled{opacity:.48;cursor:not-allowed}
-
-/* Mobile-first Personal Insights, separate from qualitative company traffic. */
-.traffic-card [hidden]{display:none!important}
-.shell .traffic-card[data-scope="personal"] .traffic-scope-summary{padding-bottom:10px;margin-bottom:10px}
-.shell .traffic-card[data-scope="personal"] .traffic-scope-summary .traffic-scope{flex:1;min-width:0}
-.insight-view-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px;border:1px solid var(--ui-border);border-radius:11px;background:var(--ui-canvas);margin-bottom:12px}
-.insight-view-tabs button{min-height:44px;border:0;border-radius:8px;padding:5px 2px;background:transparent;color:var(--ui-muted);font-weight:750;font-size:13px}
-.insight-view-tabs button[aria-pressed="true"]{background:var(--ui-text);color:var(--ui-surface)}
-.insight-summary{border:1px solid var(--ui-border);border-radius:12px;overflow:hidden;background:var(--ui-surface)}
-.insight-hero{display:flex;flex-direction:column;padding:12px 13px;gap:3px}
-.insight-kicker{font-weight:650;color:var(--ui-muted);font-size:12px}
-.insight-hero-number{display:block;color:var(--traffic-data);font-size:clamp(30px,8vw,42px);line-height:1.08;letter-spacing:-.045em;font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.insight-hero-meta{font-size:12px;color:var(--ui-muted);font-weight:600}
-.insight-today-booked,.insight-outlook-short{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ui-border);background:var(--ui-canvas)}
-.insight-today-booked>div,.insight-outlook-short>div{display:flex;flex-direction:column;gap:3px;padding:10px 12px;min-width:0}
-.insight-today-booked>div+div,.insight-outlook-short>div+div{border-left:1px solid var(--ui-border)}
-.insight-today-booked span,.insight-outlook-short span{font-size:11px;font-weight:650;color:var(--ui-muted)}
-.insight-today-booked strong,.insight-outlook-short strong{font-size:19px;line-height:1.15;color:var(--ui-text);font-variant-numeric:tabular-nums;letter-spacing:-.035em;overflow-wrap:anywhere}
-.insight-today-booked small{font-size:10px;color:var(--ui-muted)}
-.insight-compare,.insight-selected-compare{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;background:var(--ui-tint);padding:10px 12px;color:var(--ui-text)}
-.insight-comparison-label{font-size:11px;font-weight:650;color:var(--ui-muted)}
-.insight-delta{font-size:12px;color:var(--ui-action);font-variant-numeric:tabular-nums}
-.insight-delta-down{color:var(--ui-text)}
-.insight-compare-muted{font-size:11px;color:var(--ui-muted)}
-.insight-history-controls{margin:10px 0!important}
-.insight-chart-title{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:14px 0 7px;font-size:12px}
-.insight-chart-title strong{font-weight:750}
-.insight-chart-title span{font-size:10px;color:var(--ui-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.insight-earnings-bars .traffic-bar-fill{background:linear-gradient(180deg,#99cba9 0%,#308c58 100%)}
-.insight-earnings-bars .traffic-bar[data-tier] .traffic-bar-fill{background:linear-gradient(180deg,#99cba9 0%,#308c58 100%)}
-.insight-earnings-bars .traffic-bar[aria-pressed="true"] .traffic-bar-fill{background:linear-gradient(180deg,#63af82 0%,#176a45 100%)}
-.insight-earnings-bars[data-unit="months"] .traffic-bar-label{font-size:clamp(8px,2.4vw,11px)}
-.insight-earnings-bars[data-unit="hours"] .traffic-bar-label{font-size:clamp(9px,2.6vw,11px)}
-.insight-page:not(:disabled){background:var(--ui-brand);border-color:var(--ui-brand);color:var(--ui-on-brand)}
-.insight-page:disabled{background:var(--ui-inactive);border-color:var(--ui-border);color:var(--ui-muted);opacity:.72}
-.insight-results .traffic-record-label{white-space:normal}
-.insight-results .traffic-selection,.insight-results .traffic-record{overflow-wrap:anywhere}
-.insight-drivers{margin:12px 0;border:1px solid var(--ui-border);border-radius:10px;padding:10px 11px}
-.insight-driver-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:7px}
-.insight-driver-heading>strong,.insight-pace>strong{font-size:13px;font-weight:800}
-.insight-drill{background:none;border:0;color:var(--ui-subheading);padding:4px 0;min-height:34px;font-size:11px;font-weight:750;text-decoration:underline;text-underline-offset:2px}
-.insight-service-row{display:grid;grid-template-columns:minmax(0,1fr) 30px max-content;align-items:baseline;gap:7px;padding:7px 0;border-top:1px solid var(--ui-rule);font-size:12px}
-.insight-service-row>:nth-child(2),.insight-service-row>:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
-.insight-service-head{color:var(--ui-muted);font-size:10px;padding:3px 0;border-top:0}
-.insight-drivers .sub{font-size:11px}
-.insight-selected-compare{margin:7px -11px -10px;padding:9px 11px;border-radius:0 0 9px 9px}
-.insight-outlook-panel{border:1px solid var(--ui-border);border-radius:12px;background:var(--ui-tint);padding:14px 13px 0;overflow:hidden}
-.insight-outlook-panel .insight-hero-number{margin:4px 0}
-.insight-outlook-panel .sub{font-size:12px}
-.insight-outlook-short{margin:12px -13px 0;background:var(--ui-surface)}
-.insight-pace-row{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px;border-top:1px solid var(--ui-rule);padding:9px 0}
-.insight-pace-row:first-of-type{margin-top:10px}
-.insight-pace-row:last-child{padding-bottom:0}
-.insight-pace-row strong{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.insight-estimate-note{font-size:11px}
-.insight-disclaimer{margin-top:12px!important}
-@media(max-width:360px){.insight-hero{padding:10px}.insight-today-booked>div{padding:9px}.insight-results .traffic-result-value{font-size:18px}.insight-chart-title{font-size:11px}}
+/* Same compact chart pattern for both scopes. */
+.traffic-legend[hidden]{display:none!important}
+.traffic-card[data-scope="personal"] .traffic-footnote{margin-top:9px}
+.traffic-card[data-scope="personal"] .traffic-total strong{font-size:clamp(17px,5vw,23px);overflow-wrap:anywhere}
+.traffic-card[data-scope="personal"] .traffic-record strong{overflow-wrap:anywhere}
+.traffic-card[data-scope="personal"] .traffic-result-value{overflow-wrap:anywhere}
+.traffic-bars[data-scope="personal"] .traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#d5e9dc 0%,#a7c9b3 100%)}
+.traffic-bars[data-scope="personal"] .traffic-bar[aria-pressed="true"] .traffic-bar-fill{background:linear-gradient(180deg,#86c49a 0%,#469c64 100%)}
+[data-theme="dark"] .traffic-bars[data-scope="personal"] .traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#78b69a 0%,#477e64 100%)}
+[data-theme="dark"] .traffic-bars[data-scope="personal"] .traffic-bar[aria-pressed="true"] .traffic-bar-fill{background:linear-gradient(180deg,#a0d6b5 0%,#5ea977 100%)}
 </style></head><body>
 <aside class="admin-review-rail" aria-label="Prototype review navigation">
  <a class="review-back" href="/barber-game/">← The Barbergame</a>
@@ -817,57 +770,24 @@ html{scroll-padding-top:70px}
 </main>
 <main id="insights" class="insights-panel" aria-labelledby="insightsTitle" hidden>
 <h1 id="insightsTitle">Insights</h1>
-<section class="traffic-card" aria-labelledby="trafficTitle">
+<section class="traffic-card" id="trafficCard" data-scope="personal" aria-labelledby="trafficTitle">
   <h2 id="trafficTitle">My earnings</h2>
   <div class="traffic-scope-summary">
-    <div class="traffic-scope" role="group" aria-label="Appointment scope">
+    <div class="traffic-scope" role="group" aria-label="Insights scope">
       <button type="button" data-traffic-scope="personal" aria-pressed="true" onclick="setTrafficScope('personal')">Personal</button>
       <button type="button" data-traffic-scope="company" aria-pressed="false" onclick="setTrafficScope('company')">Company</button>
     </div>
-    <div class="traffic-total" id="companyTrafficTotal" hidden><div class="sub" id="trafficTotalLabel">Traffic · today</div><strong id="trafficScopeTotal">—</strong></div>
+    <div class="traffic-total"><div class="sub" id="trafficTotalLabel">Earned · today</div><strong id="trafficScopeTotal">—</strong></div>
   </div>
-  <div id="personalInsights" class="personal-insights">
-    <div class="insight-view-tabs" role="group" aria-label="Personal insights view">
-      <button type="button" data-insight-view="today" aria-pressed="true" onclick="setInsightView('today')">Today</button>
-      <button type="button" data-insight-view="history" aria-pressed="false" onclick="setInsightView('history')">History</button>
-      <button type="button" data-insight-view="outlook" aria-pressed="false" onclick="setInsightView('outlook')">Outlook</button>
-    </div>
-    <div id="personalActual">
-      <div id="personalSummary" class="insight-summary" aria-live="polite"></div>
-      <div id="personalHistoryControls" hidden>
-        <div class="traffic-controls insight-history-controls" role="group" aria-label="Earnings interval">
-          <button type="button" data-insight-unit="hours" aria-pressed="false" onclick="setInsightUnit('hours')">2 hours</button>
-          <button type="button" data-insight-unit="days" aria-pressed="true" onclick="setInsightUnit('days')">Days</button>
-          <button type="button" data-insight-unit="weeks" aria-pressed="false" onclick="setInsightUnit('weeks')">Weeks</button>
-          <button type="button" data-insight-unit="months" aria-pressed="false" onclick="setInsightUnit('months')">Months</button>
-        </div>
-      </div>
-      <div class="insight-chart-title"><strong id="personalChartTitle">Earnings by 2-hour block</strong><span id="personalChartScale"></span></div>
-      <div class="traffic-bars insight-earnings-bars" id="personalBars" role="group" aria-label="Earnings by time interval"></div>
-      <div class="traffic-period-nav insight-period-nav" id="personalNav" data-today-only="true" role="group" aria-label="Time period">
-        <button class="action ghost insight-page" type="button" id="personalPrev" onclick="moveInsightPeriod(-1)" aria-label="Previous period" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-        <strong id="personalPeriod" aria-live="polite">—</strong>
-        <button class="action ghost insight-page" type="button" id="personalNext" onclick="moveInsightPeriod(1)" aria-label="Next period" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-      </div>
-      <div class="traffic-results insight-results">
-        <div class="traffic-selection" id="personalSelection" role="status" aria-live="polite"></div>
-        <div class="traffic-record" id="personalBest" hidden><span class="traffic-record-label">Personal best</span><strong id="personalBestValue">—</strong><span class="traffic-record-meta" id="personalBestDate"></span></div>
-      </div>
-      <div id="personalDrivers" class="insight-drivers" hidden></div>
-    </div>
-    <div id="personalOutlook" hidden></div>
-    <p class="sub traffic-footnote insight-disclaimer">Demo service revenue · excludes tips and expenses</p>
+  <div class="traffic-controls" id="trafficPersonalControls" role="group" aria-label="Personal time period">
+    <button type="button" data-traffic-unit="hours" aria-pressed="true" onclick="setTrafficUnit('hours')">Day</button>
+    <button type="button" data-traffic-unit="days" aria-pressed="false" onclick="setTrafficUnit('days')">Week</button>
+    <button type="button" data-traffic-unit="weeks" aria-pressed="false" onclick="setTrafficUnit('weeks')">Month</button>
+    <button type="button" data-traffic-unit="months" aria-pressed="false" onclick="setTrafficUnit('months')">YTD</button>
   </div>
-  <div id="companyInsights" hidden>
-  <div class="traffic-controls" id="trafficPersonalControls" role="group" aria-label="Personal time interval" hidden>
-    <button type="button" data-traffic-unit="hours" aria-pressed="true" onclick="setTrafficUnit('hours')">Hours</button>
-    <button type="button" data-traffic-unit="days" aria-pressed="false" onclick="setTrafficUnit('days')">Days</button>
-    <button type="button" data-traffic-unit="weeks" aria-pressed="false" onclick="setTrafficUnit('weeks')">Weeks</button>
-    <button type="button" data-traffic-unit="months" aria-pressed="false" onclick="setTrafficUnit('months')">Months</button>
-  </div>
-  <p class="qa-sr-only" id="trafficChartHelp">Relative appointment traffic chart. Select a bar to see its date and appointment band. Personal insights can be paged through time. Company insights are limited to today.</p>
-  <div class="traffic-plot" role="region" aria-label="Appointment traffic chart" aria-describedby="trafficChartHelp">
-    <div class="traffic-bars" id="trafficBars" role="group" aria-label="Appointment periods"></div>
+  <p class="qa-sr-only" id="trafficChartHelp">Select an interval to see completed service earnings and appointment count. Page through dates with the arrows. Company traffic is limited to today.</p>
+  <div class="traffic-plot" id="trafficPlot" role="region" aria-label="Personal earnings chart" aria-describedby="trafficChartHelp">
+    <div class="traffic-bars" id="trafficBars" role="group" aria-label="Time intervals"></div>
   </div>
   <div class="traffic-period-nav" id="trafficPeriodNav" data-today-only="true" role="group" aria-label="Time period">
     <button class="action ghost" type="button" id="trafficPrev" aria-label="Previous day" onclick="moveTrafficPeriod(-1)" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -881,7 +801,6 @@ html{scroll-padding-top:70px}
   <div id="trafficError" role="alert" hidden><p>Traffic data is unavailable. Please try again.</p><button class="action ghost" type="button" onclick="renderTrafficFlow()">Retry</button></div>
   <div class="traffic-legend" id="trafficLegend" aria-label="Traffic bands"></div>
   <p class="sub traffic-footnote" id="trafficFootnote">Demo data</p>
-  </div>
 </section>
 
 
@@ -1943,7 +1862,7 @@ function trafficBuckets(start,unit){
   for(let day=start;day<start+7;day++)add(day,day,480,1440,trafficFmt(day,{weekday:'short'}),trafficFmt(day,{month:'numeric',day:'numeric'}),trafficFmt(day,{weekday:'long',month:'short',day:'numeric',year:'numeric'}));
  }else if(unit==='weeks'){
   const end=trafficNextMonth(start)-1;
-  for(let i=0;i<4;i++){const day=start+7*i,last=i===3?end:day+6;add(day,last,480,1440,'Week '+(i+1),'','Week '+(i+1)+' · '+trafficDateRange(day,last));}
+  for(let day=start;day<=end;day+=7){const last=Math.min(end,day+6),range=day===last?String(trafficDate(day).getUTCDate()):trafficDate(day).getUTCDate()+'–'+trafficDate(last).getUTCDate();add(day,last,480,1440,range,'',trafficDateRange(day,last));}
  }else{
   for(let day=start;day<trafficNextPeriod(start,'months');day=trafficNextMonth(day))add(day,trafficNextMonth(day)-1,480,1440,trafficFmt(day,{month:'short'}),'',trafficFmt(day,{month:'long',year:'numeric'}));
  }
@@ -1964,7 +1883,7 @@ function trafficPersonalRecords(now){
  const year=trafficDate(now.today).getUTCFullYear();
  if(insightPriorSampleYear!==year){
   insightPriorSampleYear=year;
-  // The extra year is fictional, Insights-only history; do not change Home or Finances.
+  // Prior-year fictional service history is used only for personal Insights.
   insightPriorSample=developingPersona?[]:demoPastHistory(year+'-01-01',pastBookings,year-1);
  }
  const seen=new Set(),records=[];
@@ -1980,7 +1899,7 @@ function trafficPersonalRecords(now){
   if(actualEnd<=Math.max(begin,480))continue;
   const hasPrice=(typeof b.price==='number'&&Number.isFinite(b.price)&&b.price>=0)||(typeof b.price==='string'&&/^\$?\d[\d,]*(?:\.\d{1,2})?$/.test(b.price));
   const earnedCents=completed&&finish<=cutoff&&hasPrice?appointmentRevenueCents(b):null;
-  records.push({day,begin:Math.max(480,begin),finish:actualEnd,quantity:1,earnedCents,completed:completed&&finish<=cutoff,service:b.service,creditMinute:Math.max(480,finish-1)});
+  records.push({day,begin:Math.max(480,begin),finish:actualEnd,quantity:1,earnedCents,completed:completed&&finish<=cutoff,creditMinute:Math.max(480,finish-1)});
  }
  return records;
 }
@@ -2006,27 +1925,29 @@ function trafficBucketState(bucket,now,first){
  const partial=!unavailable&&(bucket.end>now.today||(bucket.end===now.today&&bucket.finish>now.minute)||bucket.day<first);
  return {unavailable,partial};
 }
-// Demo adapter contract: raw appointment counts never leave this function.
-// Normalized heights use the highest visible volume in that scope/date view.
-function fetchTraffic(scope,buckets,now,first){
- const personal=scope==='personal',records=personal?trafficPersonalRecords(now):trafficCompanyRecords(buckets[0].day,buckets[buckets.length-1].end,now);
+// Company counts remain private. Personal earnings and completed counts are exact demo values.
+function fetchTraffic(scope,buckets,now,first,personalRecords=null,personalBest=null){
+ const personal=scope==='personal',records=personal?(personalRecords??trafficPersonalRecords(now)):trafficCompanyRecords(buckets[0].day,buckets[buckets.length-1].end,now);
  const internal=buckets.map(bucket=>{
   const state=trafficBucketState(bucket,now,first);
-  if(state.unavailable)return {id:bucket.id,count:null,earnedCents:null};
-  let count=0,earnedCents=null;
+  if(state.unavailable)return {id:bucket.id,count:null,earnedCents:null,unknown:0};
+  let count=0,earnedCents=0,unknown=0;
   for(const r of records){
    if(r.day<bucket.day||r.day>bucket.end||r.begin>=bucket.finish||r.finish<=bucket.begin)continue;
-   count+=r.quantity;
-   if(personal&&Number.isFinite(r.earnedCents)&&r.creditMinute>=bucket.begin&&r.creditMinute<bucket.finish)earnedCents=(earnedCents??0)+r.earnedCents;
+   if(personal){
+    if(!(r.completed===true||(r.completed==null&&Number.isFinite(r.earnedCents)))||r.creditMinute<bucket.begin||r.creditMinute>=bucket.finish)continue;
+    count+=r.quantity;
+    if(Number.isFinite(r.earnedCents))earnedCents+=r.earnedCents;else unknown+=r.quantity;
+   }else count+=r.quantity;
   }
-  return {id:bucket.id,count,earnedCents};
+  return {id:bucket.id,count,earnedCents,unknown};
  });
- const max=Math.max(1,...internal.map(v=>v.count??0)),limits=trafficThresholds(scope);
- return internal.map(v=>({id:v.id,band:v.count===null?null:trafficTier(v.count,limits),index:v.count===null?null:100*v.count/max,...(personal?{earnedCents:v.earnedCents}:{})}));
+ const max=personal?Math.max(1,personalBest?.earnedCents??0,...internal.map(v=>v.earnedCents??0)):Math.max(1,...internal.map(v=>v.count??0)),limits=trafficThresholds(scope);
+ // Only personal results expose exact counts and known service earnings.
+ return internal.map(v=>({id:v.id,band:v.count===null?null:personal?'average':trafficTier(v.count,limits),index:v.count===null?null:100*(personal?v.earnedCents:v.count)/max,...(personal?{earnedCents:v.earnedCents,count:v.count,unknown:v.unknown}:{})}));
 }
-// Approved demo lifetime fixtures. This is independent of the visible window,
-// the date filters and the sample history used to draw the chart.
-function fetchLifetimeTotal(scope){return scope==='personal'?12480:128450}
+const trafficEarnedMoney=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:cents%100?2:0,maximumFractionDigits:cents%100?2:0}).format(cents/100);
+function trafficEarnedValue(row){return row.unknown&&row.count===row.unknown?'—':trafficEarnedMoney(row.earnedCents??0)}
 // High scores are independent of the visible date window. Aggregate only
 // known completed service earnings into the same time buckets as the chart.
 function fetchPersonalBest(unit,now,records=trafficPersonalRecords(now)){
@@ -2047,7 +1968,7 @@ function fetchPersonalBest(unit,now,records=trafficPersonalRecords(now)){
 function trafficBestDate(record,unit){
  if(unit==='hours')return trafficFmt(record.day,{month:'short',day:'numeric',year:'numeric'})+' · '+trafficClock(record.begin)+'–'+trafficClock(record.finish);
  if(unit==='days')return trafficFmt(record.day,{month:'short',day:'numeric',year:'numeric'});
- if(unit==='weeks')return trafficFmt(record.day,{month:'short',day:'numeric'})+'–'+trafficDate(record.end).getUTCDate()+', '+trafficDate(record.day).getUTCFullYear();
+ if(unit==='weeks')return trafficFmt(record.day,{month:'short',day:'numeric'})+(record.day===record.end?'':'–'+trafficDate(record.end).getUTCDate())+', '+trafficDate(record.day).getUTCFullYear();
  return trafficFmt(record.day,{month:'short',year:'numeric'});
 }
 function setTrafficUnit(unit){
@@ -2069,19 +1990,18 @@ function moveTrafficPeriod(direction){
 function trafficRowText(row){
  if(!row.band)return row.detail+' · No sample data';
  if(trafficScope==='company')return row.detail+' · '+trafficBandLabel(row.band)+(row.partial?' (partial period)':'');
- return row.detail+' · '+trafficBandLabel(row.band)+' · '+trafficBandRange(row.band,trafficScope)+' appointments'+(row.partial?' (partial period)':'')+(trafficScope==='personal'&&Number.isFinite(row.earnedCents)?' · '+reupMoney(row.earnedCents)+' earned':'');
+ return row.detail+' · '+trafficEarnedValue(row)+' earned · '+row.count+' completed appointments'+(row.partial?' (so far)':'')+(row.unknown?' · '+row.unknown+' missing price':'');
 }
 function trafficCompactPeriod(row){
  if(trafficUnit==='hours')return trafficClock(row.begin)+'–'+trafficClock(row.finish);
  if(trafficUnit==='days')return trafficFmt(row.day,{weekday:'short',month:'short',day:'numeric'});
- if(trafficUnit==='weeks')return row.label+' · '+trafficFmt(row.day,{month:'short',day:'numeric'})+'–'+trafficDate(row.end).getUTCDate();
- return trafficFmt(row.day,{month:'long'});
+ if(trafficUnit==='weeks')return trafficFmt(row.day,{month:'short',day:'numeric'})+(row.day===row.end?'':'–'+trafficDate(row.end).getUTCDate());
+ return trafficFmt(row.day,{month:'long',year:'numeric'});
 }
 function trafficCompactResult(row){
- const personal=trafficScope==='personal',earned=personal&&Number.isFinite(row.earnedCents);
- const range=personal?trafficBandRange(row.band,trafficScope):'';
- const value=personal?(earned?reupMoney(row.earnedCents):range):trafficBandLabel(row.band);
- const meta=personal?(earned?range+' appts':trafficBandLabel(row.band)+' · appts')+(row.partial?' · Partial':''):(row.partial?'Partial period':'');
+ const personal=trafficScope==='personal';
+ const value=personal?trafficEarnedValue(row):trafficBandLabel(row.band);
+ const meta=personal?(row.count+' completed'+(row.unknown?' · '+row.unknown+' missing price':row.count?' · '+trafficEarnedMoney(Math.round(row.earnedCents/row.count))+' avg':'')+(row.partial?' · So far':'')):(row.partial?'Partial period':'');
  return '<span class="qa-sr-only">'+safe(trafficRowText(row))+'</span><span class="traffic-result-label" aria-hidden="true">'+safe(trafficCompactPeriod(row))+'</span><strong class="traffic-result-value" aria-hidden="true">'+safe(value)+'</strong>'+(meta?'<span class="traffic-result-meta" aria-hidden="true">'+safe(meta)+'</span>':'');
 }
 function selectTrafficBar(index){
@@ -2092,40 +2012,42 @@ function selectTrafficBar(index){
 }
 function renderTrafficFlow(){
  if(!$('trafficBars')||developingPersona)return;
- const showPersonal=trafficScope==='personal';
- $('trafficTitle').textContent=showPersonal?'My earnings':'Traffic Flow';
- $('personalInsights').hidden=!showPersonal;
- $('companyInsights').hidden=showPersonal;
- $('companyTrafficTotal').hidden=showPersonal;
- $('trafficTitle').closest('.traffic-card').dataset.scope=trafficScope;
- document.querySelectorAll('[data-traffic-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficScope===trafficScope)));
- if(showPersonal){renderPersonalInsights();return}
  const now=trafficNow(),personal=trafficScope==='personal',today=now.today;
  const timelineFirst=Date.UTC(trafficDate(today).getUTCFullYear()-1,0,1)/trafficDayMs;
- // One shared timeline preserves the date when switching scope. Personal sample
- // history only exists for this year; earlier buckets visibly indicate missing data.
+ // Personal has two fictional calendar years of earnings; company is today only.
  if(!personal){trafficUnit='hours';trafficOffset=0}
- const first=personal?trafficYearStart(today):today,periods=personal?[]:[today];
+ const first=personal?timelineFirst:today,periods=personal?[]:[today];
  if(personal)for(let p=trafficPeriodStart(timelineFirst,trafficUnit);p<=today;p=trafficNextPeriod(p,trafficUnit))periods.push(p);
  trafficOffset=Math.max(0,Math.min(periods.length-1,trafficOffset));
  const index=periods.length-1-trafficOffset,start=periods[index],buckets=trafficBuckets(start,trafficUnit);
  document.querySelectorAll('[data-traffic-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficScope===trafficScope)));
  $('trafficPersonalControls').hidden=!personal;
+ $('trafficTitle').textContent=personal?'My earnings':'Traffic Flow';
+ $('trafficCard').dataset.scope=trafficScope;
+ $('trafficPlot').setAttribute('aria-label',personal?'Service earnings chart':'Appointment traffic chart');
+ $('trafficChartHelp').textContent=personal?'Select a bar to see earnings and completed appointments. Use the arrows to change dates. The gold line marks your personal best for this interval.':'Select a bar to see its traffic level. Company insights are limited to today.';
+ $('trafficFootnote').textContent=personal?'Demo service earnings':'Demo data';
  document.querySelectorAll('[data-traffic-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficUnit===trafficUnit)));
- $('trafficPeriodLabel').textContent=trafficUnit==='hours'&&start===today?'Today · '+trafficFmt(start,{month:'short',day:'numeric'}):trafficPeriodLabel(start,trafficUnit);
+ $('trafficPeriodLabel').textContent=trafficUnit==='hours'&&start===today?'Today · '+trafficFmt(start,{month:'short',day:'numeric'}):personal&&trafficUnit==='months'&&start===trafficYearStart(today)?'YTD · '+trafficDate(today).getUTCFullYear():trafficPeriodLabel(start,trafficUnit);
  $('trafficPeriodNav').dataset.todayOnly=String(!personal);
  const pageUnit={hours:'day',days:'week',weeks:'month',months:'year'}[trafficUnit];
  $('trafficPrev').hidden=!personal;$('trafficNext').hidden=!personal;
  $('trafficPrev').disabled=!personal||index===0;$('trafficNext').disabled=!personal||trafficOffset===0;
  $('trafficPrev').setAttribute('aria-label','Previous '+pageUnit);$('trafficNext').setAttribute('aria-label','Next '+pageUnit);
- $('trafficLegend').innerHTML=['slow','average','peak'].map(band=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+band+'" aria-hidden="true"></span><span>'+(personal?'<strong>'+trafficBandRange(band,trafficScope)+'</strong> ':'')+trafficBandLabel(band)+'</span></span>').join('');
+ $('trafficLegend').hidden=personal;
+ $('trafficLegend').innerHTML=personal?'':['slow','average','peak'].map(band=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+band+'" aria-hidden="true"></span><span>'+trafficBandLabel(band)+'</span></span>').join('');
  const recordLabel=$('trafficRecord'),chart=$('trafficBars');
  recordLabel.hidden=true;recordLabel.removeAttribute('aria-label');
- $('trafficTotalLabel').textContent=personal?'Completed · lifetime':'Traffic · today';
+ $('trafficTotalLabel').textContent=personal?'Earned · '+({hours:start===today?'today':'day',days:'week',weeks:'month',months:start===trafficYearStart(today)?'YTD':'year'}[trafficUnit]):'Traffic · today';
  $('trafficScopeTotal').textContent='—';
- if(personal){try{$('trafficScopeTotal').textContent=trafficNumber(fetchLifetimeTotal(trafficScope))}catch{$('trafficScopeTotal').textContent='Unavailable'}}
  try{
-  const values=fetchTraffic(trafficScope,buckets,now,first),byId=new Map(values.map(v=>[v.id,v]));
+  const records=personal?trafficPersonalRecords(now):null,record=personal?fetchPersonalBest(trafficUnit,now,records):null;
+  const values=fetchTraffic(trafficScope,buckets,now,first,records,record),byId=new Map(values.map(v=>[v.id,v]));
+  if(personal){
+   const total=values.reduce((s,v)=>({earnedCents:s.earnedCents+(v.earnedCents??0),count:s.count+(v.count??0),unknown:s.unknown+(v.unknown??0)}),{earnedCents:0,count:0,unknown:0});
+   $('trafficScopeTotal').textContent=trafficEarnedValue(total);
+   if(total.unknown)$('trafficTotalLabel').textContent='Recorded earnings';
+  }
   if(!personal){
    // Aggregate today independently so an appointment spanning hours counts only once.
    const daily=fetchTraffic(trafficScope,[{id:'daily:'+today,day:today,end:today,begin:480,finish:1440}],now,today)[0];
@@ -2133,167 +2055,29 @@ function renderTrafficFlow(){
   }
   const rows=buckets.map(b=>({...b,...trafficBucketState(b,now,first),...byId.get(b.id)}));
   trafficVisibleRows=rows;
-  $('trafficError').hidden=true;chart.style.setProperty('--traffic-count',String(rows.length));chart.dataset.unit=trafficUnit;
-  const record=personal?fetchPersonalBest(trafficUnit,now):null;
-  // Chart heights are relative appointment volume, not earnings. Only mark
-  // the high score's actual bar when that record belongs to the visible period.
-  const visibleRecord=record?rows.find(r=>r.id===record.id&&r.band&&Number.isFinite(r.index)):null;
-  const recordTop=visibleRecord?144*(1-visibleRecord.index/100):0;
+  $('trafficError').hidden=true;chart.style.setProperty('--traffic-count',String(rows.length));chart.dataset.unit=trafficUnit;chart.dataset.scope=trafficScope;
+  // Personal dollar heights stay scaled to the historical record across pages.
+  // Company retains its separate relative appointment-volume chart.
+  const showRecord=Boolean(record&&record.earnedCents>0);
   if(record){
    recordLabel.hidden=false;
-   recordLabel.dataset.onChart=String(Boolean(visibleRecord));
-   $('trafficRecordValue').textContent=reupMoney(record.earnedCents);
+   recordLabel.dataset.onChart=String(showRecord);
+   $('trafficRecordValue').textContent=trafficEarnedMoney(record.earnedCents);
    const bestScope={hours:'two-hour interval',days:'day',weeks:'week',months:'month'}[trafficUnit];
    $('trafficRecordPeriod').textContent=trafficBestDate(record,trafficUnit);
-   recordLabel.setAttribute('aria-label','Personal best '+bestScope+' in available history: '+reupMoney(record.earnedCents)+' earned · '+record.detail+(visibleRecord?'. Line marks the record interval’s traffic bar height.':'. Record is outside the displayed period.'));
+   recordLabel.setAttribute('aria-label','Personal best '+bestScope+' in available history: '+trafficEarnedMoney(record.earnedCents)+' earned · '+record.detail+(showRecord?'. Gold line is the earnings reference.':''));
   }
-  chart.innerHTML=(visibleRecord?'<span class="traffic-record-line" aria-hidden="true" style="--record-top:'+recordTop+'px"></span>':'')+rows.map((r,i)=>{
+  chart.innerHTML=(showRecord?'<span class="traffic-record-line" aria-hidden="true" style="--record-top:0px"></span>':'')+rows.map((r,i)=>{
    const available=Boolean(r.band),height=available?Math.max(0,Math.min(100,r.index)):0;
    const fill=height>0?'<span class="traffic-bar-fill" style="--bar-height:'+height+'%"></span>':'';
    const label=trafficUnit==='hours'?r.label.replace(' ',''):r.label;
-   return '<button class="traffic-bar" type="button" data-traffic-bar="'+i+'" data-tier="'+(available?r.band:'none')+'" aria-pressed="false" aria-label="'+safe(trafficRowText(r))+'" '+(!available?'disabled':'onclick="selectTrafficBar('+i+')"')+'><span class="traffic-bar-plot" aria-hidden="true">'+(fill||'<span class="'+(available?'traffic-bar-zero':'traffic-bar-unavailable')+'">'+(available?(personal?'0':'•'):'—')+'</span>')+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(label)+'</span></button>';
+   return '<button class="traffic-bar" type="button" data-traffic-bar="'+i+'" data-tier="'+(available?r.band:'none')+'" aria-pressed="false" aria-label="'+safe(trafficRowText(r))+'" '+(!available?'disabled':'onclick="selectTrafficBar('+i+')"')+'><span class="traffic-bar-plot" aria-hidden="true">'+(fill||'<span class="'+(available?'traffic-bar-zero':'traffic-bar-unavailable')+'">'+(available?(personal?(r.unknown&&r.unknown===r.count?'—':'0'):'•'):'—')+'</span>')+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(label)+'</span></button>';
   }).join('');
   if(trafficSelected>=0&&rows[trafficSelected]?.band)selectTrafficBar(trafficSelected);
-  else{const latest=rows.findLastIndex(r=>r.band);if(latest>=0)selectTrafficBar(latest);else{trafficSelected=-1;$('trafficSelection').textContent='No sample data for this period.'}}
+  else{const latest=rows.findLastIndex(r=>r.band),latestCompleted=personal&&trafficUnit==='hours'?rows.findLastIndex(r=>r.band&&r.count>0):-1;if(latest>=0)selectTrafficBar(latestCompleted>=0?latestCompleted:latest);else{trafficSelected=-1;$('trafficSelection').textContent='No sample data for this period.'}}
  }catch{
   trafficVisibleRows=[];trafficSelected=-1;chart.innerHTML='';$('trafficSelection').textContent='';recordLabel.hidden=true;$('trafficError').hidden=false;
  }
-}
-
-
-/* Personal Insights: completed service revenue, comparison, and pace. */
-let insightView='today',insightUnit='days',insightOffset=0,insightTodaySelected=-1,insightHistorySelected=-1,insightRows=[],insightContext=null;
-const insightMoney=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:cents%100?2:0,minimumFractionDigits:cents%100?2:0}).format(cents/100);
-const insightYearBefore=day=>{
- const d=trafficDate(day),year=d.getUTCFullYear()-1,month=d.getUTCMonth();
- const last=trafficDate(Date.UTC(year,month+1,0)/trafficDayMs).getUTCDate();
- return Date.UTC(year,month,Math.min(d.getUTCDate(),last))/trafficDayMs;
-};
-function insightStats(records,bucket,cutoffDay=null,cutoffMinute=1440){
- const completed=records.filter(r=>(r.completed===true||(r.completed==null&&Number.isFinite(r.earnedCents)))&&r.day>=bucket.day&&r.day<=bucket.end&&r.creditMinute>=bucket.begin&&r.creditMinute<bucket.finish&&(cutoffDay==null||r.day<cutoffDay||(r.day===cutoffDay&&r.creditMinute<cutoffMinute)));
- let total=0,priced=0;const services=new Map();
- for(const r of completed){
-  const known=Number.isFinite(r.earnedCents),name=r.service||'Service',item=services.get(name)||{name,count:0,total:0,priced:0};
-  item.count++;if(known){total+=r.earnedCents;priced++;item.total+=r.earnedCents;item.priced++}services.set(name,item);
- }
- return {total,count:completed.length,priced,unknown:completed.length-priced,average:priced?Math.round(total/priced):null,services:[...services.values()].sort((a,b)=>b.total-a.total||b.count-a.count||a.name.localeCompare(b.name))};
-}
-const insightAmount=s=>s.count&&!s.priced?'—':insightMoney(s.total);
-function insightComparison(records,bucket,now,first){
- const end=Math.min(bucket.end,now.today),priorStart=insightYearBefore(bucket.day),priorEnd=insightYearBefore(end);
- if(end<bucket.day||priorStart<first)return null;
- return insightStats(records,{day:priorStart,end:priorEnd,begin:bucket.begin,finish:bucket.finish},end===now.today?priorEnd:null,now.minute);
-}
-function insightComparisonMarkup(current,prior,caption){
- if(!prior)return '<span class="insight-compare-muted">No prior-year sample for these dates</span>';
- if(current.unknown||prior.unknown)return '<span class="insight-compare-muted">Prior-year comparison unavailable · missing prices</span>';
- const diff=current.total-prior.total,sign=diff>0?'+':diff<0?'−':'',change=sign+insightMoney(Math.abs(diff));
- const pct=prior.total?Math.round(diff/Math.abs(prior.total)*100):null;
- const pctText=pct===null?'':' · '+(pct>0?'+':pct<0?'−':'')+Math.abs(pct)+'%';
- return '<span class="insight-comparison-label">'+safe(caption)+' · '+safe(insightAmount(prior))+'</span><strong class="insight-delta '+(diff<0?'insight-delta-down':'')+'">'+safe(change+pctText)+'</strong>';
-}
-function insightBookedToday(now){
- const seen=new Set();let count=0,total=0;
- for(const b of [...bookings,...futureBookings]){
-  if(!activeScheduledAppointment(b))continue;
-  const date=customerLocalDate(b.date||reupShopDate()),begin=parseClock(b.time);
-  if(!date||trafficDay(reupISO(date))!==now.today||begin===null||begin<now.minute)continue;
-  const key=b.id||scheduleBookingKey(b);if(seen.has(key))continue;seen.add(key);count++;total+=appointmentRevenueCents(b,true);
- }
- return {count,total};
-}
-function setInsightView(view){
- if(!['today','history','outlook'].includes(view)||insightView===view)return;
- insightView=view;renderPersonalInsights();
-}
-function setInsightUnit(unit){
- if(!['hours','days','weeks','months'].includes(unit)||insightUnit===unit)return;
- insightUnit=unit;insightOffset=0;insightHistorySelected=-1;renderPersonalInsights();
-}
-function moveInsightPeriod(direction){
- if(insightView!=='history')return;
- insightOffset=Math.max(0,insightOffset-direction);insightHistorySelected=-1;renderPersonalInsights();
-}
-function drillInsightDay(){
- const row=insightRows[insightHistorySelected];if(!row||row.day!==row.end)return;
- insightUnit='hours';insightOffset=Math.max(0,trafficNow().today-row.day);insightHistorySelected=-1;renderPersonalInsights();
-}
-function insightSelectedLabel(row,unit){
- if(unit==='hours')return trafficClock(row.begin)+'–'+trafficClock(row.finish);
- if(unit==='days')return trafficFmt(row.day,{weekday:'short',month:'short',day:'numeric'});
- if(unit==='weeks')return row.label+' · '+trafficFmt(row.day,{month:'short',day:'numeric'})+'–'+trafficDate(row.end).getUTCDate();
- return trafficFmt(row.day,{month:'long',year:'numeric'});
-}
-function selectInsightBar(index){
- const row=insightRows[index],ctx=insightContext;if(!ctx||!row||row.unavailable)return;
- if(insightView==='today')insightTodaySelected=index;else insightHistorySelected=index;
- document.querySelectorAll('[data-insight-bar]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.insightBar)===index)));
- const s=row.stats,at=insightSelectedLabel(row,ctx.unit);
- $('personalSelection').innerHTML='<span class="traffic-result-label">'+safe(at)+(row.partial?' · So far':'')+'</span><strong class="traffic-result-value">'+safe(insightAmount(s))+'</strong><span class="traffic-result-meta">'+s.count+' completed · '+(s.average==null?'—':safe(insightMoney(s.average)))+' avg</span>';
- const mix=s.services.slice(0,3),others=s.services.slice(3),otherCount=others.reduce((a,b)=>a+b.count,0),otherTotal=others.reduce((a,b)=>a+b.total,0),otherPriced=others.reduce((a,b)=>a+b.priced,0);
- const services=mix.map(item=>'<div class="insight-service-row"><span>'+safe(item.name)+'</span><span>'+item.count+'</span><strong>'+safe(item.priced?insightMoney(item.total):'—')+'</strong></div>').join('')+(otherCount?'<div class="insight-service-row"><span>Other services</span><span>'+otherCount+'</span><strong>'+safe(otherPriced?insightMoney(otherTotal):'—')+'</strong></div>':'');
- const prior=insightView==='history'?insightComparison(ctx.records,row,ctx.now,ctx.first):null;
- $('personalDrivers').hidden=false;
- $('personalDrivers').innerHTML='<div class="insight-driver-heading"><strong>Service breakdown</strong>'+(insightView==='history'&&ctx.unit==='days'?'<button type="button" class="insight-drill" onclick="drillInsightDay()">See 2-hour blocks ›</button>':'')+'</div>'+
- (s.count?'<div class="insight-service-row insight-service-head"><span>Service</span><span>Qty</span><span>Earned</span></div>'+services:'<p class="sub">No completed services in this interval.</p>')+
- (s.unknown?'<p class="sub">'+s.unknown+' completed without a recorded price.</p>':'')+
- (insightView==='history'?'<div class="insight-selected-compare">'+insightComparisonMarkup(s,prior,'Same dates last year')+'</div>':'');
-}
-function renderInsightOutlook(records,now,first){
- const last=now.today-1,start=now.today-28,stats=insightStats(records,{day:start,end:last,begin:480,finish:1440});
- const covered=start>=first&&stats.priced>0&&!stats.unknown;
- const projected=days=>insightMoney(Math.round(stats.total*days/28));
- $('personalOutlook').innerHTML='<div class="insight-outlook-panel"><span class="insight-kicker">Next 30 days · estimated</span><strong class="insight-hero-number">'+(covered?safe(projected(30)):'—')+'</strong><p class="sub">If your last 28 days continue at the same pace.</p><div class="insight-outlook-short"><div><span>Next 7 days</span><strong>'+ (covered?safe(projected(7)):'—')+'</strong></div><div><span>Next 90 days</span><strong>'+(covered?safe(projected(90)):'—')+'</strong></div></div></div>'+
- '<div class="insight-drivers insight-pace"><strong>Based on the last 28 completed days</strong><p class="sub">'+safe(trafficDateRange(start,last))+'</p><div class="insight-pace-row"><span>Service revenue</span><strong>'+safe(insightAmount(stats))+'</strong></div><div class="insight-pace-row"><span>Completed appointments</span><strong>'+stats.count+'</strong></div><div class="insight-pace-row"><span>Average per calendar day</span><strong>'+ (covered?safe(insightMoney(Math.round(stats.total/28))):'—')+'</strong></div><div class="insight-pace-row"><span>Average ticket</span><strong>'+(stats.average==null?'—':safe(insightMoney(stats.average)))+'</strong></div></div><p class="sub insight-estimate-note">'+(covered?'Includes days off. Not a booking forecast or guarantee.':'Not enough complete earnings data to estimate a pace.')+'</p>';
-}
-function renderPersonalInsights(){
- const now=trafficNow(),first=Date.UTC(trafficDate(now.today).getUTCFullYear()-1,0,1)/trafficDayMs;
- const records=trafficPersonalRecords(now);
- document.querySelectorAll('[data-insight-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.insightView===insightView)));
- const history=insightView==='history',outlook=insightView==='outlook',unit=history?insightUnit:'hours';
- $('personalActual').hidden=outlook;$('personalOutlook').hidden=!outlook;
- if(outlook){renderInsightOutlook(records,now,first);return}
- $('personalHistoryControls').hidden=!history;
- document.querySelectorAll('[data-insight-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.insightUnit===unit)));
- const periods=[];
- if(history){for(let d=trafficPeriodStart(first,unit);d<=now.today;d=trafficNextPeriod(d,unit))periods.push(d)}
- else periods.push(now.today);
- if(history)insightOffset=Math.max(0,Math.min(periods.length-1,insightOffset));
- const index=history?periods.length-1-insightOffset:0,start=periods[index],buckets=trafficBuckets(start,unit);
- const window={day:Math.max(start,first),end:buckets[buckets.length-1].end,begin:480,finish:1440};
- const stats=insightStats(records,window),todayLabel=trafficFmt(now.today,{weekday:'short',month:'short',day:'numeric'});
- if(history){
-  const prior=insightComparison(records,window,now,first);
-  $('personalSummary').innerHTML='<div class="insight-hero"><span class="insight-kicker">Earned '+(window.end>=now.today?'so far in period':'in period')+'</span><strong class="insight-hero-number">'+safe(insightAmount(stats))+'</strong><span class="insight-hero-meta">'+stats.count+' completed · '+(stats.average==null?'—':safe(insightMoney(stats.average)))+' avg ticket'+(stats.unknown?' · '+stats.unknown+' price missing':'')+'</span></div><div class="insight-compare">'+insightComparisonMarkup(stats,prior,'Same dates last year')+'</div>';
- }else{
-  const booked=insightBookedToday(now);
-  $('personalSummary').innerHTML='<div class="insight-hero"><span class="insight-kicker">Earned today</span><strong class="insight-hero-number">'+safe(insightAmount(stats))+'</strong><span class="insight-hero-meta">'+stats.count+' completed · '+(stats.average==null?'—':safe(insightMoney(stats.average)))+' avg ticket'+(stats.unknown?' · '+stats.unknown+' price missing':'')+'</span></div><div class="insight-today-booked"><div><span>Upcoming today</span><strong>'+safe(insightMoney(booked.total))+'</strong><small>'+booked.count+' booked · potential</small></div><div><span>Potential today</span><strong>'+safe(stats.count&&!stats.priced?'—':insightMoney(stats.total+booked.total))+'</strong><small>Earned + upcoming</small></div></div>';
- }
- const rows=buckets.map(b=>({...b,...trafficBucketState(b,now,first),stats:insightStats(records,b)}));
- const best=fetchPersonalBest(unit,now,records),visibleBest=best?rows.find(r=>r.id===best.id&&!r.unavailable):null;
- const max=Math.max(1,...rows.filter(r=>!r.unavailable).map(r=>r.stats.total));
- const scale=max;
- const chart=$('personalBars');chart.style.setProperty('--traffic-count',String(rows.length));chart.dataset.unit=unit;
- $('personalChartTitle').textContent={hours:'Earnings by 2-hour block',days:'Earnings by day',weeks:'Earnings by week',months:'Earnings by month'}[unit];
- $('personalChartScale').textContent=max>1?'Max '+insightMoney(max):'';
- $('personalPeriod').textContent=!history?'Today · '+todayLabel:trafficPeriodLabel(start,unit);
- $('personalNav').dataset.todayOnly=String(!history);
- $('personalPrev').hidden=!history;$('personalNext').hidden=!history;
- $('personalPrev').disabled=!history||index===0;$('personalNext').disabled=!history||index===periods.length-1;
- const page={hours:'day',days:'week',weeks:'month',months:'year'}[unit];
- $('personalPrev').setAttribute('aria-label','Previous '+page);$('personalNext').setAttribute('aria-label','Next '+page);
- $('personalBest').hidden=!best;$('personalBest').dataset.onChart=String(Boolean(visibleBest));
- if(best){$('personalBestValue').textContent=insightMoney(best.earnedCents);$('personalBestDate').textContent=trafficBestDate(best,unit)}
- chart.innerHTML=(visibleBest?'<span class="traffic-record-line" aria-hidden="true" style="--record-top:'+Math.max(0,144*(1-best.earnedCents/scale))+'px"></span>':'')+rows.map((r,i)=>{
-  const available=!r.unavailable,amount=r.stats.total,height=available?Math.max(0,Math.min(100,amount/scale*100)):0,label=unit==='hours'?r.label.replace(' ',''):unit==='weeks'?'Wk '+(i+1):r.label;
-  const accessible=r.detail+' · '+(available?insightAmount(r.stats)+' earned · '+r.stats.count+' completed'+(r.partial?' · So far':''):'No data yet');
-  return '<button class="traffic-bar" type="button" data-insight-bar="'+i+'" data-tier="average" aria-pressed="false" aria-label="'+safe(accessible)+'" '+(available?'onclick="selectInsightBar('+i+')"':'disabled')+'><span class="traffic-bar-plot" aria-hidden="true">'+(height?'<span class="traffic-bar-fill" style="--bar-height:'+height+'%"></span>':'<span class="traffic-bar-zero">'+(available?(r.stats.count&&!r.stats.priced?'—':'0'):'—')+'</span>')+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(label)+'</span></button>';
- }).join('');
- insightRows=rows;insightContext={unit,now,first,records};
- const selected=history?insightHistorySelected:insightTodaySelected,latest=history?rows.findLastIndex(r=>!r.unavailable):Math.max(rows.findLastIndex(r=>!r.unavailable&&r.stats.count>0),-1),fallback=rows.findLastIndex(r=>!r.unavailable);
- if(selected>=0&&!rows[selected]?.unavailable&&rows[selected])selectInsightBar(selected);
- else if(latest>=0||fallback>=0)selectInsightBar(latest>=0?latest:fallback);
- else{$('personalSelection').textContent='No earnings data yet.';$('personalDrivers').hidden=true}
 }
 
 function renderCareerGoals(stage=barberProfile.careerStage){
