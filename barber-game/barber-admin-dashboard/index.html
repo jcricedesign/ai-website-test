@@ -664,6 +664,43 @@ html{scroll-padding-top:70px}
 .traffic-bars[data-scope="personal"] .traffic-bar[aria-pressed="true"] .traffic-bar-fill{background:linear-gradient(180deg,#86c49a 0%,#469c64 100%)}
 [data-theme="dark"] .traffic-bars[data-scope="personal"] .traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#78b69a 0%,#477e64 100%)}
 [data-theme="dark"] .traffic-bars[data-scope="personal"] .traffic-bar[aria-pressed="true"] .traffic-bar-fill{background:linear-gradient(180deg,#a0d6b5 0%,#5ea977 100%)}
+/* Dedicated mobile-first weekly collection workspace. */
+.collector-panel{padding:24px 0 0;scroll-margin-top:10px}
+.collector-panel[hidden],.collector-confirm[hidden]{display:none!important}
+.collector-panel h1{font-size:clamp(26px,6vw,32px);line-height:1.15;letter-spacing:-.04em;margin:0 0 14px}
+.collector-entry{width:100%;min-height:48px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}
+.collector-card{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-card-radius);padding:14px;min-width:0}
+.collector-assigned{display:flex;align-items:center;gap:10px;background:var(--ui-tint);border-radius:10px;padding:12px}
+.collector-avatar{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ui-tint);color:var(--ui-action);font-size:12px;font-weight:800}
+.collector-avatar-owner{width:46px;height:46px;background:var(--ui-brand);color:var(--ui-on-brand)}
+.collector-assigned-info{min-width:0}
+.collector-assigned-info strong{display:block;font-size:17px;margin:2px 0}
+.collector-progress{display:grid;gap:8px;border-bottom:1px solid var(--ui-rule);padding:14px 0}
+.collector-progress strong{color:var(--ui-action);font-size:20px;letter-spacing:-.035em}
+.collector-progress progress{width:100%;height:8px;accent-color:var(--ui-brand)}
+.collector-row{border-bottom:1px solid var(--ui-rule);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,auto);align-items:center;column-gap:10px;row-gap:8px}
+.collector-person{display:flex;align-items:center;gap:9px;min-width:0}
+.collector-person>div:last-child{min-width:0}
+.collector-person strong{display:block;overflow-wrap:anywhere;font-size:14px;line-height:1.25}
+.collector-person .sub{font-size:11px;margin-top:3px}
+.collector-payment{text-align:right;justify-self:end;min-width:0}
+.collector-paid{display:inline-flex;align-items:center;gap:5px;background:var(--ui-tint);color:var(--ui-action);border-radius:8px;padding:8px 10px;font-size:12px;font-weight:750}
+.collector-payment .action{min-height:44px;font-size:13px;padding:8px 10px;white-space:nowrap}
+.collector-account{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.collector-account label{font-size:11px;font-weight:650;color:var(--ui-muted)}
+.collector-account select{width:auto;max-width:100%;min-height:44px;font-size:12px;padding:8px 26px 8px 9px;border-radius:8px;cursor:pointer;background-color:var(--ui-raised);color:var(--ui-text);border:1px solid var(--ui-control-border)}
+.collector-account select[data-active="false"]{color:#a8241c;border-color:#cf9c96}
+[data-theme="dark"] .collector-account select[data-active="false"]{color:#f6aaa5;border-color:#9b645e}
+.collector-confirm{padding:12px;background:var(--ui-tint);border:1px solid var(--ui-open-border);border-radius:10px;margin:12px 0}
+.collector-confirm p{margin:6px 0 10px}
+.collector-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.collector-confirm-actions button{min-height:44px}
+.collector-feedback{font-size:12px;font-weight:650;color:var(--ui-action);margin:8px 0;line-height:1.3}
+.collector-feedback:empty{display:none}
+.collector-done{margin-top:15px;width:100%;min-height:48px}
+.collector-demo-note{font-size:11px;text-align:center;margin:9px 0 0}
+@media(max-width:360px){.collector-card{padding:10px}.collector-row{column-gap:6px}.collector-avatar{width:32px;height:32px}.collector-avatar-owner{width:42px;height:42px}.collector-person{gap:6px}}
+
 </style></head><body>
 <aside class="admin-review-rail" aria-label="Prototype review navigation">
  <a class="review-back" href="/barber-game/">← The Barbergame</a>
@@ -672,8 +709,9 @@ html{scroll-padding-top:70px}
  <nav class="review-states" aria-label="Prototype states">
   <button type="button" class="review-state" data-num="01" data-review-state="current" aria-pressed="true" onclick="selectReupReviewState('current')">Kyle Brown <span class="review-persona-meta">Established · Account up to date</span></button>
   <button type="button" class="review-state" data-num="02" data-review-state="behind" aria-pressed="false" onclick="selectReupReviewState('behind')">Jordan Ellis <span class="review-persona-meta">6 months · Account deactivated</span></button>
+  <button type="button" class="review-state" data-num="03" data-review-state="collector" aria-pressed="false" onclick="selectReupReviewState('collector')">Marcus Reed <span class="review-persona-meta">Manager/Collector · Kirkland</span></button>
  </nav>
- <p class="review-note">Switch between two sample barber profiles. Their appointments, finances and career stages are independent.</p>
+ <p class="review-note">Switch between three sample barber profiles. Their appointments, finances and career stages are independent.</p>
 </aside>
 <main id="deactivatedScreen" aria-labelledby="deactivatedTitle" hidden>
  <header class="deactivated-header"><img src="/barber-game/chop-it-up/ChopItUp-Logo.png" alt="Chop It Up Barbershops" width="145" height="48" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="brand" hidden>CHOP IT UP</span></header>
@@ -796,6 +834,25 @@ html{scroll-padding-top:70px}
 
 
 </main>
+<main id="collectorPanel" class="collector-panel" aria-labelledby="collectorTitle" hidden>
+  <h1 id="collectorTitle">Kirkland Collector</h1>
+  <section class="collector-card" aria-label="Weekly booth rent collection">
+    <div class="collector-assigned">
+      <div class="collector-avatar collector-avatar-owner" id="collectorInitials" aria-hidden="true">MR</div>
+      <div class="collector-assigned-info"><div class="sub">Assigned collector</div><strong id="collectorName">Marcus Reed</strong><div class="sub" id="collectorWeek"></div></div>
+    </div>
+    <div class="collector-progress"><div><strong id="collectorCount"></strong><div class="sub" id="collectorRemaining"></div></div><progress id="collectorProgress" max="5" value="0" aria-label="Barbers current for this week"></progress></div>
+    <div id="collectorRoster"></div>
+    <div class="collector-confirm" id="collectorConfirm" hidden>
+      <strong id="collectorConfirmTitle"></strong>
+      <p id="collectorConfirmText" class="sub"></p>
+      <div class="collector-confirm-actions"><button class="action secondary" type="button" onclick="cancelCollectorAction()">Cancel</button><button class="action" id="collectorConfirmButton" type="button" onclick="confirmCollectorAction()">Confirm</button></div>
+    </div>
+    <p id="collectorFeedback" role="status" aria-live="polite" class="collector-feedback"></p>
+    <button type="button" id="collectorDone" class="action collector-done" onclick="go('today',null)">Done</button>
+    <p class="sub collector-demo-note">Demo only · No real payments or account changes.</p>
+  </section>
+</main>
 </div>
 <nav class="bottom" aria-label="Dashboard sections"><div class="navinside">
 <button class="active" aria-current="page" aria-controls="homePanel" onclick="go('today',this)"><span aria-hidden="true" style="font-size:22px;display:block">⌂</span>Home</button>
@@ -818,9 +875,10 @@ html{scroll-padding-top:70px}
 </section>
 <script>
 // Independent fictional barber fixtures. Existing Kyle demo keys are unchanged.
-const developingPersona=new URLSearchParams(location.search).get('persona')==='developing';
+const reviewPersona=new URLSearchParams(location.search).get('persona');
+const developingPersona=reviewPersona==='developing',collectorPersona=reviewPersona==='collector';
 const personaStorage={
- key:key=>developingPersona&&key!=='tbg-demo-admin-theme-v1'?'tbg-persona-developing:'+key:key,
+ key:key=>key==='tbg-demo-admin-theme-v1'?key:developingPersona?'tbg-persona-developing:'+key:collectorPersona?'tbg-persona-collector:'+key:key,
  getItem(key){return localStorage.getItem(this.key(key))},
  setItem(key,value){localStorage.setItem(this.key(key),value)},
  removeItem(key){localStorage.removeItem(this.key(key))}
@@ -872,7 +930,14 @@ const bookings=developingPersona?(developingWorkDay(localDateISO())?[
 {name:'Evan Cole',service:'Haircut',price:25,time:'10:30 AM',status:'Completed'},
 {name:'Miles Reed',service:'Line Up',price:15,time:'1:00 PM',status:'Confirmed'},
 {name:'Malik Ford',service:'Haircut & Beard',price:35,time:'3:00 PM',status:'Confirmed'}
-]:[]):[
+]:[]):collectorPersona?[
+{name:'Nolan West',service:'Haircut',price:35,time:'9:00 AM',status:'Completed'},
+{name:'Ari Collins',service:'Haircut & Beard',price:45,time:'10:00 AM',status:'Completed'},
+{name:'Max Bernard',service:'Line Up',price:18,time:'11:00 AM',status:'Completed'},
+{name:'Cameron Hall',service:'Haircut',price:35,time:'1:00 PM',status:'Confirmed'},
+{name:'Devon Shaw',service:'Haircut & Beard',price:45,time:'2:30 PM',status:'Confirmed'},
+{name:'Isaac Fields',service:'Haircut',price:35,time:'4:00 PM',status:'Confirmed'}
+]:[
 {name:'Alex Rivera',service:'Haircut',price:35,time:'9:30 AM',status:'Completed'},
 {name:'Jordan Lee',service:'Line Up',price:18,time:'10:15 AM',status:'Completed'},
 {name:'Sam Taylor',service:'Haircut & Beard',price:45,time:'11:00 AM',status:'Completed'},
@@ -1242,7 +1307,7 @@ function saveDaySchedulePeriods(raw,closeAfter=false){
  if(!closeAfter){showDayPeriods(periods);if($('f_status')&&periods.length)$('f_status').value='Open';toggleDayHours();updateDayDoneState()}
  return true;
 }
-const profileDefaults=developingPersona?{username:'jordan.ellis',firstName:'Jordan',lastName:'Ellis',nickname:'JE',barberId:'42',location:'Kirkland',email:'jordan.ellis@example.com',phone:'(206) 555-0142',twitter:'',facebook:'',instagram:'',description:'Developing barber focused on classic cuts and building a regular clientele.',yearsExperience:'0.5',careerStage:'New Guy',paymentMethods:['cash','zelle'] }:{username:'kyle',firstName:'Kyle',lastName:'Brown',nickname:'KB',barberId:'17',location:'Kirkland',email:'kyle@example.com',phone:'(206) 555-0101',twitter:'',facebook:'',instagram:'',description:'Experienced barber specializing in tailored cuts and classic grooming.',yearsExperience:'8',careerStage:'5 Star Status',careerStageSince:'since April 12th, 2023',paymentMethods:[]};
+const profileDefaults=developingPersona?{username:'jordan.ellis',firstName:'Jordan',lastName:'Ellis',nickname:'JE',barberId:'42',location:'Kirkland',email:'jordan.ellis@example.com',phone:'(206) 555-0142',twitter:'',facebook:'',instagram:'',description:'Developing barber focused on classic cuts and building a regular clientele.',yearsExperience:'0.5',careerStage:'New Guy',paymentMethods:['cash','zelle'] }:collectorPersona?{username:'marcus.reed',firstName:'Marcus',lastName:'Reed',nickname:'MR',barberId:'58',location:'Kirkland',email:'marcus.reed@example.com',phone:'(206) 555-0158',twitter:'',facebook:'',instagram:'',description:'Experienced barber and temporarily assigned Kirkland collector.',yearsExperience:'10',careerStage:'All Star Status',paymentMethods:['cash','card']}:{username:'kyle',firstName:'Kyle',lastName:'Brown',nickname:'KB',barberId:'17',location:'Kirkland',email:'kyle@example.com',phone:'(206) 555-0101',twitter:'',facebook:'',instagram:'',description:'Experienced barber specializing in tailored cuts and classic grooming.',yearsExperience:'8',careerStage:'5 Star Status',careerStageSince:'since April 12th, 2023',paymentMethods:[]};
 let barberProfile=(()=>{try{const saved=JSON.parse(personaStorage.getItem('tbg-demo-barber-profile-v1')||'null');return saved&&typeof saved==='object'&&!Array.isArray(saved)?{...profileDefaults,...saved,barberId:profileDefaults.barberId,username:profileDefaults.username}:{...profileDefaults}}catch{return {...profileDefaults}}})();
 const paymentMethodOptions=[['cash','Cash'],['cash-only','Cash only'],['zelle','Zelle'],['venmo','Venmo'],['cash-app','Cash App'],['card','Credit/debit card']];
 function normalizePaymentMethods(value){const allowed=new Set(paymentMethodOptions.map(([id])=>id));const methods=Array.isArray(value)?[...new Set(value.filter(id=>allowed.has(id)))]:[];return methods.includes('cash-only')?['cash-only']:methods}
@@ -1369,7 +1434,7 @@ let showAllYearlyReports=false;
 function toggleYearlyReports(){showAllYearlyReports=!showAllYearlyReports;renderYearlyReports();$('yearlyReportsToggle')?.focus({preventScroll:true})}
 function renderYearlyReports(){
  const list=$('yearlyReportList');if(!list)return;
- if(developingPersona){const year=localDateISO().slice(0,4);list.innerHTML='<div class="listrow"><div><b>'+year+' YTD</b><div class="sub">First six months · statement preview not connected</div></div><strong>'+reupMoney(appointmentRevenueFor('past').cents)+'</strong></div>';return}
+ if(developingPersona||collectorPersona){const year=localDateISO().slice(0,4);list.innerHTML='<div class="listrow"><div><b>'+year+' YTD</b><div class="sub">'+(developingPersona?'First six months · ':'')+'Statement preview not connected</div></div><strong>'+reupMoney(appointmentRevenueFor('past').cents)+'</strong></div>';return}
  const years=[2026,2025,2024,2023,2022,2021];
  list.innerHTML=(showAllYearlyReports?years:years.slice(0,2)).map(year=>{
   const period=year===2026?'2026 YTD':'Full year '+year;
@@ -1447,7 +1512,7 @@ function saveAdminFeedback(type,description){
 function dashboardLogout(){sessionStorage.removeItem('tbg-auth');location.replace('/barber-game/')}
 function moreActionsMarkup(){const actions=[
 ['Add service',"openSheet('service')"],['All demos',"location.href='/barber-game/'"],['Appointments — future',"openSheet('allfuture')"],['Appointments — past',"setAppointmentTab('past');go('bookings',null)"],['Appointments — today ('+bookings.length+')',"openSheet('allbookings')"],['Customers',"go('customers',null)"],['Barber profile',"go('profile',null)"],['Block a client',"openSheet('blockclient')"],['Block day off',"openSheet('blockday')"],['Block time off',"openSheet('block')"],['Blocked clients',"openSheet('manageblocked')"],['Cancel appointment',"openSheet('cancelbookings')"],['Change profile photo',"openSheet('profile-photo')"],['Create slots',"openSheet('createslots')"],['Delete service',"go('services',null)"],['Finances',"go('earnings',null)"],['Edit payment methods',"openSheet('payment-methods')"],['Edit profile',"openSheet('profile')"],['Find a shop',"openSheet('findshop')"],['Home',"go('today',document.querySelector('.navinside button'))"],['Make appointment',"openSheet('newbooking')"],['Messages inbox',"go('messages',null)"],['Re-Up voucher',"openSheet('boothvoucher')"],['Services & pricing',"go('services',null)"],['Unblock client',"openSheet('manageblocked')"],['View client details',"openSheet('clients')"],['View public profile',"closeSheet();window.open(document.querySelector('a.public-profile-link').href,'_blank','noopener')"],['Weekly hours',"go('schedule',null)"],['Yearly earnings reports',"go('earningsReportsTitle',null)"]
-];return '<nav aria-label="All dashboard actions">'+actions.filter(([label])=>!developingPersona||label!=='View public profile').sort((a,b)=>a[0].localeCompare(b[0])).map(([label,action])=>'<button type="button" class="more-action" onclick="'+safe(action)+'"><span>'+safe(label)+'</span><span aria-hidden="true">→</span></button>').join('')+'</nav><div style="border-top:1px solid #dbe3d9;margin-top:18px;padding-top:18px"><button type="button" class="action block-client-danger" style="width:100%;min-height:48px" onclick="dashboardLogout()">Log out</button></div>'}
+];return '<nav aria-label="All dashboard actions">'+actions.filter(([label])=>!(developingPersona||collectorPersona)||label!=='View public profile').sort((a,b)=>a[0].localeCompare(b[0])).map(([label,action])=>'<button type="button" class="more-action" onclick="'+safe(action)+'"><span>'+safe(label)+'</span><span aria-hidden="true">→</span></button>') .join('')+'</nav><div style="border-top:1px solid #dbe3d9;margin-top:18px;padding-top:18px">'+(collectorPersona?'<button type="button" class="action collector-entry" onclick="go(&quot;collectorPanel&quot;,null)">Manager/Collector <span aria-hidden="true">→</span></button>':'')+'<button type="button" class="action block-client-danger" style="width:100%;min-height:48px" onclick="dashboardLogout()">Log out</button></div>'}
 function renderShopMatches(){const q=($('shopSearch')?.value||'').trim().toLowerCase(),matches=barberShops.map((name,index)=>({name,index})).filter(s=>s.name.toLowerCase().includes(q));$('shopMatchCount').textContent=matches.length+' matching shops';$('shopMatches').innerHTML=matches.length?matches.map(s=>'<button type="button" class="shop-result" onclick="openSheet(&quot;shopdetail&quot;,'+s.index+')" onkeydown="shopSearchKeys(event)">'+safe(s.name)+'</button>').join(''):'<p class="notice">No shops match. Try a different name or location.</p>'}
 function shopSearchKeys(e){const items=[...document.querySelectorAll('.shop-result')];if(e.key==='Escape'){$('shopSearch').value='';renderShopMatches();$('shopSearch').focus();e.stopPropagation();return}if(!['ArrowDown','ArrowUp'].includes(e.key)||!items.length)return;e.preventDefault();const index=items.indexOf(document.activeElement),next=e.key==='ArrowDown'?(index+1)%items.length:(index<=0?items.length-1:index-1);items[next].focus()}
 function setAppointmentTab(next){if(!['today','upcoming','past'].includes(next))return;appointmentTab=next;renderAppointmentTabs()}
@@ -1563,7 +1628,7 @@ function updateCompactSectionSummaries(){const put=(id,value)=>{const el=$(id+'S
 const reupKey='tbg-demo-reup-v1';
 const REUP_RENT=30000; // Fixed $300 weekly booth rent for this prototype.
 const REUP_LATE_FEE=1000, REUP_MAX_LATE_DAYS=3;
-let reupReviewState=developingPersona?'behind':'current';
+let reupReviewState=developingPersona?'behind':collectorPersona?'collector':'current';
 function reupShopDate(now=new Date()){
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
  const get=type=>parts.find(p=>p.type===type).value;
@@ -1578,7 +1643,7 @@ function reupPaymentTerms(week,today,paidOn=null){
 }
 // The state rail selects independent sample invoices, not real payment actions.
 function reupPaymentSnapshot(week,today,state=reupReviewState){
- const current=reupPaymentTerms(week,today,state==='current'&&today>week[3]?week[3]:null);
+ const current=reupPaymentTerms(week,today,state!=='behind'&&today>week[3]?week[3]:null);
  const previousDay=new Date(week[0]+'T12:00:00');previousDay.setDate(previousDay.getDate()-1);
  const previousWeek=reupWeek(reupISO(previousDay));
  const previous=reupPaymentTerms(previousWeek,today,state==='behind'?null:previousWeek[3]);
@@ -1586,10 +1651,10 @@ function reupPaymentSnapshot(week,today,state=reupReviewState){
  return {...current,overdue,accountDeactivated:overdue.length>0,overdueAmount:overdue.reduce((sum,p)=>sum+p.owed,0),overdueFee:overdue.reduce((sum,p)=>sum+p.fee,0)};
 }
 function selectReupReviewState(state){
- if(!['current','behind'].includes(state)||$('ackGate')?.classList.contains('active'))return;
+ if(!['current','behind','collector'].includes(state)||$('ackGate')?.classList.contains('active'))return;
  if(state===reupReviewState){if(developingPersona)$('deactivatedTitle')?.focus();else go('today',null);return}
  const url=new URL(location.href);
- if(state==='behind')url.searchParams.set('persona','developing');else url.searchParams.delete('persona');
+ if(state==='behind')url.searchParams.set('persona','developing');else if(state==='collector')url.searchParams.set('persona','collector');else url.searchParams.delete('persona');
  url.hash='';location.assign(url.href);
 }
 function renderPersonaNavigation(){
@@ -1602,6 +1667,13 @@ function renderPersonaNavigation(){
   $('yearlyReportHelp').textContent='Earnings from sample appointments.';
   $('incomeDetailsLink').hidden=true;
   // The customer prototype only contains Kyle's shared public profile.
+  document.querySelector('a.public-profile-link').hidden=true;
+ }else if(collectorPersona){
+  $('personaTenure').textContent='Manager/Collector · Kirkland';
+  $('personaTenure').hidden=false;
+  $('incomeDetailsLink').hidden=true;
+  $('yearlyReportRange').textContent=String(localDateISO().slice(0,4));
+  $('yearlyReportHelp').textContent='Earnings from sample appointments.';
   document.querySelector('a.public-profile-link').hidden=true;
  }
 }
@@ -2066,19 +2138,90 @@ function renderCareerGoals(stage=barberProfile.careerStage){
  $('careerNextTitle').textContent=next?next.title:'Build your legacy';
  $('careerNextMessage').textContent=current.nextMessage;
 }
-function skipDashboardContent(event){event.preventDefault();const target=['homePanel','goals','insights'].map($).find(el=>el&&!el.hidden);if(!target)return;target.setAttribute('tabindex','-1');target.focus({preventScroll:true});scrollAdminTarget(target)}
+function skipDashboardContent(event){event.preventDefault();const target=['homePanel','goals','insights','collectorPanel'].map($).find(el=>el&&!el.hidden);if(!target)return;target.setAttribute('tabindex','-1');target.focus({preventScroll:true});scrollAdminTarget(target)}
 function go(id,btn){
+ if(id==='collectorPanel'&&!collectorPersona)return;
  closeSheet();const target=$(id);if(!target)return;
- const insights=id==='insights',goals=id==='goals'||id==='financialGoalModule',home=!insights&&!goals;
- $('homePanel').hidden=!home;$('insights').hidden=!insights;$('goals').hidden=!goals;
+ const collector=id==='collectorPanel',insights=id==='insights',goals=id==='goals'||id==='financialGoalModule',home=!insights&&!goals&&!collector;
+ $('homePanel').hidden=!home;$('insights').hidden=!insights;$('goals').hidden=!goals;$('collectorPanel').hidden=!collector;
+ if(collector)renderCollector();else{collectorPending=null;$('collectorConfirm').hidden=true;}
  if(insights)renderTrafficFlow();
  if(goals){renderCareerGoals();$('careerLevelDetails').open=false}
  if(home){const section=target.closest('.compact-section');if(section)toggleAdminSection(section.id,true,false);else if(id==='today')toggleAdminSection('bookings',true,false)}
- const nav=[...document.querySelectorAll('.navinside button')];const selectedTab=btn||nav[insights?2:goals?1:0];
+ const nav=[...document.querySelectorAll('.navinside button')];const selectedTab=btn||nav[collector?3:insights?2:goals?1:0];
  nav.forEach(x=>{x.classList.toggle('active',x===selectedTab);if(x===selectedTab)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
- const focusTarget=insights?$('insightsTitle'):goals?$('goalsTitle'):target;
+ const focusTarget=collector?$('collectorTitle'):insights?$('insightsTitle'):goals?$('goalsTitle'):target;
  focusTarget.setAttribute('tabindex','-1');focusTarget.focus({preventScroll:true});scrollAdminTarget(goals?$('goals'):target)
 }
+// Fictional collector roster; separate from the other prototype personas.
+// These are local demonstration controls, not production permissions or a rent ledger.
+const collectorRosterSeed=[
+ {id:'nico',name:'Nico Alvarez',paid:true,active:true},
+ {id:'darius',name:'Darius King',paid:false,active:true},
+ {id:'malik',name:'Malik Brooks',paid:false,active:true},
+ {id:'theo',name:'Theo James',paid:true,active:true},
+ {id:'eli',name:'Eli Carter',paid:false,active:false}
+];
+const collectorStorageKey='tbg-demo-collector-week-v1';
+let collectorPending=null;
+function collectorWeekState(now=reupShopDate()){
+ const week=reupWeek(now);
+ const base=collectorRosterSeed.map(b=>({...b,receipt:null}));
+ let saved=null;
+ try{saved=JSON.parse(personaStorage.getItem(collectorStorageKey)||'null')}catch{}
+ if(saved?.week===week[0]&&Array.isArray(saved.rows)){
+  for(const row of base){const prior=saved.rows.find(b=>b.id===row.id);if(prior&&typeof prior.paid==='boolean'){row.paid=prior.paid;row.receipt=prior.receipt??null}}
+ }
+ // Account activation is independent of a payment and persists across rental weeks.
+ if(saved&&Array.isArray(saved.rows)){for(const row of base){const prior=saved.rows.find(b=>b.id===row.id);if(prior&&typeof prior.active==='boolean')row.active=prior.active}}
+ return {week:week[0],end:week[6],rows:base};
+}
+function collectorDateLabel(value,withYear=false){
+ return new Date(value+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',...(withYear?{year:'numeric'}:{})});
+}
+function collectorInitials(name){return name.trim().split(/\s+/).slice(0,2).map(p=>p[0]||'').join('').toUpperCase()}
+function renderCollector(){
+ if(!collectorPersona)return;
+ const state=collectorWeekState(),paid=state.rows.filter(b=>b.paid).length,name=[barberProfile.firstName,barberProfile.lastName].filter(Boolean).join(' ');
+ $('collectorName').textContent=name;
+ $('collectorInitials').textContent=collectorInitials(name);
+ $('collectorWeek').textContent=collectorDateLabel(state.week,state.week.slice(0,4)!==state.end.slice(0,4))+' – '+collectorDateLabel(state.end,true);
+ $('collectorCount').textContent=paid+' of '+state.rows.length+' current';
+ $('collectorRemaining').textContent=paid===state.rows.length?'Collection complete':(state.rows.length-paid)+' awaiting payment';
+ $('collectorProgress').max=state.rows.length;$('collectorProgress').value=paid;
+ $('collectorDone').textContent=paid===state.rows.length?'Completed · Done':'Done';
+ $('collectorRoster').innerHTML=state.rows.map(b=>'<div class="collector-row"><div class="collector-person"><div class="collector-avatar" aria-hidden="true">'+safe(collectorInitials(b.name))+'</div><div><strong>'+safe(b.name)+'</strong><div class="sub">'+(b.paid?'$300 paid':'$300 due')+'</div></div></div><div class="collector-payment">'+(b.paid?'<span class="collector-paid"><span aria-hidden="true">✓</span> Current</span>':'<button type="button" class="action secondary" data-collector-pay="'+b.id+'" aria-label="Mark '+safe(b.name)+' paid" onclick="startCollectorAction(&quot;'+b.id+'&quot;,&quot;paid&quot;)">Mark Paid</button>')+'</div><div class="collector-account"><label for="collector-account-'+b.id+'">Account status</label><select id="collector-account-'+b.id+'" aria-label="Account status for '+safe(b.name)+'" data-active="'+b.active+'" onchange="startCollectorAction(&quot;'+b.id+'&quot;,this.value);this.selectedIndex=0"><option value="" selected disabled>'+ (b.active?'Active':'Deactivated')+'</option><option value="activate">Activate</option><option value="deactivate">Deactivate</option></select></div></div>').join('');
+}
+function startCollectorAction(id,action){
+ if(!collectorPersona||$('collectorPanel').hidden||!['paid','activate','deactivate'].includes(action))return false;
+ const state=collectorWeekState(),row=state.rows.find(b=>b.id===id);
+ if(!row||(action==='paid'?row.paid:row.active===(action==='activate')))return false;
+ collectorPending={id,action,week:state.week};
+ const title=$('collectorConfirmTitle'),text=$('collectorConfirmText'),button=$('collectorConfirmButton');
+ title.textContent=action==='paid'?'Mark '+row.name+' paid?':(action==='activate'?'Activate ':'Deactivate ')+row.name+'?';
+ text.textContent=action==='paid'?'Confirm $300 cash received for this rental week. Account status is unchanged.':'This changes the sample account status only. Payment status is unchanged.';
+ button.textContent=action==='paid'?'Confirm payment':action==='activate'?'Activate':'Deactivate';
+ button.classList.toggle('block-client-danger',action==='deactivate');
+ $('collectorConfirm').hidden=false;$('collectorFeedback').textContent='';
+ button.focus({preventScroll:true});$('collectorConfirm').scrollIntoView({block:'nearest',behavior:'auto'});return true;
+}
+function cancelCollectorAction(){
+ if(!collectorPersona)return;
+ const pending=collectorPending;collectorPending=null;$('collectorConfirm').hidden=true;
+ if(pending){const target=pending.action==='paid'?document.querySelector('[data-collector-pay="'+pending.id+'"]'):$('collector-account-'+pending.id);target?.focus({preventScroll:true})}
+}
+function confirmCollectorAction(){
+ if(!collectorPersona||$('collectorPanel').hidden||!collectorPending)return false;
+ const {id,action,week}=collectorPending,state=collectorWeekState(),row=state.rows.find(b=>b.id===id);
+ if(state.week!==week||!row||(action==='paid'?row.paid:row.active===(action==='activate'))){cancelCollectorAction();renderCollector();$('collectorFeedback').textContent='The collection has changed. Review the current week.';return false}
+ if(action==='paid'){row.paid=true;row.receipt={amountCents:REUP_RENT,method:'cash',collectorId:barberProfile.barberId,recordedAt:new Date().toISOString()}}
+ else row.active=action==='activate';
+ try{personaStorage.setItem(collectorStorageKey,JSON.stringify(state))}catch{$('collectorFeedback').textContent='Could not save this demo change. Try again.';return false}
+ collectorPending=null;$('collectorConfirm').hidden=true;renderCollector();
+ $('collectorFeedback').textContent=row.name+(action==='paid'?' is current for the week.':row.active?' is now active.':' is now deactivated.');
+ const target=action==='paid'?$('collector-account-'+id):$('collector-account-'+id);target?.focus({preventScroll:true});return true;
+}
+
 function field(label,name,value='',type='text'){return '<label for="f_'+name+'">'+label+'</label><input id="f_'+name+'" name="'+name+'" type="'+type+'" value="'+safe(value)+'" required>'}
 function stepperField(label,name,value,step,min){return '<label for="f_'+name+'">'+label+'</label><div class="stepper"><button type="button" class="stepper-btn" aria-label="Decrease '+label+'" onclick="adjustValue(&quot;'+name+'&quot;,-'+step+','+min+')">↓</button><input id="f_'+name+'" name="'+name+'" type="number" inputmode="decimal" min="'+min+'" step="'+step+'" value="'+safe(value)+'" required><button type="button" class="stepper-btn" aria-label="Increase '+label+'" onclick="adjustValue(&quot;'+name+'&quot;,'+step+','+min+')">↑</button></div>'}
 function adjustValue(name,delta,min){const input=$('f_'+name);if(!input)return;const step=Number(input.step)||1;const current=Number(input.value)||0;input.value=String(Math.max(min,Math.round((current+delta)/step)*step));input.dispatchEvent(new Event('input',{bubbles:true}))}
