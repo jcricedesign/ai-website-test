@@ -384,6 +384,11 @@ html{scroll-padding-top:70px}
 .identity{gap:16px}
 .identity-portrait{flex:none}
 .identity-name-row{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%}
+.shell .identity .identity-name-pair{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%;margin:0;font:inherit;color:inherit}
+.identity-name-row:has(.collector-role-badge:not([hidden])){flex-wrap:wrap;row-gap:5px}
+.shell .identity .collector-role-badge{display:inline-flex;align-items:center;flex:none;max-width:100%;margin:0;padding:4px 8px;border:1px solid #e4c17f;border-radius:6px;background:#f9ebcf;color:#805019;font-size:10px;font-weight:800;line-height:1.25;white-space:nowrap}
+.collector-role-badge[hidden]{display:none!important}
+[data-theme="dark"] .shell .identity .collector-role-badge{background:#45351c;border-color:#a78045;color:#f7d78e}
 .identity .barber-status-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#96a19a;margin:0}
 .identity .barber-status-dot[data-working="true"]{background:#008a50;animation:barberStatusPulse 1.8s ease-out 2}
 @keyframes barberStatusPulse{0%{box-shadow:0 0 0 0 #008a5066}65%,100%{box-shadow:0 0 0 6px #008a5000}}
@@ -684,7 +689,18 @@ html{scroll-padding-top:70px}
 .collector-person strong{display:block;overflow-wrap:anywhere;font-size:14px;line-height:1.25}
 .collector-person .sub{font-size:11px;margin-top:3px}
 .collector-payment{text-align:right;justify-self:end;min-width:0}
-.collector-paid{display:inline-flex;align-items:center;gap:5px;background:var(--ui-tint);color:var(--ui-action);border-radius:8px;padding:8px 10px;font-size:12px;font-weight:750}
+.collector-paid{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:92px;background:var(--ui-brand);color:var(--ui-on-brand);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+[data-theme="dark"] .collector-paid{background:#007c4a;color:#fff}
+.collector-paid.is-celebrating{animation:collectorPaidPop .52s cubic-bezier(.2,.75,.32,1.24) both}
+.collector-paid-burst{pointer-events:none;position:absolute;z-index:2;left:50%;bottom:100%;width:0;height:0;color:#805019}
+.collector-paid-burst strong{position:absolute;left:0;bottom:0;display:block;transform:translate(-50%,0);font-size:17px;line-height:1;letter-spacing:-.04em;font-weight:900;color:#805019;white-space:nowrap;text-shadow:0 1px 0 var(--ui-surface);opacity:0;animation:collectorPaidWord 1.05s ease-out both}
+[data-theme="dark"] .collector-paid-burst strong{color:#f7d78e;text-shadow:none}
+.collector-paid-burst i{position:absolute;left:0;bottom:2px;width:5px;height:9px;border-radius:2px;background:#dba83f;opacity:0;animation:collectorPaidSpark .75s ease-out both}
+.collector-paid-burst i:nth-of-type(2n){background:#39a86f}
+@keyframes collectorPaidPop{0%{transform:scale(.88)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes collectorPaidWord{0%{opacity:0;transform:translate(-50%,5px) scale(.75)}21%{opacity:1;transform:translate(-50%,-8px) scale(1.14)}65%{opacity:1;transform:translate(-50%,-14px) scale(1)}100%{opacity:0;transform:translate(-50%,-28px) scale(.95)}}
+@keyframes collectorPaidSpark{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.35)}20%{opacity:1}100%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) rotate(var(--spark-r)) scale(.65)}}
+@media(prefers-reduced-motion:reduce){.collector-paid.is-celebrating{animation:none}.collector-paid-burst{display:none}}
 .collector-payment .action{min-height:44px;font-size:13px;padding:8px 10px;white-space:nowrap}
 .collector-account{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .collector-account label{font-size:11px;font-weight:650;color:var(--ui-muted)}
@@ -697,7 +713,9 @@ html{scroll-padding-top:70px}
 .collector-confirm-actions button{min-height:44px}
 .collector-feedback{font-size:12px;font-weight:650;color:var(--ui-action);margin:8px 0;line-height:1.3}
 .collector-feedback:empty{display:none}
-.collector-done{margin-top:15px;width:100%;min-height:48px}
+.collector-done{margin-top:15px;width:100%;min-height:48px;background:var(--ui-brand);color:var(--ui-on-brand)}
+.collector-done:disabled{background:var(--ui-inactive);color:var(--ui-muted);border:1px solid var(--ui-border);opacity:1;cursor:not-allowed}
+.collector-done:disabled[data-submitted="true"]{background:var(--ui-tint);color:var(--ui-action);border-color:var(--ui-open-border)}
 .collector-demo-note{font-size:11px;text-align:center;margin:9px 0 0}
 @media(max-width:360px){.collector-card{padding:10px}.collector-row{column-gap:6px}.collector-avatar{width:32px;height:32px}.collector-avatar-owner{width:42px;height:42px}.collector-person{gap:6px}}
 
@@ -724,7 +742,7 @@ html{scroll-padding-top:70px}
 </main>
 <div class="shell"><a class="dashboard-skip" href="#homePanel" onclick="skipDashboardContent(event)">Skip to content</a><header class="top"><button class="brand-home" type="button" onclick="go('today',document.querySelector('.navinside button'))" aria-label="Chop It Up — Home"><img class="brand-logo" src="/barber-game/chop-it-up/ChopItUp-Logo.png" alt="Chop It Up Barbershops" width="120" height="48" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="brand" hidden>CHOP IT UP</span></button><button type="button" id="settingsMenuButton" class="settings-menu-trigger" aria-label="Open settings menu" aria-haspopup="dialog" onclick="openSheet('settingsmenu')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>
 <main id="homePanel">
-<div class="hero" id="today"><span class="eyebrow" aria-hidden="true">&nbsp;</span><h1>Good morning, <span id="greetingBarberName">Kyle</span>.</h1><p class="muted">Your day at Chop It Up · Kirkland</p><div class="identity"><div class="identity-portrait"><div class="avatar" id="headerPhoto">KB</div></div><div class="identity-details"><div class="identity-name-row"><b id="headerBarberName">Kyle Brown</b><span class="barber-status-dot" id="barberStatusDot" aria-hidden="true" data-working="false"></span></div><div class="identity-links"><a class="public-profile-link" href="/barber-game/customer-v2/?demoProfile=1" target="_blank" rel="noopener" aria-label="View public profile (opens in a new tab)">View public profile</a><button type="button" onclick="go('profile',null)" aria-label="View profile settings">View profile</button></div><span id="barberActivityText">Working today</span><div class="sub" id="personaTenure" hidden></div></div></div></div>
+<div class="hero" id="today"><span class="eyebrow" aria-hidden="true">&nbsp;</span><h1>Good morning, <span id="greetingBarberName">Kyle</span>.</h1><p class="muted">Your day at Chop It Up · Kirkland</p><div class="identity"><div class="identity-portrait"><div class="avatar" id="headerPhoto">KB</div></div><div class="identity-details"><div class="identity-name-row"><span class="identity-name-pair"><b id="headerBarberName">Kyle Brown</b><span class="barber-status-dot" id="barberStatusDot" aria-hidden="true" data-working="false"></span></span><span class="collector-role-badge" id="collectorRoleBadge" title="Temporary Manager/Collector role · Kirkland" hidden>Manager/Collector</span></div><div class="identity-links"><a class="public-profile-link" href="/barber-game/customer-v2/?demoProfile=1" target="_blank" rel="noopener" aria-label="View public profile (opens in a new tab)">View public profile</a><button type="button" onclick="go('profile',null)" aria-label="View profile settings">View profile</button></div><span id="barberActivityText">Working today</span><div class="sub" id="personaTenure" hidden></div></div></div></div>
 <div id="reupAccountNotice" class="reup-account-notice" role="status" hidden></div>
 <div class="pills"><button type="button" class="metric metric-button" onclick="openSheet('allbookings')" aria-label="View all bookings today"><strong id="bookingCount">8</strong><span>Bookings today</span><span class="metric-hint">View all →</span></button><button type="button" class="metric metric-button" id="todaySlotsToggle" aria-expanded="false" aria-controls="todaySlotsPanel" onclick="toggleTodaySlots()"><strong id="todayOpenSlotCount">0</strong><span>Open slots</span><span class="metric-hint">View all →</span></button><div class="metric"><div aria-live="polite" aria-atomic="true"><strong id="appointmentRevenue"><span id="appointmentRevenueValue" aria-hidden="true">$0</span><span id="appointmentRevenueAccessible">$0</span></strong><span id="appointmentRevenueLabel">Potential revenue today</span></div></div></div>
 <section class="card today-slots-panel" id="todaySlotsPanel" aria-labelledby="todaySlotsTitle" hidden><div class="between"><h2 id="todaySlotsTitle">Today's open slots</h2><button type="button" class="minibutton" aria-label="Close today's open slots" onclick="toggleTodaySlots(false);$('todaySlotsToggle').focus()">✕</button></div><p class="sub" id="todaySlotsHelp">Tap a time to block it, or tap a blocked time to restore it.</p><div id="todaySlotsStatus" class="sub" role="status"></div><div id="todaySlotsGrid" class="slot-grid"></div></section>
@@ -849,7 +867,7 @@ html{scroll-padding-top:70px}
       <div class="collector-confirm-actions"><button class="action secondary" type="button" onclick="cancelCollectorAction()">Cancel</button><button class="action" id="collectorConfirmButton" type="button" onclick="confirmCollectorAction()">Confirm</button></div>
     </div>
     <p id="collectorFeedback" role="status" aria-live="polite" class="collector-feedback"></p>
-    <button type="button" id="collectorDone" class="action collector-done" onclick="go('today',null)">Done</button>
+    <button type="button" id="collectorDone" class="action collector-done" onclick="submitCollectorPayments()" disabled>Submit payments</button>
     <p class="sub collector-demo-note">Demo only · No real payments or account changes.</p>
   </section>
 </main>
@@ -1658,6 +1676,7 @@ function selectReupReviewState(state){
  url.hash='';location.assign(url.href);
 }
 function renderPersonaNavigation(){
+ $('collectorRoleBadge').hidden=!collectorPersona;
  document.querySelectorAll('[data-review-state]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.reviewState===reupReviewState)));
  if(developingPersona){
   $('personaTenure').textContent='6 months in the chair';
@@ -1669,8 +1688,7 @@ function renderPersonaNavigation(){
   // The customer prototype only contains Kyle's shared public profile.
   document.querySelector('a.public-profile-link').hidden=true;
  }else if(collectorPersona){
-  $('personaTenure').textContent='Manager/Collector · Kirkland';
-  $('personaTenure').hidden=false;
+  $('personaTenure').hidden=true;
   $('incomeDetailsLink').hidden=true;
   $('yearlyReportRange').textContent=String(localDateISO().slice(0,4));
   $('yearlyReportHelp').textContent='Earnings from sample appointments.';
@@ -2174,7 +2192,7 @@ function collectorWeekState(now=reupShopDate()){
  }
  // Account activation is independent of a payment and persists across rental weeks.
  if(saved&&Array.isArray(saved.rows)){for(const row of base){const prior=saved.rows.find(b=>b.id===row.id);if(prior&&typeof prior.active==='boolean')row.active=prior.active}}
- return {week:week[0],end:week[6],rows:base};
+ return {week:week[0],end:week[6],rows:base,submittedAt:saved?.week===week[0]&&base.every(b=>b.paid)&&typeof saved.submittedAt==='string'?saved.submittedAt:null};
 }
 function collectorDateLabel(value,withYear=false){
  return new Date(value+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',...(withYear?{year:'numeric'}:{})});
@@ -2187,10 +2205,10 @@ function renderCollector(){
  $('collectorInitials').textContent=collectorInitials(name);
  $('collectorWeek').textContent=collectorDateLabel(state.week,state.week.slice(0,4)!==state.end.slice(0,4))+' – '+collectorDateLabel(state.end,true);
  $('collectorCount').textContent=paid+' of '+state.rows.length+' current';
- $('collectorRemaining').textContent=paid===state.rows.length?'Collection complete':(state.rows.length-paid)+' awaiting payment';
+ $('collectorRemaining').textContent=state.submittedAt?'Collection complete':paid===state.rows.length?'Everyone is current · Ready to submit':(state.rows.length-paid)+' awaiting payment';
  $('collectorProgress').max=state.rows.length;$('collectorProgress').value=paid;
- $('collectorDone').textContent=paid===state.rows.length?'Completed · Done':'Done';
- $('collectorRoster').innerHTML=state.rows.map(b=>'<div class="collector-row"><div class="collector-person"><div class="collector-avatar" aria-hidden="true">'+safe(collectorInitials(b.name))+'</div><div><strong>'+safe(b.name)+'</strong><div class="sub">'+(b.paid?'$300 paid':'$300 due')+'</div></div></div><div class="collector-payment">'+(b.paid?'<span class="collector-paid"><span aria-hidden="true">✓</span> Current</span>':'<button type="button" class="action secondary" data-collector-pay="'+b.id+'" aria-label="Mark '+safe(b.name)+' paid" onclick="startCollectorAction(&quot;'+b.id+'&quot;,&quot;paid&quot;)">Mark Paid</button>')+'</div><div class="collector-account"><label for="collector-account-'+b.id+'">Account status</label><select id="collector-account-'+b.id+'" aria-label="Account status for '+safe(b.name)+'" data-active="'+b.active+'" onchange="startCollectorAction(&quot;'+b.id+'&quot;,this.value);this.selectedIndex=0"><option value="" selected disabled>'+ (b.active?'Active':'Deactivated')+'</option><option value="activate">Activate</option><option value="deactivate">Deactivate</option></select></div></div>').join('');
+ const submit=$('collectorDone');submit.disabled=paid!==state.rows.length||Boolean(state.submittedAt);submit.dataset.submitted=String(Boolean(state.submittedAt));submit.textContent=state.submittedAt?'✓ Payments submitted':'Submit payments';
+ $('collectorRoster').innerHTML=state.rows.map(b=>'<div class="collector-row"><div class="collector-person"><div class="collector-avatar" aria-hidden="true">'+safe(collectorInitials(b.name))+'</div><div><strong>'+safe(b.name)+'</strong><div class="sub">'+(b.paid?'$300 paid':'$300 due')+'</div></div></div><div class="collector-payment">'+(b.paid?'<span class="collector-paid" data-collector-paid="'+b.id+'"><span aria-hidden="true">✓</span> Current</span>':'<button type="button" class="action secondary" data-collector-pay="'+b.id+'" aria-label="Mark '+safe(b.name)+' paid" onclick="startCollectorAction(&quot;'+b.id+'&quot;,&quot;paid&quot;)">Mark Paid</button>')+'</div><div class="collector-account"><label for="collector-account-'+b.id+'">Account status</label><select id="collector-account-'+b.id+'" aria-label="Account status for '+safe(b.name)+'" data-active="'+b.active+'" onchange="startCollectorAction(&quot;'+b.id+'&quot;,this.value);this.selectedIndex=0"><option value="" selected disabled>'+ (b.active?'Active':'Deactivated')+'</option><option value="activate">Activate</option><option value="deactivate">Deactivate</option></select></div></div>').join('');
 }
 function startCollectorAction(id,action){
  if(!collectorPersona||$('collectorPanel').hidden||!['paid','activate','deactivate'].includes(action))return false;
@@ -2219,7 +2237,27 @@ function confirmCollectorAction(){
  try{personaStorage.setItem(collectorStorageKey,JSON.stringify(state))}catch{$('collectorFeedback').textContent='Could not save this demo change. Try again.';return false}
  collectorPending=null;$('collectorConfirm').hidden=true;renderCollector();
  $('collectorFeedback').textContent=row.name+(action==='paid'?' is current for the week.':row.active?' is now active.':' is now deactivated.');
- const target=action==='paid'?$('collector-account-'+id):$('collector-account-'+id);target?.focus({preventScroll:true});return true;
+ const target=$('collector-account-'+id);target?.focus({preventScroll:true});
+ if(action==='paid')celebrateCollectorPayment(id);return true;
+}
+function submitCollectorPayments(){
+ if(!collectorPersona||$('collectorPanel').hidden||collectorPending)return false;
+ const state=collectorWeekState();
+ if(state.submittedAt||!state.rows.every(b=>b.paid))return false;
+ state.submittedAt=new Date().toISOString();
+ try{personaStorage.setItem(collectorStorageKey,JSON.stringify(state))}catch{$('collectorFeedback').textContent='Could not submit these demo payments. Try again.';return false}
+ renderCollector();$('collectorFeedback').textContent='All '+state.rows.length+' payments submitted for this week.';return true;
+}
+function celebrateCollectorPayment(id){
+ const chip=document.querySelector('[data-collector-paid="'+id+'"]');
+ if(!chip)return;
+ chip.scrollIntoView({block:'nearest',behavior:'auto'});
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ chip.classList.add('is-celebrating');
+ const burst=document.createElement('span');burst.className='collector-paid-burst';burst.setAttribute('aria-hidden','true');
+ burst.innerHTML='<strong>PAID!</strong>'+[[-32,-15,-55],[-20,-35,-25],[0,-37,8],[20,-35,27],[32,-15,55]].map(([x,y,r])=>'<i style="--spark-x:'+x+'px;--spark-y:'+y+'px;--spark-r:'+r+'deg"></i>').join('');
+ chip.appendChild(burst);
+ setTimeout(()=>{burst.remove();chip.classList.remove('is-celebrating')},1120);
 }
 
 function field(label,name,value='',type='text'){return '<label for="f_'+name+'">'+label+'</label><input id="f_'+name+'" name="'+name+'" type="'+type+'" value="'+safe(value)+'" required>'}
