@@ -384,6 +384,11 @@ html{scroll-padding-top:70px}
 .identity{gap:16px}
 .identity-portrait{flex:none}
 .identity-name-row{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%}
+.shell .identity .identity-name-pair{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%;margin:0;font:inherit;color:inherit}
+.identity-name-row:has(.collector-role-badge:not([hidden])){flex-wrap:wrap;row-gap:5px}
+.shell .identity .collector-role-badge{display:inline-flex;align-items:center;flex:none;max-width:100%;margin:0;padding:4px 8px;border:1px solid #e4c17f;border-radius:6px;background:#f9ebcf;color:#805019;font-size:10px;font-weight:800;line-height:1.25;white-space:nowrap}
+.collector-role-badge[hidden]{display:none!important}
+[data-theme="dark"] .shell .identity .collector-role-badge{background:#45351c;border-color:#a78045;color:#f7d78e}
 .identity .barber-status-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#96a19a;margin:0}
 .identity .barber-status-dot[data-working="true"]{background:#008a50;animation:barberStatusPulse 1.8s ease-out 2}
 @keyframes barberStatusPulse{0%{box-shadow:0 0 0 0 #008a5066}65%,100%{box-shadow:0 0 0 6px #008a5000}}
@@ -724,7 +729,7 @@ html{scroll-padding-top:70px}
 </main>
 <div class="shell"><a class="dashboard-skip" href="#homePanel" onclick="skipDashboardContent(event)">Skip to content</a><header class="top"><button class="brand-home" type="button" onclick="go('today',document.querySelector('.navinside button'))" aria-label="Chop It Up — Home"><img class="brand-logo" src="/barber-game/chop-it-up/ChopItUp-Logo.png" alt="Chop It Up Barbershops" width="120" height="48" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="brand" hidden>CHOP IT UP</span></button><button type="button" id="settingsMenuButton" class="settings-menu-trigger" aria-label="Open settings menu" aria-haspopup="dialog" onclick="openSheet('settingsmenu')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>
 <main id="homePanel">
-<div class="hero" id="today"><span class="eyebrow" aria-hidden="true">&nbsp;</span><h1>Good morning, <span id="greetingBarberName">Kyle</span>.</h1><p class="muted">Your day at Chop It Up · Kirkland</p><div class="identity"><div class="identity-portrait"><div class="avatar" id="headerPhoto">KB</div></div><div class="identity-details"><div class="identity-name-row"><b id="headerBarberName">Kyle Brown</b><span class="barber-status-dot" id="barberStatusDot" aria-hidden="true" data-working="false"></span></div><div class="identity-links"><a class="public-profile-link" href="/barber-game/customer-v2/?demoProfile=1" target="_blank" rel="noopener" aria-label="View public profile (opens in a new tab)">View public profile</a><button type="button" onclick="go('profile',null)" aria-label="View profile settings">View profile</button></div><span id="barberActivityText">Working today</span><div class="sub" id="personaTenure" hidden></div></div></div></div>
+<div class="hero" id="today"><span class="eyebrow" aria-hidden="true">&nbsp;</span><h1>Good morning, <span id="greetingBarberName">Kyle</span>.</h1><p class="muted">Your day at Chop It Up · Kirkland</p><div class="identity"><div class="identity-portrait"><div class="avatar" id="headerPhoto">KB</div></div><div class="identity-details"><div class="identity-name-row"><span class="identity-name-pair"><b id="headerBarberName">Kyle Brown</b><span class="barber-status-dot" id="barberStatusDot" aria-hidden="true" data-working="false"></span></span><span class="collector-role-badge" id="collectorRoleBadge" title="Temporary Manager/Collector role · Kirkland" hidden>Manager/Collector</span></div><div class="identity-links"><a class="public-profile-link" href="/barber-game/customer-v2/?demoProfile=1" target="_blank" rel="noopener" aria-label="View public profile (opens in a new tab)">View public profile</a><button type="button" onclick="go('profile',null)" aria-label="View profile settings">View profile</button></div><span id="barberActivityText">Working today</span><div class="sub" id="personaTenure" hidden></div></div></div></div>
 <div id="reupAccountNotice" class="reup-account-notice" role="status" hidden></div>
 <div class="pills"><button type="button" class="metric metric-button" onclick="openSheet('allbookings')" aria-label="View all bookings today"><strong id="bookingCount">8</strong><span>Bookings today</span><span class="metric-hint">View all →</span></button><button type="button" class="metric metric-button" id="todaySlotsToggle" aria-expanded="false" aria-controls="todaySlotsPanel" onclick="toggleTodaySlots()"><strong id="todayOpenSlotCount">0</strong><span>Open slots</span><span class="metric-hint">View all →</span></button><div class="metric"><div aria-live="polite" aria-atomic="true"><strong id="appointmentRevenue"><span id="appointmentRevenueValue" aria-hidden="true">$0</span><span id="appointmentRevenueAccessible">$0</span></strong><span id="appointmentRevenueLabel">Potential revenue today</span></div></div></div>
 <section class="card today-slots-panel" id="todaySlotsPanel" aria-labelledby="todaySlotsTitle" hidden><div class="between"><h2 id="todaySlotsTitle">Today's open slots</h2><button type="button" class="minibutton" aria-label="Close today's open slots" onclick="toggleTodaySlots(false);$('todaySlotsToggle').focus()">✕</button></div><p class="sub" id="todaySlotsHelp">Tap a time to block it, or tap a blocked time to restore it.</p><div id="todaySlotsStatus" class="sub" role="status"></div><div id="todaySlotsGrid" class="slot-grid"></div></section>
@@ -1658,6 +1663,7 @@ function selectReupReviewState(state){
  url.hash='';location.assign(url.href);
 }
 function renderPersonaNavigation(){
+ $('collectorRoleBadge').hidden=!collectorPersona;
  document.querySelectorAll('[data-review-state]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.reviewState===reupReviewState)));
  if(developingPersona){
   $('personaTenure').textContent='6 months in the chair';
@@ -1669,8 +1675,7 @@ function renderPersonaNavigation(){
   // The customer prototype only contains Kyle's shared public profile.
   document.querySelector('a.public-profile-link').hidden=true;
  }else if(collectorPersona){
-  $('personaTenure').textContent='Manager/Collector · Kirkland';
-  $('personaTenure').hidden=false;
+  $('personaTenure').hidden=true;
   $('incomeDetailsLink').hidden=true;
   $('yearlyReportRange').textContent=String(localDateISO().slice(0,4));
   $('yearlyReportHelp').textContent='Earnings from sample appointments.';
