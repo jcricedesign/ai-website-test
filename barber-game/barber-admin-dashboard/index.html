@@ -669,6 +669,27 @@ html{scroll-padding-top:70px}
 .traffic-bars[data-scope="personal"] .traffic-bar[aria-pressed="true"] .traffic-bar-fill{background:linear-gradient(180deg,#86c49a 0%,#469c64 100%)}
 [data-theme="dark"] .traffic-bars[data-scope="personal"] .traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#78b69a 0%,#477e64 100%)}
 [data-theme="dark"] .traffic-bars[data-scope="personal"] .traffic-bar[aria-pressed="true"] .traffic-bar-fill{background:linear-gradient(180deg,#a0d6b5 0%,#5ea977 100%)}
+/* Company comparison only: pair appointment-count bars on one shared scale. */
+.traffic-comparison{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 10px;border-radius:9px;background:var(--ui-canvas);font-size:12px;line-height:1.35}
+.traffic-comparison[hidden]{display:none!important}
+.traffic-comparison strong{font-size:13px;font-weight:750}
+.traffic-comparison [data-direction="up"]{color:var(--traffic-data)}
+.traffic-comparison [data-direction="down"]{color:#a13333}
+[data-theme="dark"] .traffic-comparison [data-direction="down"]{color:#ffaaaa}
+.traffic-comparison [data-direction="equal"],.traffic-comparison [data-direction="unknown"]{color:var(--ui-muted)}
+.traffic-card[data-scope="company"]{--traffic-current:#28734f;--traffic-prior:#65778f}
+[data-theme="dark"] .traffic-card[data-scope="company"]{--traffic-current:#78bd92;--traffic-prior:#a6b6d2}
+.traffic-bars[data-scope="company"] .traffic-bar-plot{flex-direction:row;align-items:flex-end;justify-content:center;gap:3px;padding:0 3px;box-sizing:border-box}
+.traffic-bars[data-scope="company"] .traffic-bar .traffic-bar-fill[data-series],.traffic-bars[data-scope="company"] .traffic-bar .traffic-bar-zero,.traffic-bars[data-scope="company"] .traffic-bar .traffic-bar-unavailable{width:calc((100% - 3px)/2);max-width:34px;flex:none;text-align:center}
+.traffic-bars[data-scope="company"] .traffic-bar .traffic-bar-fill[data-series="current"]{background:var(--traffic-current)}
+.traffic-bars[data-scope="company"] .traffic-bar .traffic-bar-fill[data-series="prior"]{background:var(--traffic-prior)}
+[data-theme="dark"] .traffic-bars[data-scope="company"] .traffic-bar .traffic-bar-fill[data-series="current"]{background:var(--traffic-current)}
+[data-theme="dark"] .traffic-bars[data-scope="company"] .traffic-bar .traffic-bar-fill[data-series="prior"]{background:var(--traffic-prior)}
+.traffic-card[data-scope="company"] .traffic-legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:8px 0 4px}
+.traffic-card[data-scope="company"] .traffic-key[data-series="current"]{background:var(--traffic-current);border-color:var(--traffic-current)}
+.traffic-card[data-scope="company"] .traffic-key[data-series="prior"]{background:var(--traffic-prior);border-color:var(--traffic-prior)}
+.traffic-card[data-scope="company"] .traffic-result-prior{font-size:11px;font-weight:600;color:var(--ui-muted);line-height:1.35}
+@media(max-width:360px){.traffic-bars[data-scope="company"] .traffic-bar-plot{gap:2px;padding:0 2px}.traffic-bars[data-scope="company"] .traffic-bar .traffic-bar-fill[data-series],.traffic-bars[data-scope="company"] .traffic-bar .traffic-bar-zero,.traffic-bars[data-scope="company"] .traffic-bar .traffic-bar-unavailable{width:calc((100% - 2px)/2)}}
 /* Dedicated mobile-first weekly collection workspace. */
 .collector-panel{padding:24px 0 0;scroll-margin-top:10px}
 .collector-panel[hidden],.collector-confirm[hidden]{display:none!important}
@@ -833,6 +854,7 @@ html{scroll-padding-top:70px}
     <button type="button" data-traffic-unit="days" aria-pressed="true" onclick="setTrafficUnit('days')">Week</button>
     <button type="button" data-traffic-unit="months" aria-pressed="false" onclick="setTrafficUnit('months')">Month</button>
   </div>
+  <div id="trafficComparison" class="traffic-comparison" role="status" aria-live="polite" hidden></div>
   <p class="qa-sr-only" id="trafficChartHelp">Select an interval to see completed service earnings and appointment count. Personal shows the last seven dates including today or the current week and three previous weeks. Company traffic is limited to today.</p>
   <div class="traffic-plot" id="trafficPlot" role="region" aria-label="Personal earnings chart" aria-describedby="trafficChartHelp">
     <div class="traffic-bars" id="trafficBars" role="group" aria-label="Time intervals"></div>
@@ -2019,6 +2041,32 @@ function trafficCompanyRecords(first,last,now){
  }
  return records;
 }
+// Company only: match the calendar date last year (leap day clamps to
+// February 28), and compare the same elapsed time. Counts stay internal;
+// the demo returns common-scale bar indices, bands and a directional status.
+function trafficCompanyPriorNow(now){
+ const d=trafficDate(now.today),year=d.getUTCFullYear()-1,month=d.getUTCMonth();
+ const last=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+ return {today:Date.UTC(year,month,Math.min(d.getUTCDate(),last))/trafficDayMs,minute:now.minute};
+}
+function trafficCompanyComparison(buckets,now,recordSource=trafficCompanyRecords){
+ const priorNow=trafficCompanyPriorNow(now),limits=trafficThresholds('company');
+ const currentRecords=recordSource(now.today,now.today,now);
+ const priorRecords=recordSource(priorNow.today,priorNow.today,priorNow);
+ const count=(records,begin,finish)=>records.reduce((n,r)=>n+(r.begin<finish&&r.finish>begin?r.quantity:0),0);
+ const elapsed=now.minute>480;
+ const pairs=buckets.map(b=>b.begin>=now.minute?null:{current:count(currentRecords,b.begin,Math.min(b.finish,now.minute)),prior:count(priorRecords,b.begin,Math.min(b.finish,now.minute))});
+ const max=Math.max(1,...pairs.flatMap(p=>p?[p.current,p.prior]:[]));
+ const info=n=>({band:trafficTier(n,limits),index:100*n/max,zero:n===0});
+ const currentTotal=count(currentRecords,480,now.minute),priorTotal=count(priorRecords,480,now.minute);
+ const direction=!elapsed?'unknown':currentTotal>priorTotal?'up':currentTotal<priorTotal?'down':'equal';
+ return {priorDate:trafficFmt(priorNow.today,{month:'short',day:'numeric',year:'numeric'}),priorBand:elapsed?trafficTier(priorTotal,limits):null,currentBand:elapsed?trafficTier(currentTotal,limits):null,direction,pairs:pairs.map(p=>p?{current:info(p.current),prior:info(p.prior)}:null)};
+}
+function trafficCompanyComparisonBar(row,series){
+ if(!row)return '<span class="traffic-bar-unavailable">—</span>';
+ if(row.zero)return '<span class="traffic-bar-zero">0</span>';
+ return '<span class="traffic-bar-fill" data-series="'+series+'" style="--bar-height:'+Math.max(0,Math.min(100,row.index))+'%"></span>';
+}
 function trafficBucketState(bucket,now,first){
  const unavailable=bucket.end<first||bucket.day>now.today||(bucket.day===bucket.end&&bucket.day===now.today&&bucket.begin>=now.minute&&!bucket.current);
  const partial=!unavailable&&(bucket.end>now.today||(bucket.end===now.today&&bucket.finish>now.minute)||bucket.day<first);
@@ -2081,7 +2129,7 @@ function setTrafficScope(scope){
 }
 function trafficRowText(row){
  if(!row.band)return row.detail+' · No sample data';
- if(trafficScope==='company')return row.detail+' · '+trafficBandLabel(row.band)+(row.partial?' (partial period)':'');
+ if(trafficScope==='company')return row.detail+' · This year: '+trafficBandLabel(row.band)+' · Last year: '+trafficBandLabel(row.prior?.band)+(row.partial?' (partial period)':'');
  return row.detail+' · '+trafficEarnedValue(row)+' earned · '+row.count+' completed appointments'+(row.partial?' (so far)':'')+(row.unknown?' · '+row.unknown+' missing price':'');
 }
 function trafficCompactPeriod(row){
@@ -2093,7 +2141,7 @@ function trafficCompactResult(row){
  const personal=trafficScope==='personal';
  const value=personal?trafficEarnedValue(row):trafficBandLabel(row.band);
  const meta=personal?(row.count+' completed'+(row.unknown?' · '+row.unknown+' missing price':row.count?' · '+trafficEarnedMoney(Math.round(row.earnedCents/row.count))+' avg':'')+(row.partial?' · So far':'')):(row.partial?'Partial period':'');
- return '<span class="qa-sr-only">'+safe(trafficRowText(row))+'</span><span class="traffic-result-label" aria-hidden="true">'+safe(trafficCompactPeriod(row))+'</span><strong class="traffic-result-value" aria-hidden="true">'+safe(value)+'</strong>'+(meta?'<span class="traffic-result-meta" aria-hidden="true">'+safe(meta)+'</span>':'');
+ return '<span class="qa-sr-only">'+safe(trafficRowText(row))+'</span><span class="traffic-result-label" aria-hidden="true">'+safe(trafficCompactPeriod(row))+'</span><strong class="traffic-result-value" aria-hidden="true">'+safe(value)+'</strong>'+(meta?'<span class="traffic-result-meta" aria-hidden="true">'+safe(meta)+'</span>':'')+(!personal?'<span class="traffic-result-prior" aria-hidden="true">Last year: '+safe(trafficBandLabel(row.prior?.band))+'</span>':'');
 }
 function selectTrafficBar(index){
  const row=trafficVisibleRows[index];if(!row||!row.band)return;
@@ -2117,19 +2165,22 @@ function renderTrafficFlow(){
  $('trafficTitle').textContent=personal?'My earnings':'Traffic Flow';
  $('trafficCard').dataset.scope=trafficScope;
  $('trafficPlot').setAttribute('aria-label',personal?'Service earnings chart':'Appointment traffic chart');
- $('trafficChartHelp').textContent=personal?'Select a bar to see earnings and completed appointments. Week shows the last seven dates including today; Month shows the current week and three previous weeks. Personal best is the highest total earned in a calendar week or month.':'Select a bar to see its traffic level. Company insights are limited to today.';
- $('trafficFootnote').textContent=personal?'Demo service earnings':'Demo data';
+ $('trafficChartHelp').textContent=personal?'Select a bar to see earnings and completed appointments. Week shows the last seven dates including today; Month shows the current week and three previous weeks. Personal best is the highest total earned in a calendar week or month.':'Select a pair to compare appointment traffic with the same date and elapsed time last year. Bar heights represent relative appointment counts on a shared scale; exact company counts are not displayed.';
+ $('trafficFootnote').textContent=personal?'Demo service earnings':'Demo appointment traffic · Same date and elapsed time last year.';
  document.querySelectorAll('[data-traffic-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficUnit===trafficUnit)));
  $('trafficPeriodLabel').textContent=trafficUnit==='hours'?'Today · '+trafficFmt(today,{month:'short',day:'numeric'}):trafficDateRange(buckets[0].day,today);
  $('trafficLegend').hidden=personal;
- $('trafficLegend').innerHTML=personal?'':['slow','average','peak'].map(band=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+band+'" aria-hidden="true"></span><span>'+trafficBandLabel(band)+'</span></span>').join('');
- const recordLabel=$('trafficRecord'),chart=$('trafficBars');
+ $('trafficLegend').setAttribute('aria-label',personal?'Traffic bands':'Year-over-year appointment traffic legend');
+ $('trafficLegend').innerHTML=personal?'':'<span class="traffic-legend-item"><span class="traffic-key" data-series="current" aria-hidden="true"></span><span>This year</span></span><span class="traffic-legend-item"><span class="traffic-key" data-series="prior" aria-hidden="true"></span><span>Last year</span></span>';
+ const recordLabel=$('trafficRecord'),chart=$('trafficBars'),comparisonLabel=$('trafficComparison');
+ comparisonLabel.hidden=true;comparisonLabel.innerHTML='';
  recordLabel.hidden=true;recordLabel.removeAttribute('aria-label');
  $('trafficTotalLabel').textContent=personal?'Earned · '+({days:'last 7 days',months:'last 4 weeks'}[trafficUnit]):'Traffic · today';
  $('trafficScopeTotal').textContent='—';
  try{
   const records=personal?trafficPersonalRecords(now):null,record=personal?fetchPersonalBest(trafficUnit,now,records):null;
-  const values=fetchTraffic(trafficScope,buckets,now,first,records),byId=new Map(values.map(v=>[v.id,v]));
+  const comparison=personal?null:trafficCompanyComparison(buckets,now);
+  const values=personal?fetchTraffic(trafficScope,buckets,now,first,records):buckets.map((b,i)=>({id:b.id,band:comparison.pairs[i]?.current.band??null,index:comparison.pairs[i]?.current.index??null,prior:comparison.pairs[i]?.prior??null})),byId=new Map(values.map(v=>[v.id,v]));
   if(personal){
    // The summary totals exactly the displayed time window, independent of selection.
    const total=values.reduce((s,v)=>({earnedCents:s.earnedCents+(v.earnedCents??0),count:s.count+(v.count??0),unknown:s.unknown+(v.unknown??0)}),{earnedCents:0,count:0,unknown:0});
@@ -2137,9 +2188,10 @@ function renderTrafficFlow(){
    if(total.unknown)$('trafficTotalLabel').textContent='Recorded earnings';
   }
   if(!personal){
-   // Aggregate today independently so an appointment spanning hours counts only once.
-   const daily=fetchTraffic(trafficScope,[{id:'daily:'+today,day:today,end:today,begin:480,finish:1440}],now,today)[0];
-   $('trafficScopeTotal').textContent=daily?.band?trafficBandLabel(daily.band):'—';
+   $('trafficScopeTotal').textContent=comparison.currentBand?trafficBandLabel(comparison.currentBand):'—';
+   const status={up:'↑ Above last year',down:'↓ Below last year',equal:'→ Same as last year',unknown:'No comparison yet'}[comparison.direction];
+   comparisonLabel.hidden=false;
+   comparisonLabel.innerHTML='<span>Last year · '+safe(comparison.priorDate)+': <strong>'+safe(trafficBandLabel(comparison.priorBand))+'</strong></span><strong data-direction="'+comparison.direction+'">'+safe(status)+'</strong>';
   }
   const rows=buckets.map(b=>({...b,...trafficBucketState(b,now,first),...byId.get(b.id)}));
   trafficVisibleRows=rows;
@@ -2155,14 +2207,14 @@ function renderTrafficFlow(){
   }
   chart.innerHTML=rows.map((r,i)=>{
    const available=Boolean(r.band),height=available?Math.max(0,Math.min(100,r.index)):0;
-   const fill=height>0?'<span class="traffic-bar-fill" style="--bar-height:'+height+'%"></span>':'';
+   const fill=!personal?trafficCompanyComparisonBar(comparison.pairs[i]?.current,'current')+trafficCompanyComparisonBar(comparison.pairs[i]?.prior,'prior'):height>0?'<span class="traffic-bar-fill" style="--bar-height:'+height+'%"></span>':'';
    const label=trafficUnit==='hours'?r.label.replace(' ',''):r.label;
    return '<button class="traffic-bar" type="button" data-traffic-bar="'+i+'" data-tier="'+(available?r.band:'none')+'" aria-pressed="false" aria-label="'+safe(trafficRowText(r))+'" '+(!available?'disabled':'onclick="selectTrafficBar('+i+')"')+'><span class="traffic-bar-plot" aria-hidden="true">'+(fill||'<span class="'+(available?'traffic-bar-zero':'traffic-bar-unavailable')+'">'+(available?(personal?(r.unknown&&r.unknown===r.count?'—':'0'):'•'):'—')+'</span>')+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(label)+'</span></button>';
   }).join('');
   if(trafficSelected>=0&&rows[trafficSelected]?.band)selectTrafficBar(trafficSelected);
   else{const latest=rows.findLastIndex(r=>r.band);if(latest>=0)selectTrafficBar(latest);else{trafficSelected=-1;$('trafficSelection').textContent='No sample data for this period.'}}
  }catch{
-  trafficVisibleRows=[];trafficSelected=-1;chart.innerHTML='';$('trafficSelection').textContent='';recordLabel.hidden=true;$('trafficError').hidden=false;
+  trafficVisibleRows=[];trafficSelected=-1;chart.innerHTML='';$('trafficSelection').textContent='';recordLabel.hidden=true;comparisonLabel.hidden=true;$('trafficError').hidden=false;
  }
 }
 
