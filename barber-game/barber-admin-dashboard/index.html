@@ -431,7 +431,7 @@ html{scroll-padding-top:70px}
 .traffic-card{--traffic-data:#215d40;--traffic-tint:#e9f3ed;--traffic-outline:#39805a;--traffic-gold:#785619;--traffic-gold-bg:#fbf5e7;--traffic-gold-border:#ead9af;background:#fff;border:1px solid #dfe6df;border-radius:16px;padding:14px;margin:14px 0 20px;color:#18271f;min-width:0}
 .traffic-card h2{font-size:22px;letter-spacing:-.035em;line-height:1.2;margin:0 0 5px}
 .traffic-card .sub{line-height:1.4;margin:0}
-.traffic-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 10px}
+.traffic-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:12px 0 10px}
 .traffic-controls[hidden]{display:none!important}
 .traffic-scope{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9f1eb;border-radius:11px;padding:4px}
 .traffic-controls button,.traffic-scope button{min-height:44px;border:1px solid #dce4de;border-radius:9px;background:#f2f4f1;color:#35483c;font-size:12px;font-weight:750;padding:5px 2px}
@@ -827,14 +827,13 @@ html{scroll-padding-top:70px}
       <button type="button" data-traffic-scope="personal" aria-pressed="true" onclick="setTrafficScope('personal')">Personal</button>
       <button type="button" data-traffic-scope="company" aria-pressed="false" onclick="setTrafficScope('company')">Company</button>
     </div>
-    <div class="traffic-total"><div class="sub" id="trafficTotalLabel">Earned · today</div><strong id="trafficScopeTotal">—</strong></div>
+    <div class="traffic-total"><div class="sub" id="trafficTotalLabel">Earned · last 7 days</div><strong id="trafficScopeTotal">—</strong></div>
   </div>
   <div class="traffic-controls" id="trafficPersonalControls" role="group" aria-label="Personal time period">
-    <button type="button" data-traffic-unit="hours" aria-pressed="true" onclick="setTrafficUnit('hours')">Day</button>
-    <button type="button" data-traffic-unit="days" aria-pressed="false" onclick="setTrafficUnit('days')">Week</button>
+    <button type="button" data-traffic-unit="days" aria-pressed="true" onclick="setTrafficUnit('days')">Week</button>
     <button type="button" data-traffic-unit="months" aria-pressed="false" onclick="setTrafficUnit('months')">Month</button>
   </div>
-  <p class="qa-sr-only" id="trafficChartHelp">Select an interval to see completed service earnings and appointment count. Personal shows today since 8 AM, the last seven days or the current week and three previous weeks. Company traffic is limited to today.</p>
+  <p class="qa-sr-only" id="trafficChartHelp">Select an interval to see completed service earnings and appointment count. Personal shows the last seven dates including today or the current week and three previous weeks. Company traffic is limited to today.</p>
   <div class="traffic-plot" id="trafficPlot" role="region" aria-label="Personal earnings chart" aria-describedby="trafficChartHelp">
     <div class="traffic-bars" id="trafficBars" role="group" aria-label="Time intervals"></div>
   </div>
@@ -1900,8 +1899,8 @@ const careerInsightStages=[
    Backend replacement must authorize scope on the server, return only id/band/index
    and Personal earnedCents, and fetch lifetime completed counts separately. */
 const trafficDayMs=86400000;
-let trafficScope='personal',trafficUnit='hours',trafficSelected=-1,trafficVisibleRows=[];
-let trafficPersonalState={unit:'hours',selected:-1},trafficPersonalWindowKey='';
+let trafficScope='personal',trafficUnit='days',trafficSelected=-1,trafficVisibleRows=[];
+let trafficPersonalState={unit:'days',selected:-1},trafficPersonalWindowKey='';
 const trafficNumber=n=>Number(n).toLocaleString('en-US');
 const trafficDay=iso=>Date.parse(iso+'T00:00:00Z')/trafficDayMs;
 const trafficDate=day=>new Date(day*trafficDayMs);
@@ -1953,15 +1952,11 @@ function trafficBuckets(start,unit){
  return rows;
 }
 // Personal charts end at the current time, not at the end of the calendar period.
-// Day: elapsed 2-hour shop blocks. Week: today plus six prior dates.
+// Week: today plus six prior dates.
 // Month: current Monday–Sunday week (so far) and three preceding full weeks.
-// Existing day/week/month historical bests remain calendar-period records.
+// Existing week/month historical bests remain calendar-period records.
 function trafficPersonalWindow(now,unit){
  const today=now.today;
- if(unit==='hours'){
-  const rows=trafficBuckets(today,'hours').filter(b=>b.begin<=now.minute);
-  return rows.map(b=>({...b,current:b.begin<=now.minute&&now.minute<b.finish}));
- }
  const week=trafficPeriodStart(today,'days'),start=unit==='days'?today-6:week-21;
  const size=unit==='days'?1:7,count=unit==='days'?7:4;
  return Array.from({length:count},(_,i)=>{
@@ -2073,7 +2068,7 @@ function trafficBestDate(record,unit){
  return trafficFmt(record.day,{month:'long',year:'numeric'});
 }
 function setTrafficUnit(unit){
- if(trafficScope!=='personal'||!['hours','days','months'].includes(unit)||unit===trafficUnit)return;
+ if(trafficScope!=='personal'||!['days','months'].includes(unit)||unit===trafficUnit)return;
  trafficUnit=unit;trafficSelected=-1;renderTrafficFlow();
 }
 function setTrafficScope(scope){
@@ -2122,7 +2117,7 @@ function renderTrafficFlow(){
  $('trafficTitle').textContent=personal?'My earnings':'Traffic Flow';
  $('trafficCard').dataset.scope=trafficScope;
  $('trafficPlot').setAttribute('aria-label',personal?'Service earnings chart':'Appointment traffic chart');
- $('trafficChartHelp').textContent=personal?'Select a bar to see earnings and completed appointments. Day shows elapsed intervals since 8 AM; Week shows the last seven dates including today; Month shows the current week and three previous weeks. Personal best is the highest total earned in a calendar day, week or month.':'Select a bar to see its traffic level. Company insights are limited to today.';
+ $('trafficChartHelp').textContent=personal?'Select a bar to see earnings and completed appointments. Week shows the last seven dates including today; Month shows the current week and three previous weeks. Personal best is the highest total earned in a calendar week or month.':'Select a bar to see its traffic level. Company insights are limited to today.';
  $('trafficFootnote').textContent=personal?'Demo service earnings':'Demo data';
  document.querySelectorAll('[data-traffic-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficUnit===trafficUnit)));
  $('trafficPeriodLabel').textContent=trafficUnit==='hours'?'Today · '+trafficFmt(today,{month:'short',day:'numeric'}):trafficDateRange(buckets[0].day,today);
@@ -2130,7 +2125,7 @@ function renderTrafficFlow(){
  $('trafficLegend').innerHTML=personal?'':['slow','average','peak'].map(band=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+band+'" aria-hidden="true"></span><span>'+trafficBandLabel(band)+'</span></span>').join('');
  const recordLabel=$('trafficRecord'),chart=$('trafficBars');
  recordLabel.hidden=true;recordLabel.removeAttribute('aria-label');
- $('trafficTotalLabel').textContent=personal?'Earned · '+({hours:'today',days:'last 7 days',months:'last 4 weeks'}[trafficUnit]):'Traffic · today';
+ $('trafficTotalLabel').textContent=personal?'Earned · '+({days:'last 7 days',months:'last 4 weeks'}[trafficUnit]):'Traffic · today';
  $('trafficScopeTotal').textContent='—';
  try{
   const records=personal?trafficPersonalRecords(now):null,record=personal?fetchPersonalBest(trafficUnit,now,records):null;
@@ -2153,7 +2148,7 @@ function renderTrafficFlow(){
    recordLabel.hidden=false;
    recordLabel.dataset.onChart='false';
    $('trafficRecordValue').textContent=trafficEarnedMoney(record.earnedCents);
-   const bestScope={hours:'day',days:'week',months:'month'}[trafficUnit];
+   const bestScope={days:'week',months:'month'}[trafficUnit];
    $('trafficRecordTitle').textContent='Personal best';
    $('trafficRecordPeriod').textContent=bestScope[0].toUpperCase()+bestScope.slice(1)+' · '+trafficBestDate(record,trafficUnit);
    recordLabel.setAttribute('aria-label','Personal best '+bestScope+' in available history: '+trafficEarnedMoney(record.earnedCents)+' earned · '+trafficBestDate(record,trafficUnit));
@@ -2165,7 +2160,7 @@ function renderTrafficFlow(){
    return '<button class="traffic-bar" type="button" data-traffic-bar="'+i+'" data-tier="'+(available?r.band:'none')+'" aria-pressed="false" aria-label="'+safe(trafficRowText(r))+'" '+(!available?'disabled':'onclick="selectTrafficBar('+i+')"')+'><span class="traffic-bar-plot" aria-hidden="true">'+(fill||'<span class="'+(available?'traffic-bar-zero':'traffic-bar-unavailable')+'">'+(available?(personal?(r.unknown&&r.unknown===r.count?'—':'0'):'•'):'—')+'</span>')+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(label)+'</span></button>';
   }).join('');
   if(trafficSelected>=0&&rows[trafficSelected]?.band)selectTrafficBar(trafficSelected);
-  else{const latest=rows.findLastIndex(r=>r.band);if(latest>=0)selectTrafficBar(latest);else{trafficSelected=-1;$('trafficSelection').textContent=personal&&trafficUnit==='hours'&&now.minute<480?'Today’s earnings start at 8 AM.':'No sample data for this period.'}}
+  else{const latest=rows.findLastIndex(r=>r.band);if(latest>=0)selectTrafficBar(latest);else{trafficSelected=-1;$('trafficSelection').textContent='No sample data for this period.'}}
  }catch{
   trafficVisibleRows=[];trafficSelected=-1;chart.innerHTML='';$('trafficSelection').textContent='';recordLabel.hidden=true;$('trafficError').hidden=false;
  }
