@@ -713,7 +713,9 @@ html{scroll-padding-top:70px}
 .collector-confirm-actions button{min-height:44px}
 .collector-feedback{font-size:12px;font-weight:650;color:var(--ui-action);margin:8px 0;line-height:1.3}
 .collector-feedback:empty{display:none}
-.collector-done{margin-top:15px;width:100%;min-height:48px}
+.collector-done{margin-top:15px;width:100%;min-height:48px;background:var(--ui-brand);color:var(--ui-on-brand)}
+.collector-done:disabled{background:var(--ui-inactive);color:var(--ui-muted);border:1px solid var(--ui-border);opacity:1;cursor:not-allowed}
+.collector-done:disabled[data-submitted="true"]{background:var(--ui-tint);color:var(--ui-action);border-color:var(--ui-open-border)}
 .collector-demo-note{font-size:11px;text-align:center;margin:9px 0 0}
 @media(max-width:360px){.collector-card{padding:10px}.collector-row{column-gap:6px}.collector-avatar{width:32px;height:32px}.collector-avatar-owner{width:42px;height:42px}.collector-person{gap:6px}}
 
@@ -865,7 +867,7 @@ html{scroll-padding-top:70px}
       <div class="collector-confirm-actions"><button class="action secondary" type="button" onclick="cancelCollectorAction()">Cancel</button><button class="action" id="collectorConfirmButton" type="button" onclick="confirmCollectorAction()">Confirm</button></div>
     </div>
     <p id="collectorFeedback" role="status" aria-live="polite" class="collector-feedback"></p>
-    <button type="button" id="collectorDone" class="action collector-done" onclick="go('today',null)">Done</button>
+    <button type="button" id="collectorDone" class="action collector-done" onclick="submitCollectorPayments()" disabled>Submit payments</button>
     <p class="sub collector-demo-note">Demo only · No real payments or account changes.</p>
   </section>
 </main>
@@ -2190,7 +2192,7 @@ function collectorWeekState(now=reupShopDate()){
  }
  // Account activation is independent of a payment and persists across rental weeks.
  if(saved&&Array.isArray(saved.rows)){for(const row of base){const prior=saved.rows.find(b=>b.id===row.id);if(prior&&typeof prior.active==='boolean')row.active=prior.active}}
- return {week:week[0],end:week[6],rows:base};
+ return {week:week[0],end:week[6],rows:base,submittedAt:saved?.week===week[0]&&base.every(b=>b.paid)&&typeof saved.submittedAt==='string'?saved.submittedAt:null};
 }
 function collectorDateLabel(value,withYear=false){
  return new Date(value+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',...(withYear?{year:'numeric'}:{})});
@@ -2203,9 +2205,9 @@ function renderCollector(){
  $('collectorInitials').textContent=collectorInitials(name);
  $('collectorWeek').textContent=collectorDateLabel(state.week,state.week.slice(0,4)!==state.end.slice(0,4))+' – '+collectorDateLabel(state.end,true);
  $('collectorCount').textContent=paid+' of '+state.rows.length+' current';
- $('collectorRemaining').textContent=paid===state.rows.length?'Collection complete':(state.rows.length-paid)+' awaiting payment';
+ $('collectorRemaining').textContent=state.submittedAt?'Collection complete':paid===state.rows.length?'Everyone is current · Ready to submit':(state.rows.length-paid)+' awaiting payment';
  $('collectorProgress').max=state.rows.length;$('collectorProgress').value=paid;
- $('collectorDone').textContent=paid===state.rows.length?'Completed · Done':'Done';
+ const submit=$('collectorDone');submit.disabled=paid!==state.rows.length||Boolean(state.submittedAt);submit.dataset.submitted=String(Boolean(state.submittedAt));submit.textContent=state.submittedAt?'✓ Payments submitted':'Submit payments';
  $('collectorRoster').innerHTML=state.rows.map(b=>'<div class="collector-row"><div class="collector-person"><div class="collector-avatar" aria-hidden="true">'+safe(collectorInitials(b.name))+'</div><div><strong>'+safe(b.name)+'</strong><div class="sub">'+(b.paid?'$300 paid':'$300 due')+'</div></div></div><div class="collector-payment">'+(b.paid?'<span class="collector-paid" data-collector-paid="'+b.id+'"><span aria-hidden="true">✓</span> Current</span>':'<button type="button" class="action secondary" data-collector-pay="'+b.id+'" aria-label="Mark '+safe(b.name)+' paid" onclick="startCollectorAction(&quot;'+b.id+'&quot;,&quot;paid&quot;)">Mark Paid</button>')+'</div><div class="collector-account"><label for="collector-account-'+b.id+'">Account status</label><select id="collector-account-'+b.id+'" aria-label="Account status for '+safe(b.name)+'" data-active="'+b.active+'" onchange="startCollectorAction(&quot;'+b.id+'&quot;,this.value);this.selectedIndex=0"><option value="" selected disabled>'+ (b.active?'Active':'Deactivated')+'</option><option value="activate">Activate</option><option value="deactivate">Deactivate</option></select></div></div>').join('');
 }
 function startCollectorAction(id,action){
@@ -2237,6 +2239,14 @@ function confirmCollectorAction(){
  $('collectorFeedback').textContent=row.name+(action==='paid'?' is current for the week.':row.active?' is now active.':' is now deactivated.');
  const target=$('collector-account-'+id);target?.focus({preventScroll:true});
  if(action==='paid')celebrateCollectorPayment(id);return true;
+}
+function submitCollectorPayments(){
+ if(!collectorPersona||$('collectorPanel').hidden||collectorPending)return false;
+ const state=collectorWeekState();
+ if(state.submittedAt||!state.rows.every(b=>b.paid))return false;
+ state.submittedAt=new Date().toISOString();
+ try{personaStorage.setItem(collectorStorageKey,JSON.stringify(state))}catch{$('collectorFeedback').textContent='Could not submit these demo payments. Try again.';return false}
+ renderCollector();$('collectorFeedback').textContent='All '+state.rows.length+' payments submitted for this week.';return true;
 }
 function celebrateCollectorPayment(id){
  const chip=document.querySelector('[data-collector-paid="'+id+'"]');
