@@ -689,7 +689,18 @@ html{scroll-padding-top:70px}
 .collector-person strong{display:block;overflow-wrap:anywhere;font-size:14px;line-height:1.25}
 .collector-person .sub{font-size:11px;margin-top:3px}
 .collector-payment{text-align:right;justify-self:end;min-width:0}
-.collector-paid{display:inline-flex;align-items:center;gap:5px;background:var(--ui-tint);color:var(--ui-action);border-radius:8px;padding:8px 10px;font-size:12px;font-weight:750}
+.collector-paid{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:92px;background:var(--ui-brand);color:var(--ui-on-brand);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+[data-theme="dark"] .collector-paid{background:#007c4a;color:#fff}
+.collector-paid.is-celebrating{animation:collectorPaidPop .52s cubic-bezier(.2,.75,.32,1.24) both}
+.collector-paid-burst{pointer-events:none;position:absolute;z-index:2;left:50%;bottom:100%;width:0;height:0;color:#805019}
+.collector-paid-burst strong{position:absolute;left:0;bottom:0;display:block;transform:translate(-50%,0);font-size:17px;line-height:1;letter-spacing:-.04em;font-weight:900;color:#805019;white-space:nowrap;text-shadow:0 1px 0 var(--ui-surface);opacity:0;animation:collectorPaidWord 1.05s ease-out both}
+[data-theme="dark"] .collector-paid-burst strong{color:#f7d78e;text-shadow:none}
+.collector-paid-burst i{position:absolute;left:0;bottom:2px;width:5px;height:9px;border-radius:2px;background:#dba83f;opacity:0;animation:collectorPaidSpark .75s ease-out both}
+.collector-paid-burst i:nth-of-type(2n){background:#39a86f}
+@keyframes collectorPaidPop{0%{transform:scale(.88)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes collectorPaidWord{0%{opacity:0;transform:translate(-50%,5px) scale(.75)}21%{opacity:1;transform:translate(-50%,-8px) scale(1.14)}65%{opacity:1;transform:translate(-50%,-14px) scale(1)}100%{opacity:0;transform:translate(-50%,-28px) scale(.95)}}
+@keyframes collectorPaidSpark{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.35)}20%{opacity:1}100%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) rotate(var(--spark-r)) scale(.65)}}
+@media(prefers-reduced-motion:reduce){.collector-paid.is-celebrating{animation:none}.collector-paid-burst{display:none}}
 .collector-payment .action{min-height:44px;font-size:13px;padding:8px 10px;white-space:nowrap}
 .collector-account{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .collector-account label{font-size:11px;font-weight:650;color:var(--ui-muted)}
@@ -2195,7 +2206,7 @@ function renderCollector(){
  $('collectorRemaining').textContent=paid===state.rows.length?'Collection complete':(state.rows.length-paid)+' awaiting payment';
  $('collectorProgress').max=state.rows.length;$('collectorProgress').value=paid;
  $('collectorDone').textContent=paid===state.rows.length?'Completed · Done':'Done';
- $('collectorRoster').innerHTML=state.rows.map(b=>'<div class="collector-row"><div class="collector-person"><div class="collector-avatar" aria-hidden="true">'+safe(collectorInitials(b.name))+'</div><div><strong>'+safe(b.name)+'</strong><div class="sub">'+(b.paid?'$300 paid':'$300 due')+'</div></div></div><div class="collector-payment">'+(b.paid?'<span class="collector-paid"><span aria-hidden="true">✓</span> Current</span>':'<button type="button" class="action secondary" data-collector-pay="'+b.id+'" aria-label="Mark '+safe(b.name)+' paid" onclick="startCollectorAction(&quot;'+b.id+'&quot;,&quot;paid&quot;)">Mark Paid</button>')+'</div><div class="collector-account"><label for="collector-account-'+b.id+'">Account status</label><select id="collector-account-'+b.id+'" aria-label="Account status for '+safe(b.name)+'" data-active="'+b.active+'" onchange="startCollectorAction(&quot;'+b.id+'&quot;,this.value);this.selectedIndex=0"><option value="" selected disabled>'+ (b.active?'Active':'Deactivated')+'</option><option value="activate">Activate</option><option value="deactivate">Deactivate</option></select></div></div>').join('');
+ $('collectorRoster').innerHTML=state.rows.map(b=>'<div class="collector-row"><div class="collector-person"><div class="collector-avatar" aria-hidden="true">'+safe(collectorInitials(b.name))+'</div><div><strong>'+safe(b.name)+'</strong><div class="sub">'+(b.paid?'$300 paid':'$300 due')+'</div></div></div><div class="collector-payment">'+(b.paid?'<span class="collector-paid" data-collector-paid="'+b.id+'"><span aria-hidden="true">✓</span> Current</span>':'<button type="button" class="action secondary" data-collector-pay="'+b.id+'" aria-label="Mark '+safe(b.name)+' paid" onclick="startCollectorAction(&quot;'+b.id+'&quot;,&quot;paid&quot;)">Mark Paid</button>')+'</div><div class="collector-account"><label for="collector-account-'+b.id+'">Account status</label><select id="collector-account-'+b.id+'" aria-label="Account status for '+safe(b.name)+'" data-active="'+b.active+'" onchange="startCollectorAction(&quot;'+b.id+'&quot;,this.value);this.selectedIndex=0"><option value="" selected disabled>'+ (b.active?'Active':'Deactivated')+'</option><option value="activate">Activate</option><option value="deactivate">Deactivate</option></select></div></div>').join('');
 }
 function startCollectorAction(id,action){
  if(!collectorPersona||$('collectorPanel').hidden||!['paid','activate','deactivate'].includes(action))return false;
@@ -2224,7 +2235,19 @@ function confirmCollectorAction(){
  try{personaStorage.setItem(collectorStorageKey,JSON.stringify(state))}catch{$('collectorFeedback').textContent='Could not save this demo change. Try again.';return false}
  collectorPending=null;$('collectorConfirm').hidden=true;renderCollector();
  $('collectorFeedback').textContent=row.name+(action==='paid'?' is current for the week.':row.active?' is now active.':' is now deactivated.');
- const target=action==='paid'?$('collector-account-'+id):$('collector-account-'+id);target?.focus({preventScroll:true});return true;
+ const target=$('collector-account-'+id);target?.focus({preventScroll:true});
+ if(action==='paid')celebrateCollectorPayment(id);return true;
+}
+function celebrateCollectorPayment(id){
+ const chip=document.querySelector('[data-collector-paid="'+id+'"]');
+ if(!chip)return;
+ chip.scrollIntoView({block:'nearest',behavior:'auto'});
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ chip.classList.add('is-celebrating');
+ const burst=document.createElement('span');burst.className='collector-paid-burst';burst.setAttribute('aria-hidden','true');
+ burst.innerHTML='<strong>PAID!</strong>'+[[-32,-15,-55],[-20,-35,-25],[0,-37,8],[20,-35,27],[32,-15,55]].map(([x,y,r])=>'<i style="--spark-x:'+x+'px;--spark-y:'+y+'px;--spark-r:'+r+'deg"></i>').join('');
+ chip.appendChild(burst);
+ setTimeout(()=>{burst.remove();chip.classList.remove('is-celebrating')},1120);
 }
 
 function field(label,name,value='',type='text'){return '<label for="f_'+name+'">'+label+'</label><input id="f_'+name+'" name="'+name+'" type="'+type+'" value="'+safe(value)+'" required>'}
