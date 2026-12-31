@@ -1900,7 +1900,8 @@ function trafficCompanyRecords(first,last,now){
   const weekday=trafficDate(day).getUTCDay(),factor=[.56,.68,.88,1,1.05,1.22,1.36][weekday];
   const cutoff=day===now.today?now.minute:1440;
   for(let begin=480;begin<cutoff;begin+=30){
-   const wave=[4,12,19,24,28,30,29,26,25,22,18,13,8,5,3,1][Math.floor((begin-480)/60)];
+   // Demo only: build toward a late-morning rush, then taper through the afternoon.
+   const wave=[420,570,1120,920,340,220,120,90,65,52,45,34,25,18,10,6][Math.floor((begin-480)/60)];
    const seed=(Math.imul(day+17,1103515245)^Math.imul(begin+11,12345))>>>0;
    const quantity=Math.max(0,Math.round(wave*factor*(.78+(seed%45)/100)/2));
    const finish=Math.min(1440,cutoff,begin+(seed%3===0?90:45));
