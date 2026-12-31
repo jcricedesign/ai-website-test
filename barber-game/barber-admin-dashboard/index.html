@@ -128,7 +128,10 @@
 .goal-panel-card{border:1px solid #e0e6df;border-radius:16px;padding:16px;margin:14px 0;background:#fff;min-width:0}
 .goal-panel-card .goal-card-label{font-size:13px;line-height:1.4;color:#65746c;font-weight:650}
 .goal-panel-card h3{font-size:17px;line-height:1.3;margin:0}
-.goal-panel-card .goal-target-amount{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.035em;margin:7px 0 18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.goal-panel-card .goal-target-amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;font-size:clamp(23px,5.6vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.035em;margin:7px 0 18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--ui-text)}
+.goal-panel-card .goal-recorded-amount{color:var(--ui-action)}
+.goal-panel-card .goal-target-value{color:var(--ui-text)}
+.goal-panel-card .goal-progress-slash{color:var(--ui-text);font-weight:500}
 .goal-panel-card .goal-progress-heading{font-size:14px;margin-bottom:6px}
 .goal-panel-card progress{display:block;margin:0 0 8px;height:10px;accent-color:#007c4a}
 .goal-panel-card .sub{line-height:1.5;margin:6px 0 0;font-size:13px}
@@ -139,13 +142,10 @@
 .goal-next-card .goal-metrics .sub{color:#215b3e;font-weight:650;margin:0}
 .goal-panel-card label{font-size:13px}
 .goal-panel-card .goal-error:empty{display:none}
-.goal-panel-card .goal-tip-actions{margin-top:14px;padding-top:14px;border-top:1px solid #e0e6df}
-.goal-panel-card #goalTipHelp{flex:0 0 100%;margin:0 0 2px}
 [data-theme="dark"] .goal-panel-card{background:var(--dark-surface);border-color:var(--dark-line)}
 [data-theme="dark"] .goal-next-card{background:var(--dark-tint)}
 [data-theme="dark"] .goal-panel-card .goal-card-label{color:var(--dark-muted)}
 [data-theme="dark"] :is(.goal-panel-card .goal-achieved,.goal-next-card .goal-metrics strong,.goal-next-card .goal-metrics .sub){color:var(--dark-green)}
-[data-theme="dark"] .goal-panel-card .goal-tip-actions{border-color:var(--dark-line)}
 
 /* Compact Home attribution */
 .home-attribution{display:flex;justify-content:center;padding:6px 0 2px;text-align:center;color:#000}
@@ -256,7 +256,7 @@ html{scroll-padding-top:70px}
 #appointmentRevenue{font-variant-numeric:tabular-nums;overflow-x:visible;overflow-y:clip}
 #appointmentRevenueValue{font:inherit;letter-spacing:inherit;color:inherit;margin:0;transform-origin:50% 100%}
 #appointmentRevenueAccessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
-.metric span{font-size:11px;color:#5d6b62;display:block;margin-top:5px}.section{margin:0 0 28px;scroll-margin-top:16px}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.heading h2{font-size:23px;letter-spacing:-.04em;margin:0}.action{background:#215b3e;color:white;border:0;border-radius:12px;min-height:46px;padding:0 17px;font-weight:750;font-size:14px}.action.secondary{background:#e9f1e9;color:#1b583b}.action.ghost{background:#fff;color:#2a6548;border:1px solid #cdded0}.action.danger,.settings-list .settings-logout{background:#fce9e7;color:#982e28}.action.block-client-danger{background:#b42318;color:#fff;border:1px solid #b42318}.action.block-client-danger:hover{background:#921c14;color:#fff}.action.block-client-danger:active{background:#7e1812}.card{background:#fff;border:1px solid #e0e6df;border-radius:18px;padding:16px;margin:9px 0}.cardtitle{font-weight:750;font-size:16px;margin-bottom:5px}.sub{font-size:12px;color:#65746c}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.stack{display:grid;gap:9px}.time{font-size:13px;font-weight:800;color:#276648;min-width:76px}.listrow{display:flex;gap:13px;align-items:center;padding:12px 0;border-bottom:1px solid #e7ece7}.listrow:last-child{border:0}.minibutton{border:1px solid #d4e0d4;color:#215d40;background:white;border-radius:11px;min-height:44px;min-width:44px;padding:0 12px;font-weight:700}.weekday{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7ebe6;padding:11px 0;gap:12px}.weekday:last-child{border:0}.weekday span{font-size:13px;color:#65736a}.notice{background:#edf3ed;border:1px solid #dce8df;border-radius:14px;padding:13px 15px;font-size:13px;line-height:1.5}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dbe3d9;display:flex;justify-content:center;z-index:5;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}.navinside{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;width:100%;gap:4px}.navinside button{border:0;border-radius:12px;background:transparent;color:#68786d;min-height:58px;font-size:11px;font-weight:700}.navinside button.active{background:#eaf2eb;color:#215d40}.navinside svg{display:block;margin:0 auto 4px;width:23px;height:23px}.veil{position:fixed;inset:0;background:#0f1b14a6;z-index:10;display:none}.veil.open{display:block}.sheet{position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:24px 24px 0 0;padding:12px 20px calc(22px + env(safe-area-inset-bottom));max-width:560px;margin:auto;max-height:89dvh;overflow:auto;box-shadow:0 -15px 50px #101b182b}.handle{background:#cbd4cd;width:42px;height:5px;border-radius:9px;margin:0 auto 18px}.sheet h2{font-size:25px;letter-spacing:-.04em;margin:0 0 16px}.sheet label{display:block;font-size:13px;font-weight:750;margin:14px 0 7px}.sheet input,.sheet select,.sheet textarea{display:block;width:100%;border:1px solid #b9c8bd;background:#fff;color:#1a2c20;border-radius:12px;padding:13px;min-height:52px;font-size:16px}.sheet textarea{min-height:95px}.stepper{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center}.stepper input{text-align:center;font-variant-numeric:tabular-nums}.stepper-btn{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;border:1px solid #b9c8bd;background:#e9f1e9;color:#174b33;font-size:28px;font-weight:750;line-height:1;touch-action:manipulation}.stepper-btn:active{background:#d4e6d7}.stepper-btn:focus-visible{outline:3px solid #276f50;outline-offset:3px}.booking-service-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:11px 0 3px}.booking-service-option{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:68px;padding:12px;border:1.5px solid #b9cdbd;border-radius:13px;background:#fff;color:#254d36;text-align:left;font:inherit;font-size:14px;font-weight:750;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}.booking-service-option small{font-size:12px;color:#617568;font-weight:600}.booking-service-option[aria-checked="true"]{background:#245b3f;color:#fff;border-color:#245b3f}.booking-service-option[aria-checked="true"] small{color:#ecf6ed}.booking-service-option:focus-visible{outline:3px solid #276f50;outline-offset:3px}.appointment-slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}.appointment-slot{min-height:66px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1.5px solid #bbcebf;border-radius:13px;background:#fff;color:#23583c;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation}.appointment-slot small{font-size:11px;font-weight:700}.appointment-slot.is-selected{background:#245d41;border-color:#245d41;color:white}.appointment-slot.is-booked,.appointment-slot.is-blocked,.appointment-slot.is-unavailable{background:#ebefea;color:#65736a;border-color:#dbe2d9;cursor:not-allowed}.appointment-slot.is-booked{background:#e8e8e8}.appointment-slot.is-blocked{background:#f1e8dc;color:#84633e}.appointment-slot:focus-visible{outline:3px solid #276f50;outline-offset:3px}.appointment-calendar{border:1px solid #dae5db;background:#f9fbf8;padding:14px;border-radius:14px;margin-top:18px}.appointment-calendar h3{font-size:16px;margin:0 0 5px}.appointment-summary{font-size:13px;line-height:1.5;color:#516657;margin:12px 0}.appointment-selected{background:#e7f3e9;color:#235b3b;border-radius:11px;padding:12px;font-size:13px;font-weight:800}.slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}.slot-tile{min-height:64px;border:1.5px solid #b9cdbb;border-radius:13px;background:#fff;color:#24543a;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;touch-action:manipulation}.slot-tile small{font-weight:600;font-size:11px}.slot-tile.is-blocked{background:#275b41;color:white;border-color:#275b41}.slot-tile.is-booked{background:#e8eae7;color:#747d76;border-color:#d7dbd6;cursor:not-allowed}.slot-tile:focus-visible{outline:3px solid #276f50;outline-offset:3px}.slot-legend{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0 8px;font-size:12px;color:#4c6252}.slot-legend span{display:inline-flex;align-items:center;gap:6px}.slot-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid #b9cdbb;background:#fff}.slot-legend .selected i{background:#275b41;border-color:#275b41}.slot-legend .occupied i{background:#e8eae7;border-color:#d7dbd6}.time-picker{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center}.time-picker .stepper-btn{height:56px;width:56px;font-size:29px}.time-value{display:grid;place-items:center;min-height:56px;border:1px solid #b9c8bd;background:#f8fbf7;border-radius:12px;color:#1e3526;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.time-picker:has(button:disabled){opacity:.5}.time-picker button:disabled{cursor:not-allowed}.sheetfooter{display:flex;gap:9px;margin-top:22px}.sheetfooter button{flex:1;min-height:52px}.toast{position:fixed;z-index:20;bottom:100px;left:50%;transform:translateX(-50%);background:#173d2b;color:white;border-radius:14px;padding:13px 20px;font-size:13px;box-shadow:0 8px 22px #192f2440;display:none;max-width:90%;white-space:nowrap}.block-tools{display:flex;gap:8px;flex-wrap:wrap}.block-banner{font-size:12px;line-height:1.5;background:#f8f0e9;color:#704434;border-radius:12px;padding:12px;margin-top:12px}.blocked-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #e5ebe4}.blocked-row strong{font-size:14px}.appointment-completed{background:#f5f7f5;margin-inline:-8px;padding-inline:8px}.ack-gate{position:fixed;inset:0;z-index:50;background:#f0f4ee;display:none;overflow:auto;overscroll-behavior:contain;padding:24px 16px env(safe-area-inset-bottom)}.ack-gate.active{display:grid;place-items:center}.ack-panel{width:min(100%,560px);background:white;border:1px solid #d4e2d5;border-radius:24px;padding:clamp(22px,5vw,36px);box-shadow:0 18px 60px #1b382730}.ack-eyebrow{font-size:11px;font-weight:850;letter-spacing:.12em;color:#276143;text-transform:uppercase}.ack-panel h1{font-size:clamp(28px,6vw,36px);line-height:1.1;letter-spacing:-.04em;margin:10px 0}.ack-subject{font-size:20px;font-weight:800;margin:20px 0 12px}.ack-meta{font-size:13px;color:#5c7061;display:flex;justify-content:space-between;gap:12px}.ack-message{font-size:16px;line-height:1.7;white-space:pre-wrap;padding:16px 0 22px;border-bottom:1px solid #dfe7df}.ack-confirm{display:flex;align-items:center;gap:12px;cursor:pointer;margin:22px 0 20px;font-size:15px;font-weight:750;line-height:1.5}.ack-confirm input{width:26px;height:26px;flex:none;accent-color:#245b40}.ack-continue{display:block;width:100%;min-height:54px;background:#245b40;border:0;border-radius:12px;color:white;font:inherit;font-size:15px;font-weight:800;cursor:pointer}.ack-continue:disabled{background:#bac8bd;color:#56675a;cursor:not-allowed}.ack-panel .ack-note{font-size:12px;color:#6e7a71;line-height:1.5;margin:14px 0 0}.voucher-card{display:flex;align-items:center;gap:14px;border:1px solid #b8d0bd;border-radius:17px;background:#edf5ed;padding:17px;margin-top:17px}.voucher-symbol{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:13px;background:#d4e7d7;color:#205a3d;font-size:25px;font-weight:800}.voucher-info{flex:1;min-width:0}.voucher-info strong{display:block;font-size:17px;color:#183923;line-height:1.25}.voucher-info span{display:block;font-size:12px;color:#536b58;margin-top:5px;line-height:1.4}.voucher-card .minibutton{font-size:13px;white-space:nowrap}.message-card{display:block;text-align:left;width:100%;border:1px solid #dce5db;border-radius:14px;background:white;padding:16px;margin:9px 0;min-height:88px;color:inherit;font:inherit;cursor:pointer}.message-card:hover{background:#f5f9f5;border-color:#abc4af}.message-card .message-subject{font-size:16px;font-weight:800;display:block}.message-card .message-meta{color:#617368;font-size:12px;display:flex;justify-content:space-between;gap:10px;margin-top:6px}.message-card .message-preview{font-size:13px;color:#536558;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px}.message-card.unread{border-left:4px solid #246343}.message-body{white-space:pre-wrap;font-size:15px;line-height:1.6;color:#283f31}.message-empty{padding:19px 15px;background:#f2f7f1;border-radius:13px;font-size:14px;color:#526759}.client-search{width:100%;min-height:52px;border:1px solid #b9c8bd;border-radius:12px;padding:12px 14px;font-size:16px}.client-choice{display:flex;gap:12px;align-items:center;border:1px solid #d4e0d4;border-radius:13px;padding:12px;margin:9px 0;min-height:72px;cursor:pointer;background:#fff}.client-choice:has(input:checked){border:2px solid #245b40;background:#eef5ef;padding:11px}.client-choice input{width:22px!important;min-width:22px;min-height:22px!important;height:22px!important;margin:0;accent-color:#245b40}.client-choice-content{min-width:0;display:grid;gap:3px}.client-choice-content strong{font-size:15px}.client-choice-content span{font-size:12px;color:#54675b;overflow-wrap:anywhere}.client-choice-count{font-size:12px;color:#5c6e60;margin:10px 0}.client-preview{margin:15px 0 0}.client-detail-head{display:flex;align-items:center;gap:14px;padding:6px 0 16px}.client-avatar{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#dce9df;color:#1e5739;font-size:20px;font-weight:800;flex:none}.detail-pair{padding:13px 0;border-top:1px solid #e5ebe4}.detail-pair .sub{display:block;margin-bottom:5px}.detail-pair strong{display:block;font-size:16px}.blocked-tag{font-size:11px;color:#994b3c;font-weight:700}.history-tabs{display:flex;flex-wrap:wrap;align-items:stretch;gap:0 18px;margin:4px 0 6px}
+.metric span{font-size:11px;color:#5d6b62;display:block;margin-top:5px}.section{margin:0 0 28px;scroll-margin-top:16px}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.heading h2{font-size:23px;letter-spacing:-.04em;margin:0}.action{background:#215b3e;color:white;border:0;border-radius:12px;min-height:46px;padding:0 17px;font-weight:750;font-size:14px}.action.secondary{background:#e9f1e9;color:#1b583b}.action.ghost{background:#fff;color:#2a6548;border:1px solid #cdded0}.action.danger,.settings-list .settings-logout{background:#fce9e7;color:#982e28}.action.block-client-danger{background:#b42318;color:#fff;border:1px solid #b42318}.action.block-client-danger:hover{background:#921c14;color:#fff}.action.block-client-danger:active{background:#7e1812}.card{background:#fff;border:1px solid #e0e6df;border-radius:18px;padding:16px;margin:9px 0}.cardtitle{font-weight:750;font-size:16px;margin-bottom:5px}.sub{font-size:12px;color:#65746c}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.stack{display:grid;gap:9px}.time{font-size:13px;font-weight:800;color:#276648;min-width:76px}.listrow{display:flex;gap:13px;align-items:center;padding:12px 0;border-bottom:1px solid #e7ece7}.listrow:last-child{border:0}.minibutton{border:1px solid #d4e0d4;color:#215d40;background:white;border-radius:11px;min-height:44px;min-width:44px;padding:0 12px;font-weight:700}.weekday{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7ebe6;padding:11px 0;gap:12px}.weekday:last-child{border:0}.weekday span{font-size:13px;color:#65736a}.notice{background:#edf3ed;border:1px solid #dce8df;border-radius:14px;padding:13px 15px;font-size:13px;line-height:1.5}.bottom{position:fixed;bottom:0;left:0;right:0;background:#111412;border-top:1px solid #111412;display:flex;justify-content:center;z-index:5;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}.navinside{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;width:100%;gap:4px}.navinside button{border:0;border-radius:12px;background:transparent;color:#fff;min-height:58px;font-size:11px;font-weight:750}.navinside button.active{background:#007c4a;color:#fff}.navinside button:focus-visible{outline:2px solid #fff;outline-offset:2px}.navinside svg{display:block;margin:0 auto 4px;width:24px;height:24px;stroke-width:2.2}.veil{position:fixed;inset:0;background:#0f1b14a6;z-index:10;display:none}.veil.open{display:block}.sheet{position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:24px 24px 0 0;padding:12px 20px calc(22px + env(safe-area-inset-bottom));max-width:560px;margin:auto;max-height:89dvh;overflow:auto;box-shadow:0 -15px 50px #101b182b}.handle{background:#cbd4cd;width:42px;height:5px;border-radius:9px;margin:0 auto 18px}.sheet h2{font-size:25px;letter-spacing:-.04em;margin:0 0 16px}.sheet label{display:block;font-size:13px;font-weight:750;margin:14px 0 7px}.sheet input,.sheet select,.sheet textarea{display:block;width:100%;border:1px solid #b9c8bd;background:#fff;color:#1a2c20;border-radius:12px;padding:13px;min-height:52px;font-size:16px}.sheet textarea{min-height:95px}.stepper{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center}.stepper input{text-align:center;font-variant-numeric:tabular-nums}.stepper-btn{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;border:1px solid #b9c8bd;background:#e9f1e9;color:#174b33;font-size:28px;font-weight:750;line-height:1;touch-action:manipulation}.stepper-btn:active{background:#d4e6d7}.stepper-btn:focus-visible{outline:3px solid #276f50;outline-offset:3px}.booking-service-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:11px 0 3px}.booking-service-option{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:68px;padding:12px;border:1.5px solid #b9cdbd;border-radius:13px;background:#fff;color:#254d36;text-align:left;font:inherit;font-size:14px;font-weight:750;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}.booking-service-option small{font-size:12px;color:#617568;font-weight:600}.booking-service-option[aria-checked="true"]{background:#245b3f;color:#fff;border-color:#245b3f}.booking-service-option[aria-checked="true"] small{color:#ecf6ed}.booking-service-option:focus-visible{outline:3px solid #276f50;outline-offset:3px}.appointment-slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}.appointment-slot{min-height:66px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1.5px solid #bbcebf;border-radius:13px;background:#fff;color:#23583c;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation}.appointment-slot small{font-size:11px;font-weight:700}.appointment-slot.is-selected{background:#245d41;border-color:#245d41;color:white}.appointment-slot.is-booked,.appointment-slot.is-blocked,.appointment-slot.is-unavailable{background:#ebefea;color:#65736a;border-color:#dbe2d9;cursor:not-allowed}.appointment-slot.is-booked{background:#e8e8e8}.appointment-slot.is-blocked{background:#f1e8dc;color:#84633e}.appointment-slot:focus-visible{outline:3px solid #276f50;outline-offset:3px}.appointment-calendar{border:1px solid #dae5db;background:#f9fbf8;padding:14px;border-radius:14px;margin-top:18px}.appointment-calendar h3{font-size:16px;margin:0 0 5px}.appointment-summary{font-size:13px;line-height:1.5;color:#516657;margin:12px 0}.appointment-selected{background:#e7f3e9;color:#235b3b;border-radius:11px;padding:12px;font-size:13px;font-weight:800}.slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}.slot-tile{min-height:64px;border:1.5px solid #b9cdbb;border-radius:13px;background:#fff;color:#24543a;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;touch-action:manipulation}.slot-tile small{font-weight:600;font-size:11px}.slot-tile.is-blocked{background:#275b41;color:white;border-color:#275b41}.slot-tile.is-booked{background:#e8eae7;color:#747d76;border-color:#d7dbd6;cursor:not-allowed}.slot-tile:focus-visible{outline:3px solid #276f50;outline-offset:3px}.slot-legend{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0 8px;font-size:12px;color:#4c6252}.slot-legend span{display:inline-flex;align-items:center;gap:6px}.slot-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid #b9cdbb;background:#fff}.slot-legend .selected i{background:#275b41;border-color:#275b41}.slot-legend .occupied i{background:#e8eae7;border-color:#d7dbd6}.time-picker{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center}.time-picker .stepper-btn{height:56px;width:56px;font-size:29px}.time-value{display:grid;place-items:center;min-height:56px;border:1px solid #b9c8bd;background:#f8fbf7;border-radius:12px;color:#1e3526;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.time-picker:has(button:disabled){opacity:.5}.time-picker button:disabled{cursor:not-allowed}.sheetfooter{display:flex;gap:9px;margin-top:22px}.sheetfooter button{flex:1;min-height:52px}.toast{position:fixed;z-index:20;bottom:100px;left:50%;transform:translateX(-50%);background:#173d2b;color:white;border-radius:14px;padding:13px 20px;font-size:13px;box-shadow:0 8px 22px #192f2440;display:none;max-width:90%;white-space:nowrap}.block-tools{display:flex;gap:8px;flex-wrap:wrap}.block-banner{font-size:12px;line-height:1.5;background:#f8f0e9;color:#704434;border-radius:12px;padding:12px;margin-top:12px}.blocked-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #e5ebe4}.blocked-row strong{font-size:14px}.appointment-completed{background:#f5f7f5;margin-inline:-8px;padding-inline:8px}.ack-gate{position:fixed;inset:0;z-index:50;background:#f0f4ee;display:none;overflow:auto;overscroll-behavior:contain;padding:24px 16px env(safe-area-inset-bottom)}.ack-gate.active{display:grid;place-items:center}.ack-panel{width:min(100%,560px);background:white;border:1px solid #d4e2d5;border-radius:24px;padding:clamp(22px,5vw,36px);box-shadow:0 18px 60px #1b382730}.ack-eyebrow{font-size:11px;font-weight:850;letter-spacing:.12em;color:#276143;text-transform:uppercase}.ack-panel h1{font-size:clamp(28px,6vw,36px);line-height:1.1;letter-spacing:-.04em;margin:10px 0}.ack-subject{font-size:20px;font-weight:800;margin:20px 0 12px}.ack-meta{font-size:13px;color:#5c7061;display:flex;justify-content:space-between;gap:12px}.ack-message{font-size:16px;line-height:1.7;white-space:pre-wrap;padding:16px 0 22px;border-bottom:1px solid #dfe7df}.ack-confirm{display:flex;align-items:center;gap:12px;cursor:pointer;margin:22px 0 20px;font-size:15px;font-weight:750;line-height:1.5}.ack-confirm input{width:26px;height:26px;flex:none;accent-color:#245b40}.ack-continue{display:block;width:100%;min-height:54px;background:#245b40;border:0;border-radius:12px;color:white;font:inherit;font-size:15px;font-weight:800;cursor:pointer}.ack-continue:disabled{background:#bac8bd;color:#56675a;cursor:not-allowed}.ack-panel .ack-note{font-size:12px;color:#6e7a71;line-height:1.5;margin:14px 0 0}.voucher-card{display:flex;align-items:center;gap:14px;border:1px solid #b8d0bd;border-radius:17px;background:#edf5ed;padding:17px;margin-top:17px}.voucher-symbol{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:13px;background:#d4e7d7;color:#205a3d;font-size:25px;font-weight:800}.voucher-info{flex:1;min-width:0}.voucher-info strong{display:block;font-size:17px;color:#183923;line-height:1.25}.voucher-info span{display:block;font-size:12px;color:#536b58;margin-top:5px;line-height:1.4}.voucher-card .minibutton{font-size:13px;white-space:nowrap}.message-card{display:block;text-align:left;width:100%;border:1px solid #dce5db;border-radius:14px;background:white;padding:16px;margin:9px 0;min-height:88px;color:inherit;font:inherit;cursor:pointer}.message-card:hover{background:#f5f9f5;border-color:#abc4af}.message-card .message-subject{font-size:16px;font-weight:800;display:block}.message-card .message-meta{color:#617368;font-size:12px;display:flex;justify-content:space-between;gap:10px;margin-top:6px}.message-card .message-preview{font-size:13px;color:#536558;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px}.message-card.unread{border-left:4px solid #246343}.message-body{white-space:pre-wrap;font-size:15px;line-height:1.6;color:#283f31}.message-empty{padding:19px 15px;background:#f2f7f1;border-radius:13px;font-size:14px;color:#526759}.client-search{width:100%;min-height:52px;border:1px solid #b9c8bd;border-radius:12px;padding:12px 14px;font-size:16px}.client-choice{display:flex;gap:12px;align-items:center;border:1px solid #d4e0d4;border-radius:13px;padding:12px;margin:9px 0;min-height:72px;cursor:pointer;background:#fff}.client-choice:has(input:checked){border:2px solid #245b40;background:#eef5ef;padding:11px}.client-choice input{width:22px!important;min-width:22px;min-height:22px!important;height:22px!important;margin:0;accent-color:#245b40}.client-choice-content{min-width:0;display:grid;gap:3px}.client-choice-content strong{font-size:15px}.client-choice-content span{font-size:12px;color:#54675b;overflow-wrap:anywhere}.client-choice-count{font-size:12px;color:#5c6e60;margin:10px 0}.client-preview{margin:15px 0 0}.client-detail-head{display:flex;align-items:center;gap:14px;padding:6px 0 16px}.client-avatar{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#dce9df;color:#1e5739;font-size:20px;font-weight:800;flex:none}.detail-pair{padding:13px 0;border-top:1px solid #e5ebe4}.detail-pair .sub{display:block;margin-bottom:5px}.detail-pair strong{display:block;font-size:16px}.blocked-tag{font-size:11px;color:#994b3c;font-weight:700}.history-tabs{display:flex;flex-wrap:wrap;align-items:stretch;gap:0 18px;margin:4px 0 6px}
 .history-tab{min-height:44px;min-width:44px;white-space:nowrap;padding:0 2px;border:0;border-bottom:3px solid transparent;background:transparent;color:#53675a;font-size:14px;line-height:1.25;font-weight:650;border-radius:0}
 .history-tab[aria-pressed=true]{color:#007c4a;border-bottom-color:#007c4a;font-weight:750}
 .history-tab:hover{color:#007c4a}
@@ -309,7 +309,7 @@ html{scroll-padding-top:70px}
 :root[data-theme="dark"]{color-scheme:dark;--dark-bg:#101714;--dark-shell:#18221d;--dark-surface:#202d26;--dark-raised:#293930;--dark-line:#40534a;--dark-text:#edf4ef;--dark-muted:#b5c5bb;--dark-green:#9bd9b5;--dark-tint:#304b3c;color:var(--dark-text);background:var(--dark-bg)}
 [data-theme="dark"] body{background:var(--dark-bg)}
 [data-theme="dark"] :is(.shell,.ack-gate){background:var(--dark-shell);color:var(--dark-text)}
-[data-theme="dark"] :is(.card,.metric,.sheet,.bottom,.ack-panel,.compact-section>.heading,.message-card,.more-action,.shop-result,.appointment-calendar,.client-choice){background:var(--dark-surface);border-color:var(--dark-line);color:var(--dark-text);box-shadow:none}
+[data-theme="dark"] :is(.card,.metric,.sheet,.ack-panel,.compact-section>.heading,.message-card,.more-action,.shop-result,.appointment-calendar,.client-choice){background:var(--dark-surface);border-color:var(--dark-line);color:var(--dark-text);box-shadow:none}
 [data-theme="dark"] :is(.top,.listrow,.weekday,.historyrow,.detail-pair,.customer-directory-row,.payment-summary,.more-action,footer,.ack-confirm,.sheethead,.sheetfooter){border-color:var(--dark-line)!important}
 [data-theme="dark"] hr{border-color:var(--dark-line)!important}
 [data-theme="dark"] :is(.section-heading-toggle,.section-toggle-summary,.client-name,.time-value,.message-body){color:var(--dark-text)}
@@ -335,8 +335,8 @@ html{scroll-padding-top:70px}
 [data-theme="dark"] .action.block-client-danger{color:#fff}
 [data-theme="dark"] :is(.metric-button:hover,.message-card:hover,.customer-directory-row:hover,.customer-directory-row:focus-visible,.settings-list .more-action:hover){background:var(--dark-raised)}
 [data-theme="dark"] .settings-list .settings-logout:hover,[data-theme="dark"] .action.danger:hover{background:#623231;color:#f6aaa5}
-[data-theme="dark"] .navinside button{color:var(--dark-muted)}
-[data-theme="dark"] .navinside button.active{background:var(--dark-tint);color:var(--dark-green)}
+[data-theme="dark"] .navinside button{color:#fff}
+[data-theme="dark"] .navinside button.active{background:#007c4a;color:#fff}
 [data-theme="dark"] .handle{background:var(--dark-line)}
 [data-theme="dark"] .reup-card{background:#21352a;border-color:#456650}
 [data-theme="dark"] .reup-day{background:var(--dark-raised);border-color:var(--dark-line);color:var(--dark-text)}
@@ -422,49 +422,48 @@ html{scroll-padding-top:70px}
 .sub,.photo-hint,.section-toggle-summary{font-size:13px}
 @media(max-width:360px){.metric{padding:14px 8px}.pill{padding:4px 6px}}
 
-/* Traffic Flow: fully visible, tap-selectable pixel chart. */
-.traffic-card{background:#fff;border:1px solid #dfe6df;border-radius:16px;padding:14px;margin:14px 0 20px;color:#18271f;min-width:0}
+/* Traffic Flow: fully visible, tap-selectable gradient bars. */
+.traffic-card{--traffic-data:#215d40;--traffic-tint:#e9f3ed;--traffic-outline:#39805a;--traffic-gold:#785619;--traffic-gold-bg:#fbf5e7;--traffic-gold-border:#ead9af;background:#fff;border:1px solid #dfe6df;border-radius:16px;padding:14px;margin:14px 0 20px;color:#18271f;min-width:0}
 .traffic-card h2{font-size:22px;letter-spacing:-.035em;line-height:1.2;margin:0 0 5px}
 .traffic-card .sub{line-height:1.4;margin:0}
-.traffic-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0 10px}
+.traffic-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 10px}
+.traffic-controls[hidden]{display:none!important}
 .traffic-scope{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9f1eb;border-radius:11px;padding:4px}
 .traffic-controls button,.traffic-scope button{min-height:44px;border:1px solid #dce4de;border-radius:9px;background:#f2f4f1;color:#35483c;font-size:12px;font-weight:750;padding:5px 2px}
 .traffic-scope button{border:0;background:transparent}
 .traffic-controls button[aria-pressed="true"],.traffic-scope button[aria-pressed="true"]{background:#215d40;color:#fff;border-color:#215d40}
 .traffic-total{min-width:0}.traffic-total strong{display:block;font-size:23px;line-height:1.2;letter-spacing:-.04em;color:#215d40;margin-top:3px}
-.traffic-period-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px}
-.traffic-period-nav button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0}
-.traffic-period-nav button svg{width:20px;height:20px}
-.traffic-period-nav button:disabled{opacity:.4;cursor:not-allowed}
+.traffic-period-nav{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;margin:9px 0 0;min-height:30px}
 .traffic-period-nav strong{text-align:center;font-size:14px;line-height:1.3;min-width:0}
 .traffic-plot{min-width:0;margin-top:10px}
 .traffic-bars{--traffic-plot-height:144px;display:grid;grid-template-columns:repeat(var(--traffic-count),minmax(0,1fr));gap:1px;width:100%;min-width:0;position:relative}
 .traffic-bars:before{content:"";position:absolute;pointer-events:none;left:0;right:0;top:0;height:var(--traffic-plot-height);border-bottom:1px solid var(--ui-rule)}
 .traffic-bar{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;border:0;background:transparent;padding:0 0 5px;border-radius:4px;color:inherit;font:inherit;gap:5px}
-.traffic-bar[aria-pressed="true"]{background:var(--ui-tint);box-shadow:inset 0 0 0 1px var(--ui-action)}
+.traffic-bar[aria-pressed="true"]{background:var(--traffic-tint);box-shadow:inset 0 0 0 1px var(--traffic-outline)}
 .traffic-bar:disabled{opacity:.55;cursor:default}
-.traffic-bar-plot{height:var(--traffic-plot-height);width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding:2px 0}
-.traffic-pixel-row{display:flex;justify-content:center;gap:2px;width:100%;height:10px;flex:none}
-.traffic-pixel{width:10px;max-width:calc(100% - 2px);height:10px;flex:0 1 10px;border:1px solid #639a81;background:#adcab9;border-radius:1px}
-.traffic-bar[data-tier="average"] .traffic-pixel,.traffic-key[data-tier="average"]{background:#4aa264;border-color:#2e7845}
-.traffic-bar[data-tier="peak"] .traffic-pixel,.traffic-key[data-tier="peak"]{background:#174b37;border-color:#174b37}
+.traffic-bar-plot{height:var(--traffic-plot-height);width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.traffic-bar-fill{width:72%;max-width:34px;height:var(--bar-height);flex:none;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#d5e9dc 0%,#a7c9b3 100%)}
+.traffic-bars[data-unit="weeks"] .traffic-bar-fill{max-width:44px}
+.traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#86c49a 0%,#469c64 100%)}
+.traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#43896a 0%,#1b503b 100%)}
+.traffic-key[data-tier="average"]{background:#58a674;border-color:#398557}
+.traffic-key[data-tier="peak"]{background:#286247;border-color:#286247}
 .traffic-bar-label{font-size:11px;text-align:center;line-height:1.2;white-space:nowrap}
 .traffic-bars[data-unit="months"] .traffic-bar-label{font-size:clamp(9px,2.5vw,12px)}
 .traffic-bar-unavailable,.traffic-bar-zero{font-size:11px;color:var(--ui-muted);line-height:12px;margin-bottom:1px}
-.traffic-selection{font-size:13px;line-height:1.45;color:#215d40;font-weight:650}
+.traffic-selection{font-size:12px;line-height:1.35;color:var(--traffic-data);font-weight:650}
 .traffic-selection:empty{display:none}
-.traffic-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0}
-.traffic-legend-item{display:flex;align-items:flex-start;gap:5px;font-size:11px;line-height:1.3}
-.traffic-key{display:inline-block;flex:none;width:10px;height:10px;margin-top:2px;border:1px solid #5f997f;border-radius:1px;background:#adcab9}
+.traffic-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.traffic-legend-item{display:flex;align-items:flex-start;gap:4px;font-size:10px;line-height:1.35;min-width:0}
+.traffic-key{display:inline-block;flex:none;width:9px;height:9px;margin-top:2px;border:1px solid #85b496;border-radius:2px;background:#bfdcc8}
 .traffic-footnote{font-size:11px!important}
-[data-theme="dark"] .traffic-card{background:var(--dark-surface);border-color:var(--dark-line);color:var(--dark-text)}
+[data-theme="dark"] .traffic-card{--traffic-data:#9bd9b5;--traffic-tint:#304b3c;--traffic-outline:#9bd9b5;--traffic-gold:#f2cf84;--traffic-gold-bg:#3d3423;--traffic-gold-border:#685735;background:var(--dark-surface);border-color:var(--dark-line);color:var(--dark-text)}
 [data-theme="dark"] .traffic-scope,[data-theme="dark"] .traffic-controls button{background:var(--dark-raised);border-color:var(--dark-line);color:var(--dark-text)}
 [data-theme="dark"] .traffic-scope button{color:var(--dark-text)}
 [data-theme="dark"] .traffic-controls button[aria-pressed="true"],[data-theme="dark"] .traffic-scope button[aria-pressed="true"]{background:#9bd9b5;color:#18271f;border-color:#9bd9b5}
-[data-theme="dark"] .traffic-total strong,[data-theme="dark"] .traffic-selection{color:var(--dark-green)}
 [data-theme="dark"] .traffic-bars:before{border-color:var(--dark-line)}
-[data-theme="dark"] .traffic-bar[aria-pressed="true"]{background:#304b3c;box-shadow:inset 0 0 0 2px #9bd9b5}
-[data-theme="dark"] .traffic-bar[data-tier="peak"] .traffic-pixel,[data-theme="dark"] .traffic-key[data-tier="peak"]{background:#267652;border-color:#9bd9b5}
+[data-theme="dark"] .traffic-bar[data-tier="peak"] .traffic-bar-fill{background:linear-gradient(180deg,#65aa87 0%,#28734f 100%)}
+[data-theme="dark"] .traffic-key[data-tier="peak"]{background:#28734f;border-color:#65aa87}
 
 /* Barber admin shared visual system — stage 1.
    Consolidated semantic tokens and component roles; workflow and data rules stay unchanged. */
@@ -499,7 +498,7 @@ html{scroll-padding-top:70px}
 .shell .section-toggle-summary,.shell #schedule .availability-summary{font-size:13px;font-weight:500;line-height:1.45;color:var(--ui-muted)}
 .shell :is(#blockedClientsTitle,#earningsReportsTitle,#goalRecordTitle,#reupTitle,.customer-directory-label,.profile-subheading,#schedule .availability-subheading){color:var(--ui-subheading);font-size:16px;font-weight:750;line-height:1.3}
 .shell :is(.cardtitle,.message-subject){font-size:16px;font-weight:700;line-height:1.35}
-.shell :is(.metric strong,.finance-amount,.goal-target-amount,.goal-metrics strong,.reup-total strong,.reup-percent,#trafficCompleted,#trafficRecordValue){font-variant-numeric:tabular-nums}
+.shell :is(.metric strong,.finance-amount,.goal-target-amount,.goal-metrics strong,.reup-total strong,.reup-percent,#trafficScopeTotal,#trafficRecordValue){font-variant-numeric:tabular-nums}
 .shell #earnings :is(.finance-amount,.reup-total strong,.reup-total-slash,.reup-percent){font-size:24px}
 .shell :is(.section-chevron,.metric-hint,.payment-edit-link,.profile-photo-edit,.customer-directory-arrow){color:var(--ui-action)}
 /* A common spacing rhythm and surface treatment across all three tabs. */
@@ -521,7 +520,7 @@ html{scroll-padding-top:70px}
 }
 .shell :is(.goal-panel-card,.career-status-card,.career-next-card,.career-level-details,.traffic-card){margin-block:var(--ui-section-gap);padding:16px}
 .shell :is(.career-next-card,.goal-next-card){background:var(--ui-tint);border-color:var(--ui-open-border);border-radius:var(--ui-card-radius)}
-.shell :is(.listrow,.goal-tip-actions){border-color:var(--ui-rule)}
+.shell .listrow{border-color:var(--ui-rule)}
 [data-theme="dark"] #homePanel .compact-section.expanded,
 [data-theme="dark"] #homePanel .compact-section:not(.expanded)>.heading{box-shadow:none}
 /* Action hierarchy: solid primary, tinted secondary, outlined tertiary.
@@ -590,7 +589,6 @@ html{scroll-padding-top:70px}
 .shell .goal-panel-card .goal-daily-help{margin-top:8px;font-size:12px;color:var(--ui-muted)}
 .shell .goal-record-section{margin-top:16px;padding-top:14px;border-top:1px solid var(--ui-rule)}
 .shell .goal-record-section form{margin-top:10px}
-.shell .goal-record-section .goal-tip-actions{margin-top:12px;padding-top:12px}
 .shell .career-goal-module .career-status-row{margin-top:4px}
 .shell .career-goal-module :is(#careerStatusTitle,#careerNextTitle){font-size:24px;line-height:1.2;letter-spacing:-.035em;margin:4px 0 0;font-weight:800}
 .shell .career-goal-module #careerNextTitle{color:var(--ui-action)}
@@ -607,20 +605,27 @@ html{scroll-padding-top:70px}
 .shell .traffic-card{padding:14px}
 .shell .traffic-controls{margin:10px 0 12px}
 .shell .traffic-scope{padding:3px}
-.shell .traffic-scope-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 12px;margin-bottom:8px;border-bottom:1px solid var(--ui-rule)}
+.shell .traffic-scope-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0 12px;margin-bottom:8px;border-bottom:1px solid var(--ui-rule)}
 .shell .traffic-scope-summary .traffic-scope{flex:0 1 52%;min-width:132px}
 .shell .traffic-scope-summary .traffic-total{text-align:right;flex:1;min-width:0}
 .shell .traffic-total .sub{font-size:11px}
-.shell .traffic-total strong{color:var(--ui-action);font-size:23px;font-variant-numeric:tabular-nums;margin:0}
-.shell .traffic-selection{margin:8px 0 0;color:var(--ui-action);font-size:13px;min-height:0}
+.shell .traffic-total strong{color:var(--traffic-data);font-size:23px;font-variant-numeric:tabular-nums;margin:0}
 .shell .traffic-plot{padding:5px 0 0}
-.traffic-record{display:flex;align-items:center;gap:6px;color:#785b20;font-size:11px;line-height:1.3;margin-top:6px}
-.traffic-record:before{content:"";display:block;width:16px;flex:none;border-top:2px dashed currentColor}
-.traffic-record strong{font-size:12px;font-variant-numeric:tabular-nums}
+.traffic-results{display:flex;align-items:stretch;gap:8px;margin:10px 0 0}
+.traffic-selection,.traffic-record{flex:1 1 0;min-width:0;padding:8px 9px;border-radius:8px;line-height:1.25}
+.traffic-selection{display:flex;flex-direction:column;justify-content:center;gap:2px;background:var(--ui-canvas);color:var(--traffic-data)}
+.traffic-result-label,.traffic-result-meta{font-size:11px;font-weight:600;color:var(--ui-muted);line-height:1.3}
+.traffic-result-value,.traffic-record strong{display:block;font-variant-numeric:tabular-nums;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+.traffic-record{display:flex;flex-direction:column;justify-content:center;gap:2px;color:var(--traffic-gold);background:var(--traffic-gold-bg);border:1px solid var(--traffic-gold-border);padding:7px 9px}
+.traffic-record-label{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:750;white-space:nowrap}
+.traffic-record-label:before{content:"";display:block;width:13px;flex:none;border-top:2px dashed currentColor}
+.traffic-record[data-on-chart="false"] .traffic-record-label:before{display:none}
+.traffic-record strong{font-size:23px}
+.traffic-record-meta{font-size:10px;font-weight:650;line-height:1.3}
 .traffic-record-line{position:absolute;left:0;right:0;top:var(--record-top);border-top:2px dashed #92702b;z-index:2;pointer-events:none}
-[data-theme="dark"] .traffic-record{color:#f2cf84}[data-theme="dark"] .traffic-record-line{border-color:#f2cf84}
+[data-theme="dark"] .traffic-record-line{border-color:var(--traffic-gold)}
 .traffic-record[hidden],#trafficError[hidden]{display:none!important}
-.shell .traffic-legend{margin:12px 0 6px}
+.shell .traffic-legend{margin:9px 0 5px}
 .shell .traffic-footnote{font-size:11px!important}
 @media(max-width:360px){
  .shell .traffic-card{padding:10px}
@@ -630,6 +635,12 @@ html{scroll-padding-top:70px}
  .traffic-bars[data-unit="months"] .traffic-bar-label{font-size:9px}
  .traffic-bars[data-unit="hours"] .traffic-bar-label{font-size:9px}
  .traffic-legend-item{font-size:10px;gap:3px}
+ .traffic-results{gap:5px}
+ .traffic-selection,.traffic-record{padding:7px 6px}
+ .traffic-result-value{font-size:19px}
+ .traffic-record strong{font-size:21px}
+ .traffic-record-label{font-size:10px;gap:3px}
+ .traffic-record-label:before{width:9px}
 }
 /* Block client picker: one optional selection, with a distinct commit action. */
 #clientChoices{max-height:min(34dvh,280px);overflow-y:auto;overscroll-behavior:contain;padding:2px 3px}
@@ -643,6 +654,16 @@ html{scroll-padding-top:70px}
 #clientPreview[hidden]{display:none!important}
 #sheet:has(#blockClientSelection) .sheetfooter{position:sticky;bottom:0;z-index:4;flex-wrap:wrap;background:var(--ui-surface);border-top:1px solid var(--ui-rule);padding:12px 0 4px;margin-top:12px;box-shadow:0 -8px 10px var(--ui-surface)}
 #saveBtn.block-client-danger:disabled{opacity:.48;cursor:not-allowed}
+/* Same compact chart pattern for both scopes. */
+.traffic-legend[hidden]{display:none!important}
+.traffic-card[data-scope="personal"] .traffic-footnote{margin-top:9px}
+.traffic-card[data-scope="personal"] .traffic-total strong{font-size:clamp(17px,5vw,23px);overflow-wrap:anywhere}
+.traffic-card[data-scope="personal"] .traffic-record strong{overflow-wrap:anywhere}
+.traffic-card[data-scope="personal"] .traffic-result-value{overflow-wrap:anywhere}
+.traffic-bars[data-scope="personal"] .traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#d5e9dc 0%,#a7c9b3 100%)}
+.traffic-bars[data-scope="personal"] .traffic-bar[aria-pressed="true"] .traffic-bar-fill{background:linear-gradient(180deg,#86c49a 0%,#469c64 100%)}
+[data-theme="dark"] .traffic-bars[data-scope="personal"] .traffic-bar[data-tier="average"] .traffic-bar-fill{background:linear-gradient(180deg,#78b69a 0%,#477e64 100%)}
+[data-theme="dark"] .traffic-bars[data-scope="personal"] .traffic-bar[aria-pressed="true"] .traffic-bar-fill{background:linear-gradient(180deg,#a0d6b5 0%,#5ea977 100%)}
 </style></head><body>
 <aside class="admin-review-rail" aria-label="Prototype review navigation">
  <a class="review-back" href="/barber-game/">← The Barbergame</a>
@@ -743,35 +764,34 @@ html{scroll-padding-top:70px}
 </main>
 <main id="insights" class="insights-panel" aria-labelledby="insightsTitle" hidden>
 <h1 id="insightsTitle">Insights</h1>
-<section class="traffic-card" aria-labelledby="trafficTitle">
-  <h2 id="trafficTitle">Traffic Flow</h2>
-  <div class="traffic-controls" role="group" aria-label="Time interval">
-    <button type="button" data-traffic-unit="hours" aria-pressed="false" onclick="setTrafficUnit('hours')">Hours</button>
-    <button type="button" data-traffic-unit="days" aria-pressed="false" onclick="setTrafficUnit('days')">Days</button>
-    <button type="button" data-traffic-unit="weeks" aria-pressed="false" onclick="setTrafficUnit('weeks')">Weeks</button>
-    <button type="button" data-traffic-unit="months" aria-pressed="true" onclick="setTrafficUnit('months')">Months</button>
-  </div>
+<section class="traffic-card" id="trafficCard" data-scope="personal" aria-labelledby="trafficTitle">
+  <h2 id="trafficTitle">My earnings</h2>
   <div class="traffic-scope-summary">
-    <div class="traffic-scope" role="group" aria-label="Appointment scope">
-      <button type="button" data-traffic-scope="personal" aria-pressed="false" onclick="setTrafficScope('personal')">Personal</button>
-      <button type="button" data-traffic-scope="company" aria-pressed="true" onclick="setTrafficScope('company')">Company</button>
+    <div class="traffic-scope" role="group" aria-label="Insights scope">
+      <button type="button" data-traffic-scope="personal" aria-pressed="true" onclick="setTrafficScope('personal')">Personal</button>
+      <button type="button" data-traffic-scope="company" aria-pressed="false" onclick="setTrafficScope('company')">Company</button>
     </div>
-    <div class="traffic-total"><div class="sub">Completed · lifetime</div><strong id="trafficCompleted">—</strong></div>
+    <div class="traffic-total"><div class="sub" id="trafficTotalLabel">Earned · today</div><strong id="trafficScopeTotal">—</strong></div>
   </div>
-  <div class="traffic-period-nav" role="group" aria-label="Browse time periods">
-    <button class="action ghost" type="button" id="trafficPrev" aria-label="Previous period" onclick="moveTrafficPeriod(-1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div class="traffic-controls" id="trafficPersonalControls" role="group" aria-label="Personal time period">
+    <button type="button" data-traffic-unit="hours" aria-pressed="true" onclick="setTrafficUnit('hours')">Day</button>
+    <button type="button" data-traffic-unit="days" aria-pressed="false" onclick="setTrafficUnit('days')">Week</button>
+    <button type="button" data-traffic-unit="months" aria-pressed="false" onclick="setTrafficUnit('months')">Month</button>
+  </div>
+  <p class="qa-sr-only" id="trafficChartHelp">Select an interval to see completed service earnings and appointment count. Personal shows the current day, week or month. Company traffic is limited to today.</p>
+  <div class="traffic-plot" id="trafficPlot" role="region" aria-label="Personal earnings chart" aria-describedby="trafficChartHelp">
+    <div class="traffic-bars" id="trafficBars" role="group" aria-label="Time intervals"></div>
+  </div>
+  <div class="traffic-period-nav" id="trafficPeriodNav">
     <strong id="trafficPeriodLabel" aria-live="polite">—</strong>
-    <button class="action ghost" type="button" id="trafficNext" aria-label="Next period" onclick="moveTrafficPeriod(1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
-  <p class="qa-sr-only" id="trafficChartHelp">Relative appointment traffic in stacked blocks. Select a bar to see its date and appointment band. Use the previous and next buttons to browse time periods.</p>
-  <div class="traffic-plot" role="region" aria-label="Appointment traffic chart" aria-describedby="trafficChartHelp">
-    <div class="traffic-bars" id="trafficBars" role="group" aria-label="Appointment periods"></div>
+  <div class="traffic-results">
+    <div class="traffic-selection" id="trafficSelection" role="status" aria-live="polite"></div>
+    <div id="trafficRecord" class="traffic-record" role="img" hidden><span class="traffic-record-label" id="trafficRecordTitle">Personal best</span><strong id="trafficRecordValue">—</strong><span class="traffic-record-meta" id="trafficRecordPeriod"></span></div>
   </div>
-  <div class="traffic-selection" id="trafficSelection" role="status" aria-live="polite"></div>
-  <div id="trafficRecord" class="traffic-record" role="img" hidden><span>Period record</span><strong id="trafficRecordValue">—</strong></div>
   <div id="trafficError" role="alert" hidden><p>Traffic data is unavailable. Please try again.</p><button class="action ghost" type="button" onclick="renderTrafficFlow()">Retry</button></div>
   <div class="traffic-legend" id="trafficLegend" aria-label="Traffic bands"></div>
-  <p class="sub traffic-footnote" id="trafficFootnote">Demo data · not live</p>
+  <p class="sub traffic-footnote" id="trafficFootnote">Demo data</p>
 </section>
 
 
@@ -817,8 +837,8 @@ const pastBookings=developingPersona?[]:[
 ];
 // Stable fictional YTD history; generate appointment-level amounts rather
 // than inventing a grand total. No payment or customer integration.
-function demoPastHistory(today=localDateISO(),existing=pastBookings){
- const year=Number(today.slice(0,4)),end=new Date(today+'T12:00:00');
+function demoPastHistory(today=localDateISO(),existing=pastBookings,startYear=Number(today.slice(0,4))){
+ const year=startYear,end=new Date(today+'T12:00:00');
  const firstNames=['Adrian','Alexis','Andre','Blake','Cameron','Darius','Elliot','Emerson','Frankie','Gabriel','Hayden','Isaiah','Jalen','Kai','Luca','Mateo','Micah','Noah','Parker','Reese'];
  const surnames=['Allen','Bennett','Brooks','Campbell','Davis','Ellis','Foster','Garcia','Hayes','James','Kim','Lewis','Miller','Nguyen','Ortiz','Reed','Santos','Thomas'];
  const names=developingPersona?['Evan','Mason','Miles','Zion','Leo','Theo','Malik','Hugo'].flatMap(first=>['Cole','Reed','Price','Wells','Young','Ford'].map(last=>first+' '+last)):firstNames.flatMap(first=>surnames.map(last=>first+' '+last));
@@ -1712,19 +1732,42 @@ function renderReup(){
  return '<div class="reup-day '+(work?'work':'off')+(d===today?' today':'')+(complete?' reup-done':'')+'" aria-label="'+day+' '+dateLabel(d)+', '+label+(d===today?', today':'')+'" title="'+label+'"><b>'+day+'</b><span>'+Number(d.slice(-2))+'</span><span class="reup-day-amount">'+(work?reupMoney(amount):'Off')+(complete?'<span class="reup-done-check" aria-hidden="true">✓</span>':'')+'</span></div>'}).join('')+'</div><div class="reup-availability"><button type="button" class="reup-schedule-link" onclick="go(\'schedule\',null)">Availability</button></div>';
 }
 const financialGoalKey='tbg-demo-financial-goal-v1';
-let financialGoal=(()=>{try{const g=JSON.parse(personaStorage.getItem(financialGoalKey)||'null');if(g&&(!Number.isFinite(g.tips)||g.tips<0))g.tips=0;return g&&Number.isFinite(g.target)&&g.target>0&&Number.isFinite(g.progress)&&g.progress>=0&&/^\d{4}-\d{2}-\d{2}$/.test(g.deadline)&&Number.isFinite(Date.parse(g.deadline))?g:null}catch{return null}})();
+let financialGoal=(()=>{try{const g=JSON.parse(personaStorage.getItem(financialGoalKey)||'null');return g&&Number.isFinite(g.target)&&g.target>0&&Number.isFinite(g.progress)&&g.progress>=0&&/^\d{4}-\d{2}-\d{2}$/.test(g.deadline)&&Number.isFinite(Date.parse(g.deadline))?{target:g.target,progress:g.progress,deadline:g.deadline}:null}catch{return null}})();
 const goalMoney=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+const goalCompactMoney=n=>goalMoney(n).replace(/\.00$/,'');
 function goalDays(deadline,today=localDateISO()){return Math.round((Date.parse(deadline)-Date.parse(today))/86400000)}
-function goalMetrics(g,today=localDateISO()){const days=goalDays(g.deadline,today),remaining=Math.max(0,g.target-g.progress);return {days,remaining,percent:Math.min(100,Math.floor(g.progress/g.target*100)),daily:days>=0?Math.ceil(remaining/(days+1)*100)/100:null}}
-function renderFinancialGoal(edit=false,addTip=false){const el=$('financialGoalModule');if(!el)return;const g=financialGoal;
- if(!g||edit){el.innerHTML='<section class="goal-panel-card" aria-labelledby="financialGoalTitle"><h2 id="financialGoalTitle">'+(g?'Edit financial goal':'Add a financial goal')+'</h2><p class="sub">Set a personal goal for an amount you want to earn or save, and a deadline.</p><form onsubmit="saveFinancialGoal(event)"><div><label for="goalTarget">Goal amount ($)</label><input id="goalTarget" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" required value="'+(g?g.target:'')+'" placeholder="5,000"></div><div><label for="goalDeadline">Deadline</label><input id="goalDeadline" type="date" required min="'+localDateISO()+'" value="'+(g?safe(g.deadline):'')+'"></div><div><label for="goalProgress">Total already earned or saved, including tips ($)</label><input id="goalProgress" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" required value="'+(g?g.progress:0)+'"></div><p id="goalError" class="goal-error" role="alert"></p><div class="goal-actions"><button class="action" type="submit">Save goal</button>'+(g?'<button class="action secondary" type="button" onclick="renderFinancialGoal()">Cancel</button>':'')+'</div></form><p class="sub">Demo only · saved in this browser.</p></section>';return}
- const m=goalMetrics(g),deadline=new Date(g.deadline+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
- el.innerHTML='<section class="goal-panel-card" aria-labelledby="financialGoalTitle"><div class="between"><h2 id="financialGoalTitle">Financial goal</h2><button class="minibutton" type="button" onclick="renderFinancialGoal(true);$(\'goalTarget\').focus()">Edit</button></div><div class="goal-card-label">Target · '+safe(deadline)+'</div><div class="goal-target-amount">'+goalMoney(g.target)+'</div><div class="between goal-progress-heading"><b>Progress</b><b>'+m.percent+'%</b></div><progress max="100" value="'+m.percent+'" aria-label="Overall financial goal progress"></progress><p class="sub">Recorded '+goalMoney(g.progress)+' · '+goalMoney(m.remaining)+' remaining</p><p class="sub">Recorded tips: '+goalMoney(g.tips||0)+'</p>'+(m.remaining===0?'<p class="sub goal-achieved"><b>Goal achieved</b></p>':'')+'<div class="goal-next-card" role="group" aria-label="Time and daily target"><div class="goal-metrics"><div><span class="sub">Time remaining</span><strong>'+(m.days<0?Math.abs(m.days)+'d overdue':m.days===0?'Due today':(m.days+1)+' days')+'</strong></div><div><span class="sub">Needed per day</span><strong>'+(m.remaining===0?goalMoney(0):m.daily===null?'—':goalMoney(m.daily))+'</strong></div></div>'+(m.days>=0?'<p class="sub goal-daily-help">Daily target includes today.</p>':'')+'</div><section class="goal-record-section" aria-labelledby="goalRecordTitle"><h3 id="goalRecordTitle">Record earnings</h3><form onsubmit="updateGoalProgress(event)"><div><label for="goalProgress">Total earned or saved toward goal, including tips ($)</label><input id="goalProgress" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" required value="'+g.progress+'"></div><p id="goalError" class="goal-error" role="alert"></p><button class="action secondary" type="submit">Update progress</button></form><p class="sub">Progress is recorded manually.</p><div class="goal-actions goal-tip-actions"><p class="sub" id="goalTipHelp">For personal use only. Tips added here are not included in your yearly earnings report.</p><button class="action secondary" type="button" aria-expanded="'+addTip+'" onclick="renderFinancialGoal(false,true);$(\'goalTip\').focus()">+ Add Tip</button></div>'+(addTip?'<form onsubmit="addGoalTip(event)"><div><label for="goalTip">Tip amount ($)</label><input id="goalTip" aria-describedby="goalTipHelp" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" required placeholder="0.00"></div><p class="sub">Only enter tips not already included in your progress.</p><p id="tipError" class="goal-error" role="alert"></p><div class="goal-actions"><button class="action" type="submit">Add Tip</button><button class="action secondary" type="button" onclick="renderFinancialGoal()">Cancel</button></div></form>':'')+'</section></section>';
+function goalMetrics(g,today=localDateISO()){
+ const days=goalDays(g.deadline,today),targetCents=Math.round(g.target*100),recordedCents=Math.round(g.progress*100),remainingCents=Math.max(0,targetCents-recordedCents);
+ return {days,remaining:remainingCents/100,percent:Math.min(100,Math.floor(recordedCents/targetCents*100)),daily:days>=0?Math.ceil(remainingCents/(days+1))/100:null};
 }
-function persistFinancialGoal(g){try{personaStorage.setItem(financialGoalKey,JSON.stringify(g))}catch{$('goalError').textContent='Could not save the goal in this browser.';return false}financialGoal=g;renderFinancialGoal();$('financialGoalTitle').setAttribute('tabindex','-1');$('financialGoalTitle').focus({preventScroll:true});return true}
-function saveFinancialGoal(e){e.preventDefault();const target=$('goalTarget').valueAsNumber,progress=$('goalProgress').valueAsNumber,deadline=$('goalDeadline').value;if(!Number.isFinite(target)||target<=0||!Number.isFinite(progress)||progress<(financialGoal?.tips||0)||!deadline||goalDays(deadline)<0){$('goalError').textContent='Enter a positive goal, valid progress and a deadline today or later.';return}persistFinancialGoal({target,progress,deadline,tips:financialGoal?.tips||0})}
-function addGoalTip(e){e.preventDefault();const amount=$('goalTip').valueAsNumber,g=financialGoal;if(!g||!Number.isFinite(amount)||amount<=0||Math.abs(amount*100-Math.round(amount*100))>0.00001||g.progress+amount>1000000000){$('tipError').textContent='Enter a valid positive tip amount.';return}const progress=(Math.round(g.progress*100)+Math.round(amount*100))/100,tips=(Math.round((g.tips||0)*100)+Math.round(amount*100))/100;if(!persistFinancialGoal({...g,progress,tips})){ $('tipError').textContent='Could not save the tip in this browser.'; }}
- function updateGoalProgress(e){e.preventDefault();const progress=$('goalProgress').valueAsNumber;if(!Number.isFinite(progress)||progress<(financialGoal?.tips||0)){$('goalError').textContent='Enter a valid total including recorded tips.';return}persistFinancialGoal({...financialGoal,progress})}
+function renderFinancialGoal(edit=false){const el=$('financialGoalModule');if(!el)return;const g=financialGoal;
+ if(!g||edit){el.innerHTML='<section class="goal-panel-card" aria-labelledby="financialGoalTitle"><h2 id="financialGoalTitle">'+(g?'Edit financial goal':'Add a financial goal')+'</h2><p class="sub">Set a personal goal for an amount you want to earn or save, and a deadline.</p><form onsubmit="saveFinancialGoal(event)"><div><label for="goalTarget">Goal amount ($)</label><input id="goalTarget" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" required value="'+(g?g.target:'')+'" placeholder="5,000"></div><div><label for="goalDeadline">Deadline</label><input id="goalDeadline" type="date" required min="'+localDateISO()+'" value="'+(g?safe(g.deadline):'')+'"></div><div><label for="goalProgress">Total already earned or saved ($)</label><input id="goalProgress" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" required value="'+(g?g.progress:0)+'"></div><p id="goalError" class="goal-error" role="alert"></p><div class="goal-actions"><button class="action" type="submit">Save goal</button>'+(g?'<button class="action secondary" type="button" onclick="renderFinancialGoal()">Cancel</button>':'')+'</div></form><p class="sub">Demo only · saved in this browser.</p></section>';return}
+ const m=goalMetrics(g),deadline=new Date(g.deadline+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ el.innerHTML='<section class="goal-panel-card" aria-labelledby="financialGoalTitle"><div class="between"><h2 id="financialGoalTitle">Financial goal</h2><button class="minibutton" type="button" onclick="renderFinancialGoal(true);$(\'goalTarget\').focus()">Edit</button></div><div class="goal-card-label">Target · '+safe(deadline)+'</div><div class="goal-target-amount" role="group" aria-label="Recorded '+goalMoney(g.progress)+' of goal '+goalMoney(g.target)+'"><span class="goal-recorded-amount" aria-hidden="true">'+goalCompactMoney(g.progress)+'</span><span class="goal-progress-slash" aria-hidden="true">/</span><span class="goal-target-value" aria-hidden="true">'+goalCompactMoney(g.target)+'</span></div><div class="between goal-progress-heading"><b>Progress</b><b>'+m.percent+'%</b></div><progress max="100" value="'+m.percent+'" aria-label="Overall financial goal progress"></progress><p class="sub">'+goalMoney(m.remaining)+' remaining</p>'+(m.remaining===0?'<p class="sub goal-achieved"><b>Goal achieved</b></p>':'')+'<div class="goal-next-card" role="group" aria-label="Time and daily target"><div class="goal-metrics"><div><span class="sub">Time remaining</span><strong>'+(m.days<0?Math.abs(m.days)+'d overdue':m.days===0?'Due today':(m.days+1)+' days')+'</strong></div><div><span class="sub">Needed per day</span><strong>'+(m.remaining===0?goalMoney(0):m.daily===null?'—':goalMoney(m.daily))+'</strong></div></div>'+(m.days>=0?'<p class="sub goal-daily-help">Daily target includes today.</p>':'')+'</div><section class="goal-record-section" aria-labelledby="goalRecordTitle"><h3 id="goalRecordTitle">Record earnings</h3><form onsubmit="updateGoalProgress(event)"><div><label for="goalProgress">Amount earned or saved ($)</label><input id="goalProgress" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" required value=""></div><p id="goalError" class="goal-error" role="alert"></p><button class="action secondary" type="submit">Record amount</button></form><p class="sub">Added to your recorded total.</p></section></section>';
+}
+function persistFinancialGoal(g){
+ try{personaStorage.setItem(financialGoalKey,JSON.stringify(g))}
+ catch{$('goalError').textContent='Could not save the goal in this browser.';return false}
+ // Dismiss the mobile keyboard on a successful save, before replacing the form.
+ $('goalProgress')?.blur();
+ const focused=document.activeElement;
+ if(focused?.matches('input')&&$('financialGoalModule')?.contains(focused))focused.blur();
+ financialGoal=g;renderFinancialGoal();
+ $('financialGoalTitle').setAttribute('tabindex','-1');$('financialGoalTitle').focus({preventScroll:true});return true;
+}
+function goalAmountValid(amount,min=0){return Number.isFinite(amount)&&amount>=min&&amount<=1000000000&&Math.abs(amount*100-Math.round(amount*100))<0.00001}
+function saveFinancialGoal(e){
+ e.preventDefault();const target=$('goalTarget').valueAsNumber,progress=$('goalProgress').valueAsNumber,deadline=$('goalDeadline').value;
+ if(!goalAmountValid(target,0.01)||!goalAmountValid(progress)||!deadline||goalDays(deadline)<0){$('goalError').textContent='Enter a positive goal, valid progress and a deadline today or later.';return}
+ persistFinancialGoal({target,progress,deadline});
+}
+function updateGoalProgress(e){
+ e.preventDefault();const amount=$('goalProgress').valueAsNumber;
+ if(!financialGoal||!goalAmountValid(amount,0.01)){$('goalError').textContent='Enter a positive amount earned or saved.';return}
+ const progress=(Math.round(financialGoal.progress*100)+Math.round(amount*100))/100;
+ if(!goalAmountValid(progress)){$('goalError').textContent='The new recorded total exceeds the supported amount.';return}
+ persistFinancialGoal({...financialGoal,progress});
+}
 function serviceBookingLink(service){
  return location.origin+'/barber-game/customer-v2/?demoService='+encodeURIComponent(JSON.stringify({name:service.name,price:service.price,duration:service.duration}));
 }
@@ -1762,22 +1805,21 @@ const careerInsightStages=[
    Backend replacement must authorize scope on the server, return only id/band/index
    and Personal earnedCents, and fetch lifetime completed counts separately. */
 const trafficDayMs=86400000;
-let trafficScope='company',trafficUnit='months',trafficOffset=0,trafficSelected=-1,trafficVisibleRows=[];
+let trafficScope='personal',trafficUnit='hours',trafficSelected=-1,trafficVisibleRows=[];
+let trafficPersonalState={unit:'hours',selected:-1};
 const trafficNumber=n=>Number(n).toLocaleString('en-US');
 const trafficDay=iso=>Date.parse(iso+'T00:00:00Z')/trafficDayMs;
 const trafficDate=day=>new Date(day*trafficDayMs);
 const trafficFmt=(day,options)=>trafficDate(day).toLocaleDateString('en-US',{...options,timeZone:'UTC'});
 const trafficMonthStart=day=>{const d=trafficDate(day);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)/trafficDayMs};
-const trafficYearStart=day=>Date.UTC(trafficDate(day).getUTCFullYear(),0,1)/trafficDayMs;
 const trafficNextMonth=day=>{const d=trafficDate(day);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)/trafficDayMs};
 function trafficPeriodStart(day,unit){
  if(unit==='hours')return day;
  if(unit==='days')return day-(trafficDate(day).getUTCDay()+6)%7;
- return unit==='weeks'?trafficMonthStart(day):trafficYearStart(day);
+ return trafficMonthStart(day);
 }
 function trafficNextPeriod(day,unit){
- if(unit==='hours')return day+1;if(unit==='days')return day+7;if(unit==='weeks')return trafficNextMonth(day);
- return Date.UTC(trafficDate(day).getUTCFullYear()+1,0,1)/trafficDayMs;
+ if(unit==='hours')return day+1;if(unit==='days')return day+7;return trafficNextMonth(day);
 }
 function trafficNow(now=new Date()){
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(now);
@@ -1792,8 +1834,7 @@ function trafficDateRange(start,end){
 function trafficPeriodLabel(start,unit){
  if(unit==='hours')return trafficFmt(start,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
  if(unit==='days')return trafficDateRange(start,start+6);
- if(unit==='weeks')return trafficFmt(start,{month:'long',year:'numeric'});
- return String(trafficDate(start).getUTCFullYear());
+ return trafficFmt(start,{month:'long',year:'numeric'});
 }
 const trafficClock=m=>m===1440?'12 AM':((Math.floor(m/60)%12)||12)+(m<720?' AM':' PM');
 function trafficBuckets(start,unit){
@@ -1807,11 +1848,12 @@ function trafficBuckets(start,unit){
   }
  }else if(unit==='days'){
   for(let day=start;day<start+7;day++)add(day,day,480,1440,trafficFmt(day,{weekday:'short'}),trafficFmt(day,{month:'numeric',day:'numeric'}),trafficFmt(day,{weekday:'long',month:'short',day:'numeric',year:'numeric'}));
- }else if(unit==='weeks'){
-  const end=trafficNextMonth(start)-1;
-  for(let i=0;i<4;i++){const day=start+7*i,last=i===3?end:day+6;add(day,last,480,1440,'Week '+(i+1),'','Week '+(i+1)+' · '+trafficDateRange(day,last));}
- }else{
-  for(let day=start;day<trafficNextPeriod(start,'months');day=trafficNextMonth(day))add(day,trafficNextMonth(day)-1,480,1440,trafficFmt(day,{month:'short'}),'',trafficFmt(day,{month:'long',year:'numeric'}));
+ }else if(unit==='months'){
+  const year=trafficDate(start).getUTCFullYear();
+  for(let month=0;month<12;month++){
+   const day=Date.UTC(year,month,1)/trafficDayMs,last=trafficNextMonth(day)-1;
+   add(day,last,480,1440,trafficFmt(day,{month:'short'}),'',trafficFmt(day,{month:'long',year:'numeric'}));
+  }
  }
  return rows;
 }
@@ -1825,9 +1867,16 @@ function trafficBandRange(band,scope){
 // Only records with evidence of service activity qualify; scheduled/confirmed
 // bookings are not proof of activity. Personal demo prices are illustrative,
 // not payment records. The demo credits a completed service to its ending bucket.
+let insightPriorSampleYear=null,insightPriorSample=[];
 function trafficPersonalRecords(now){
+ const year=trafficDate(now.today).getUTCFullYear();
+ if(insightPriorSampleYear!==year){
+  insightPriorSampleYear=year;
+  // Prior-year fictional service history is used only for personal Insights.
+  insightPriorSample=developingPersona?[]:demoPastHistory(year+'-01-01',pastBookings,year-1);
+ }
  const seen=new Set(),records=[];
- for(const b of [...pastBookings,...bookings,...futureBookings]){
+ for(const b of [...pastBookings,...bookings,...futureBookings,...insightPriorSample]){
   const status=String(b.status||'').toLowerCase(),completed=status==='completed',inProgress=status==='in progress';
   if(!completed&&!inProgress)continue;
   const date=customerLocalDate(b.date||reupShopDate()),day=date?trafficDay(reupISO(date)):NaN;
@@ -1839,7 +1888,7 @@ function trafficPersonalRecords(now){
   if(actualEnd<=Math.max(begin,480))continue;
   const hasPrice=(typeof b.price==='number'&&Number.isFinite(b.price)&&b.price>=0)||(typeof b.price==='string'&&/^\$?\d[\d,]*(?:\.\d{1,2})?$/.test(b.price));
   const earnedCents=completed&&finish<=cutoff&&hasPrice?appointmentRevenueCents(b):null;
-  records.push({day,begin:Math.max(480,begin),finish:actualEnd,quantity:1,earnedCents,creditMinute:Math.max(480,finish-1)});
+  records.push({day,begin:Math.max(480,begin),finish:actualEnd,quantity:1,earnedCents,completed:completed&&finish<=cutoff,creditMinute:Math.max(480,finish-1)});
  }
  return records;
 }
@@ -1851,7 +1900,8 @@ function trafficCompanyRecords(first,last,now){
   const weekday=trafficDate(day).getUTCDay(),factor=[.56,.68,.88,1,1.05,1.22,1.36][weekday];
   const cutoff=day===now.today?now.minute:1440;
   for(let begin=480;begin<cutoff;begin+=30){
-   const wave=[4,12,19,24,28,30,29,26,25,22,18,13,8,5,3,1][Math.floor((begin-480)/60)];
+   // Demo only: build toward a late-morning rush, then taper through the afternoon.
+   const wave=[420,570,1120,920,340,220,120,90,65,52,45,34,25,18,10,6][Math.floor((begin-480)/60)];
    const seed=(Math.imul(day+17,1103515245)^Math.imul(begin+11,12345))>>>0;
    const quantity=Math.max(0,Math.round(wave*factor*(.78+(seed%45)/100)/2));
    const finish=Math.min(1440,cutoff,begin+(seed%3===0?90:45));
@@ -1865,82 +1915,141 @@ function trafficBucketState(bucket,now,first){
  const partial=!unavailable&&(bucket.end>now.today||(bucket.end===now.today&&bucket.finish>now.minute)||bucket.day<first);
  return {unavailable,partial};
 }
-// Demo adapter contract: raw appointment counts never leave this function.
-// Normalized heights use the highest visible volume in that scope/date view.
-function fetchTraffic(scope,buckets,now,first){
- const personal=scope==='personal',records=personal?trafficPersonalRecords(now):trafficCompanyRecords(buckets[0].day,buckets[buckets.length-1].end,now);
+// Company counts remain private. Personal earnings and completed counts are exact demo values.
+function fetchTraffic(scope,buckets,now,first,personalRecords=null){
+ const personal=scope==='personal',records=personal?(personalRecords??trafficPersonalRecords(now)):trafficCompanyRecords(buckets[0].day,buckets[buckets.length-1].end,now);
  const internal=buckets.map(bucket=>{
   const state=trafficBucketState(bucket,now,first);
-  if(state.unavailable)return {id:bucket.id,count:null,earnedCents:null};
-  let count=0,earnedCents=null;
+  if(state.unavailable)return {id:bucket.id,count:null,earnedCents:null,unknown:0};
+  let count=0,earnedCents=0,unknown=0;
   for(const r of records){
    if(r.day<bucket.day||r.day>bucket.end||r.begin>=bucket.finish||r.finish<=bucket.begin)continue;
-   count+=r.quantity;
-   if(personal&&Number.isFinite(r.earnedCents)&&r.creditMinute>=bucket.begin&&r.creditMinute<bucket.finish)earnedCents=(earnedCents??0)+r.earnedCents;
+   if(personal){
+    if(!(r.completed===true||(r.completed==null&&Number.isFinite(r.earnedCents)))||r.creditMinute<bucket.begin||r.creditMinute>=bucket.finish)continue;
+    count+=r.quantity;
+    if(Number.isFinite(r.earnedCents))earnedCents+=r.earnedCents;else unknown+=r.quantity;
+   }else count+=r.quantity;
   }
-  return {id:bucket.id,count,earnedCents};
+  return {id:bucket.id,count,earnedCents,unknown};
  });
- const max=Math.max(1,...internal.map(v=>v.count??0)),limits=trafficThresholds(scope);
- return internal.map(v=>({id:v.id,band:v.count===null?null:trafficTier(v.count,limits),index:v.count===null?null:100*v.count/max,...(personal?{earnedCents:v.earnedCents}:{})}));
+ const max=personal?Math.max(1,...internal.map(v=>v.earnedCents??0)):Math.max(1,...internal.map(v=>v.count??0)),limits=trafficThresholds(scope);
+ // Only personal results expose exact counts and known service earnings.
+ return internal.map(v=>({id:v.id,band:v.count===null?null:personal?'average':trafficTier(v.count,limits),index:v.count===null?null:100*(personal?v.earnedCents:v.count)/max,...(personal?{earnedCents:v.earnedCents,count:v.count,unknown:v.unknown}:{})}));
 }
-// Approved demo lifetime fixtures. This is independent of the visible window,
-// the date filters and the sample history used to draw the chart.
-function fetchLifetimeTotal(scope){return scope==='personal'?12480:128450}
-function trafficFindRecord(rows){
- return rows.reduce((best,r)=>r.band&&Number.isFinite(r.earnedCents)&&r.earnedCents>=0&&(!best||r.earnedCents>best.earnedCents)?r:best,null);
+const trafficEarnedMoney=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:cents%100?2:0,maximumFractionDigits:cents%100?2:0}).format(cents/100);
+function trafficEarnedValue(row){return row.unknown&&row.count===row.unknown?'—':trafficEarnedMoney(row.earnedCents??0)}
+// The best is the highest entire day, week or month of recorded service earnings,
+// not the highest individual bar. A current period can set a new record.
+function fetchPersonalBest(unit,now,records=trafficPersonalRecords(now)){
+ const totals=new Map(),first=Date.UTC(trafficDate(now.today).getUTCFullYear()-1,0,1)/trafficDayMs;
+ for(const r of records){
+  if(r.day<first||r.day>now.today||!Number.isFinite(r.earnedCents)||r.earnedCents<0||r.completed===false)continue;
+  const start=trafficPeriodStart(r.day,unit);
+  const end=trafficNextPeriod(start,unit)-1;
+  const existing=totals.get(start);
+  if(existing)existing.earnedCents+=r.earnedCents;
+  else totals.set(start,{day:start,end,earnedCents:r.earnedCents});
+ }
+ // Ties preserve the earlier record.
+ return [...totals.values()].reduce((best,row)=>!best||row.earnedCents>best.earnedCents||(row.earnedCents===best.earnedCents&&row.day<best.day)?row:best,null);
 }
-function setTrafficUnit(unit){if(!['hours','days','weeks','months'].includes(unit)||unit===trafficUnit)return;trafficUnit=unit;trafficOffset=0;trafficSelected=-1;renderTrafficFlow()}
-function setTrafficScope(scope){if(!['personal','company'].includes(scope)||scope===trafficScope)return;trafficScope=scope;renderTrafficFlow()}
-function moveTrafficPeriod(direction){trafficOffset=direction===0?0:Math.max(0,trafficOffset-direction);trafficSelected=-1;renderTrafficFlow()}
-function trafficPixelLevels(index){return index>0?Math.min(12,Math.max(1,Math.round(index/100*12))):0}
+function trafficBestDate(record,unit){
+ if(unit==='hours')return trafficFmt(record.day,{month:'short',day:'numeric',year:'numeric'});
+ if(unit==='days')return trafficDateRange(record.day,record.end);
+ return trafficFmt(record.day,{month:'long',year:'numeric'});
+}
+function setTrafficUnit(unit){
+ if(trafficScope!=='personal'||!['hours','days','months'].includes(unit)||unit===trafficUnit)return;
+ trafficUnit=unit;trafficSelected=-1;renderTrafficFlow();
+}
+function setTrafficScope(scope){
+ if(!['personal','company'].includes(scope)||scope===trafficScope)return;
+ if(trafficScope==='personal')trafficPersonalState={unit:trafficUnit,selected:trafficSelected};
+ trafficScope=scope;
+ if(scope==='personal'){trafficUnit=trafficPersonalState.unit;trafficSelected=trafficPersonalState.selected}
+ else{trafficUnit='hours';trafficSelected=-1}
+ renderTrafficFlow();
+}
 function trafficRowText(row){
  if(!row.band)return row.detail+' · No sample data';
- return row.detail+' · '+trafficBandLabel(row.band)+' · '+trafficBandRange(row.band,trafficScope)+' appointments'+(row.partial?' (partial period)':'')+(trafficScope==='personal'&&Number.isFinite(row.earnedCents)?' · '+reupMoney(row.earnedCents)+' earned':'');
+ if(trafficScope==='company')return row.detail+' · '+trafficBandLabel(row.band)+(row.partial?' (partial period)':'');
+ return row.detail+' · '+trafficEarnedValue(row)+' earned · '+row.count+' completed appointments'+(row.partial?' (so far)':'')+(row.unknown?' · '+row.unknown+' missing price':'');
+}
+function trafficCompactPeriod(row){
+ if(trafficUnit==='hours')return trafficClock(row.begin)+'–'+trafficClock(row.finish);
+ if(trafficUnit==='days')return trafficFmt(row.day,{weekday:'short',month:'short',day:'numeric'});
+ return trafficFmt(row.day,{month:'long',year:'numeric'});
+}
+function trafficCompactResult(row){
+ const personal=trafficScope==='personal';
+ const value=personal?trafficEarnedValue(row):trafficBandLabel(row.band);
+ const meta=personal?(row.count+' completed'+(row.unknown?' · '+row.unknown+' missing price':row.count?' · '+trafficEarnedMoney(Math.round(row.earnedCents/row.count))+' avg':'')+(row.partial?' · So far':'')):(row.partial?'Partial period':'');
+ return '<span class="qa-sr-only">'+safe(trafficRowText(row))+'</span><span class="traffic-result-label" aria-hidden="true">'+safe(trafficCompactPeriod(row))+'</span><strong class="traffic-result-value" aria-hidden="true">'+safe(value)+'</strong>'+(meta?'<span class="traffic-result-meta" aria-hidden="true">'+safe(meta)+'</span>':'');
 }
 function selectTrafficBar(index){
  const row=trafficVisibleRows[index];if(!row||!row.band)return;
  trafficSelected=index;
  document.querySelectorAll('[data-traffic-bar]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.trafficBar)===index)));
- $('trafficSelection').textContent=trafficRowText(row);
+ $('trafficSelection').innerHTML=trafficCompactResult(row);
 }
 function renderTrafficFlow(){
  if(!$('trafficBars')||developingPersona)return;
  const now=trafficNow(),personal=trafficScope==='personal',today=now.today;
  const timelineFirst=Date.UTC(trafficDate(today).getUTCFullYear()-1,0,1)/trafficDayMs;
- // One shared timeline preserves the date when switching scope. Personal sample
- // history only exists for this year; earlier buckets visibly indicate missing data.
- const first=personal?trafficYearStart(today):timelineFirst,periods=[];
- for(let p=trafficPeriodStart(timelineFirst,trafficUnit);p<=today;p=trafficNextPeriod(p,trafficUnit))periods.push(p);
- trafficOffset=Math.max(0,Math.min(periods.length-1,trafficOffset));
- const index=periods.length-1-trafficOffset,start=periods[index],buckets=trafficBuckets(start,trafficUnit);
- document.querySelectorAll('[data-traffic-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficUnit===trafficUnit)));
+ // Charts show the current day, current week or current calendar year's monthly bars.
+ // Prior-year sample data is only used for the historical personal best.
+ if(!personal)trafficUnit='hours';
+ const first=personal?timelineFirst:today,start=trafficPeriodStart(today,trafficUnit),buckets=trafficBuckets(start,trafficUnit);
  document.querySelectorAll('[data-traffic-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficScope===trafficScope)));
- $('trafficPeriodLabel').textContent=trafficPeriodLabel(start,trafficUnit);
- $('trafficPrev').disabled=index===0;$('trafficNext').disabled=trafficOffset===0;
- $('trafficLegend').innerHTML=['slow','average','peak'].map(band=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+band+'" aria-hidden="true"></span><span><strong>'+trafficBandRange(band,trafficScope)+'</strong><br>'+trafficBandLabel(band)+'</span></span>').join('');
+ $('trafficPersonalControls').hidden=!personal;
+ $('trafficTitle').textContent=personal?'My earnings':'Traffic Flow';
+ $('trafficCard').dataset.scope=trafficScope;
+ $('trafficPlot').setAttribute('aria-label',personal?'Service earnings chart':'Appointment traffic chart');
+ $('trafficChartHelp').textContent=personal?'Select a bar to see earnings and completed appointments. The Month view shows January through December of the current year. Personal best is the highest total earned in a corresponding day, week or month.':'Select a bar to see its traffic level. Company insights are limited to today.';
+ $('trafficFootnote').textContent=personal?'Demo service earnings':'Demo data';
+ document.querySelectorAll('[data-traffic-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trafficUnit===trafficUnit)));
+ $('trafficPeriodLabel').textContent=trafficUnit==='hours'?'Today · '+trafficFmt(today,{month:'short',day:'numeric'}):trafficUnit==='months'?String(trafficDate(today).getUTCFullYear()):trafficPeriodLabel(start,trafficUnit);
+ $('trafficLegend').hidden=personal;
+ $('trafficLegend').innerHTML=personal?'':['slow','average','peak'].map(band=>'<span class="traffic-legend-item"><span class="traffic-key" data-tier="'+band+'" aria-hidden="true"></span><span>'+trafficBandLabel(band)+'</span></span>').join('');
  const recordLabel=$('trafficRecord'),chart=$('trafficBars');
  recordLabel.hidden=true;recordLabel.removeAttribute('aria-label');
- try{$('trafficCompleted').textContent=trafficNumber(fetchLifetimeTotal(trafficScope))}catch{$('trafficCompleted').textContent='Unavailable'}
+ $('trafficTotalLabel').textContent=personal?'Earned · '+({hours:'today',days:'this week',months:'this month'}[trafficUnit]):'Traffic · today';
+ $('trafficScopeTotal').textContent='—';
  try{
-  const values=fetchTraffic(trafficScope,buckets,now,first),byId=new Map(values.map(v=>[v.id,v]));
+  const records=personal?trafficPersonalRecords(now):null,record=personal?fetchPersonalBest(trafficUnit,now,records):null;
+  const values=fetchTraffic(trafficScope,buckets,now,first,records),byId=new Map(values.map(v=>[v.id,v]));
+  if(personal){
+   // The summary stays focused on the current month, even when another month is selected.
+   const summaryValues=trafficUnit==='months'?values.filter(v=>buckets.find(b=>b.id===v.id)?.day===start):values;
+   const total=summaryValues.reduce((s,v)=>({earnedCents:s.earnedCents+(v.earnedCents??0),count:s.count+(v.count??0),unknown:s.unknown+(v.unknown??0)}),{earnedCents:0,count:0,unknown:0});
+   $('trafficScopeTotal').textContent=trafficEarnedValue(total);
+   if(total.unknown)$('trafficTotalLabel').textContent='Recorded earnings';
+  }
+  if(!personal){
+   // Aggregate today independently so an appointment spanning hours counts only once.
+   const daily=fetchTraffic(trafficScope,[{id:'daily:'+today,day:today,end:today,begin:480,finish:1440}],now,today)[0];
+   $('trafficScopeTotal').textContent=daily?.band?trafficBandLabel(daily.band):'—';
+  }
   const rows=buckets.map(b=>({...b,...trafficBucketState(b,now,first),...byId.get(b.id)}));
   trafficVisibleRows=rows;
-  $('trafficError').hidden=true;chart.style.setProperty('--traffic-count',String(rows.length));chart.dataset.unit=trafficUnit;
-  const record=personal?trafficFindRecord(rows):null;
-  const recordTop=record?144-trafficPixelLevels(record.index)*12:0;
+  $('trafficError').hidden=true;chart.style.setProperty('--traffic-count',String(rows.length));chart.dataset.unit=trafficUnit;chart.dataset.scope=trafficScope;
   if(record){
    recordLabel.hidden=false;
-   $('trafficRecordValue').textContent=reupMoney(record.earnedCents);
-   recordLabel.setAttribute('aria-label','Record earnings '+reupMoney(record.earnedCents)+' · '+record.detail+'. Line marks the traffic bar height for this period.');
+   recordLabel.dataset.onChart='false';
+   $('trafficRecordValue').textContent=trafficEarnedMoney(record.earnedCents);
+   const bestScope={hours:'day',days:'week',months:'month'}[trafficUnit];
+   $('trafficRecordTitle').textContent='Personal best';
+   $('trafficRecordPeriod').textContent=bestScope[0].toUpperCase()+bestScope.slice(1)+' · '+trafficBestDate(record,trafficUnit);
+   recordLabel.setAttribute('aria-label','Personal best '+bestScope+' in available history: '+trafficEarnedMoney(record.earnedCents)+' earned · '+trafficBestDate(record,trafficUnit));
   }
-  chart.innerHTML=(record?'<span class="traffic-record-line" aria-hidden="true" style="--record-top:'+recordTop+'px"></span>':'')+rows.map((r,i)=>{
-   const available=Boolean(r.band),levels=available?trafficPixelLevels(r.index):0,pixelsPerRow=trafficUnit==='months'?1:trafficUnit==='weeks'?3:2;
-    const pixels=Array.from({length:levels},()=>'<span class="traffic-pixel-row">'+ '<span class="traffic-pixel"></span>'.repeat(pixelsPerRow)+'</span>').join('');
-    const label=trafficUnit==='hours'?r.label.replace(' ',''):r.label;
-   return '<button class="traffic-bar" type="button" data-traffic-bar="'+i+'" data-tier="'+(available?r.band:'none')+'" aria-pressed="false" aria-label="'+safe(trafficRowText(r))+'" '+(!available?'disabled':'onclick="selectTrafficBar('+i+')"')+'><span class="traffic-bar-plot" aria-hidden="true">'+(pixels||'<span class="'+(available?'traffic-bar-zero':'traffic-bar-unavailable')+'">'+(available?'0':'—')+'</span>')+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(label)+'</span></button>';
+  chart.innerHTML=rows.map((r,i)=>{
+   const available=Boolean(r.band),height=available?Math.max(0,Math.min(100,r.index)):0;
+   const fill=height>0?'<span class="traffic-bar-fill" style="--bar-height:'+height+'%"></span>':'';
+   const label=trafficUnit==='hours'?r.label.replace(' ',''):r.label;
+   return '<button class="traffic-bar" type="button" data-traffic-bar="'+i+'" data-tier="'+(available?r.band:'none')+'" aria-pressed="false" aria-label="'+safe(trafficRowText(r))+'" '+(!available?'disabled':'onclick="selectTrafficBar('+i+')"')+'><span class="traffic-bar-plot" aria-hidden="true">'+(fill||'<span class="'+(available?'traffic-bar-zero':'traffic-bar-unavailable')+'">'+(available?(personal?(r.unknown&&r.unknown===r.count?'—':'0'):'•'):'—')+'</span>')+'</span><span class="traffic-bar-label" aria-hidden="true">'+safe(label)+'</span></button>';
   }).join('');
   if(trafficSelected>=0&&rows[trafficSelected]?.band)selectTrafficBar(trafficSelected);
-   else{const latest=rows.findLastIndex(r=>r.band);if(latest>=0)selectTrafficBar(latest);else{trafficSelected=-1;$('trafficSelection').textContent='No sample data for this period.'}}
+  else{const latest=rows.findLastIndex(r=>r.band),latestCompleted=personal&&trafficUnit==='hours'?rows.findLastIndex(r=>r.band&&r.count>0):-1;if(latest>=0)selectTrafficBar(latestCompleted>=0?latestCompleted:latest);else{trafficSelected=-1;$('trafficSelection').textContent='No sample data for this period.'}}
  }catch{
   trafficVisibleRows=[];trafficSelected=-1;chart.innerHTML='';$('trafficSelection').textContent='';recordLabel.hidden=true;$('trafficError').hidden=false;
  }
